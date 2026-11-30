@@ -1,5 +1,5 @@
 {
-  "buildNote": "Full DT_InventoryData (CUE4Parse). Book=EItemTypes::Book, pages=BookPage; pages keyed Page_* or R_*, parentId=IntegrationItemID. zh from rowKey + editor EN where present.",
+  "buildNote": "Full DT_InventoryData (CUE4Parse). Book=EItemTypes::Book, pages=BookPage; pages keyed Page_* or R_*, parentId=IntegrationItemID. zh from rowKey (refreshed Steam build 26936481, 2026-11-30) + editor EN where present.",
   "books": [
     {
       "id": "Book_03",
@@ -174,7 +174,7 @@
     },
     {
       "id": "Book_MoJiZi",
-      "zh": "墨玑子绝笔",
+      "zh": "墨玑子绝笔信",
       "en": "MOJI'S FINAL LETTER",
       "ownMapId": "",
       "parentId": "",
@@ -311,7 +311,7 @@
     },
     {
       "id": "Page_CS_14",
-      "zh": "伤其无血，毒火不侵，独畏雷击。",
+      "zh": "杀气塔废墟",
       "en": "Their wounds do not bleed, poison and flame cannot harm them, and only lightning can bring them down.",
       "ownMapId": "XiGu",
       "parentId": "Book_CS_01",
@@ -320,7 +320,7 @@
     },
     {
       "id": "Page_CS_15",
-      "zh": "然若抵达，还需穿过一处山洞。",
+      "zh": "龙柱封着何物？",
       "en": "you'll have to pass through a mountain cave to reach it.",
       "ownMapId": "XiGu",
       "parentId": "Book_CS_01",
@@ -518,7 +518,7 @@
     },
     {
       "id": "R_01010",
-      "zh": "“残钢刃”",
+      "zh": "队长陈柱的密信",
       "en": "\"Jagged Steel\"",
       "ownMapId": "XiGu",
       "parentId": "Book_03",
@@ -536,7 +536,7 @@
     },
     {
       "id": "R_01012",
-      "zh": "蒙健",
+      "zh": "正道弟子伤病录簿",
       "en": "Meng Jian",
       "ownMapId": "XiGu",
       "parentId": "Book_06",
@@ -617,7 +617,7 @@
     },
     {
       "id": "R_01021",
-      "zh": "石蒜花谷",
+      "zh": "轻佻的召集令",
       "en": "Spider Lily Valley",
       "ownMapId": "XiGu",
       "parentId": "Book_09",
@@ -626,7 +626,7 @@
     },
     {
       "id": "R_01022",
-      "zh": "浓烟滚滚的高塔下",
+      "zh": "给相公黄妙的信",
       "en": "smoke-filled tower...",
       "ownMapId": "XiGu",
       "parentId": "Book_09",
@@ -635,7 +635,7 @@
     },
     {
       "id": "R_01023",
-      "zh": "浓烟滚滚的高塔下",
+      "zh": "给相公柳上励的信",
       "en": "smoke-filled tower...",
       "ownMapId": "XiGu",
       "parentId": "Book_09",
@@ -644,7 +644,7 @@
     },
     {
       "id": "R_01024",
-      "zh": "浓烟滚滚的高塔下",
+      "zh": "给相公贾千秋的信",
       "en": "smoke-filled tower...",
       "ownMapId": "XiGu",
       "parentId": "Book_09",
@@ -734,7 +734,7 @@
     },
     {
       "id": "R_01034",
-      "zh": "多生在龙巢之外",
+      "zh": "玉儿的药方",
       "en": "outside of Lóng lairs",
       "ownMapId": "XiGu",
       "parentId": "Book_03",
@@ -743,7 +743,7 @@
     },
     {
       "id": "R_02001",
-      "zh": "琴头",
+      "zh": "《白赤练的手记》",
       "en": "Pipa Head",
       "ownMapId": "FuJiZhiLin",
       "parentId": "Book_03",
@@ -761,7 +761,7 @@
     },
     {
       "id": "R_02003",
-      "zh": "染血印章",
+      "zh": "血色森林流失珍宝清单",
       "en": "Bloodstained Seal",
       "ownMapId": "FuJiZhiLin",
       "parentId": "Book_14",
@@ -779,7 +779,7 @@
     },
     {
       "id": "R_02005",
-      "zh": "胡承泽",
+      "zh": "阵亡名簿",
       "en": "Hu Chengze",
       "ownMapId": "FuJiZhiLin",
       "parentId": "Book_06",
@@ -833,7 +833,7 @@
     },
     {
       "id": "R_02011",
-      "zh": "长吊桥前",
+      "zh": "失散贼兄记录",
       "en": "near the long suspension bridge",
       "ownMapId": "FuJiZhiLin",
       "parentId": "Book_03",
@@ -842,7 +842,7 @@
     },
     {
       "id": "R_02012",
-      "zh": "员外的玉带",
+      "zh": "“滑溜手”的血书",
       "en": "a landowner's jade belt",
       "ownMapId": "FuJiZhiLin",
       "parentId": "Book_03",
@@ -905,7 +905,7 @@
     },
     {
       "id": "R_03007",
-      "zh": "断裂铁剑",
+      "zh": "小雪的物品清单",
       "en": "Broken Iron Sword",
       "ownMapId": "ZhengDaoDaYing",
       "parentId": "Book_03",
@@ -1085,7 +1085,7 @@
     },
     {
       "id": "R_03030",
-      "zh": "假身",
+      "zh": "废弃人偶的留书",
       "en": "Reflection",
       "ownMapId": "LuJiaCun",
       "parentId": "Book_03",
@@ -1166,7 +1166,7 @@
     },
     {
       "id": "R_04007",
-      "zh": "洞房花烛",
+      "zh": "陆家村流失珍宝清单",
       "en": "Wedding Candles",
       "ownMapId": "LuJiaCun",
       "parentId": "Book_14",
@@ -1184,7 +1184,7 @@
     },
     {
       "id": "R_04009",
-      "zh": "移魂散",
+      "zh": "囚命移魂法",
       "en": "Soul Displacement Powder",
       "ownMapId": "ZhengDaoDaYing",
       "parentId": "Book_16",
@@ -1220,7 +1220,7 @@
     },
     {
       "id": "R_05002",
-      "zh": "九十九号",
+      "zh": "梦差给至高者的信",
       "en": "Number Ninety-Nine",
       "ownMapId": "LuJiaCun",
       "parentId": "Book_17",
@@ -1283,7 +1283,7 @@
     },
     {
       "id": "R_05010",
-      "zh": "类同七巧星",
+      "zh": "七巧药典",
       "en": "similar to Still Poison",
       "ownMapId": "LuJiaCun",
       "parentId": "Book_16",
@@ -1373,7 +1373,7 @@
     },
     {
       "id": "R_05020",
-      "zh": "花千笑：",
+      "zh": "缉凶谱：四怪面头目",
       "en": "Hua Qianxiao",
       "ownMapId": "LuJiaCun",
       "parentId": "Book_03",
@@ -1391,7 +1391,7 @@
     },
     {
       "id": "R_06003",
-      "zh": "玉笔架",
+      "zh": "庞镇流失珍宝清单",
       "en": "Jade Brush Rest",
       "ownMapId": "PangZhen",
       "parentId": "Book_14",
@@ -1580,7 +1580,7 @@
     },
     {
       "id": "R_06032",
-      "zh": "青蛇屋",
+      "zh": "四大蛇屋",
       "en": "Green Serpent House",
       "ownMapId": "PangZhen",
       "parentId": "Book_XC_01",
@@ -1625,7 +1625,7 @@
     },
     {
       "id": "R_070002",
-      "zh": "白雪儿……刺穿腹部……“瞧，大柱哥，那边的云像小兔子。”",
+      "zh": "赎罪名单",
       "en": "Bai Xue... abdomen pierced... \"Look, Dazhu. That cloud looks like a little rabbit.\"",
       "ownMapId": "DengDingShanDao",
       "parentId": "Book_03",
@@ -1805,7 +1805,7 @@
     },
     {
       "id": "R_07005",
-      "zh": "余成章",
+      "zh": "商会名录",
       "en": "Yu Chengzhang",
       "ownMapId": "MeiGuHu",
       "parentId": "Book_21",
@@ -1886,7 +1886,7 @@
     },
     {
       "id": "R_07016",
-      "zh": "三头小娃娃",
+      "zh": "带有三种字迹的残页",
       "en": "three-headed doll",
       "ownMapId": "XiMeng",
       "parentId": "Book_17",
@@ -1904,7 +1904,7 @@
     },
     {
       "id": "R_07018",
-      "zh": "尊者以“镜”封禁遗迹",
+      "zh": "幻术师的手记残页",
       "en": "The High Elder has sealed the ruins with a mirror",
       "ownMapId": "MeiGuHu",
       "parentId": "Book_19",
@@ -1931,7 +1931,7 @@
     },
     {
       "id": "R_08001",
-      "zh": "观浊星盘",
+      "zh": "梅谷湖域流失珍宝清单",
       "en": "Blight Astrolabe",
       "ownMapId": "MeiGuHu",
       "parentId": "Book_14",
@@ -1994,7 +1994,7 @@
     },
     {
       "id": "R_12005",
-      "zh": "将军铜镜",
+      "zh": "戏梦山庄流失珍宝清单",
       "en": "General's Bronze Mirror",
       "ownMapId": "XiMeng",
       "parentId": "Book_14",

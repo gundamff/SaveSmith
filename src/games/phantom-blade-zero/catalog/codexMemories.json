@@ -1,5 +1,5 @@
 {
-  "buildNote": "Full DT_InventoryData MemoryFlower + MemoryFlowerPetal; parentId=IntegrationItemID.",
+  "buildNote": "Full DT_InventoryData (CUE4Parse). MemoryFlower + MemoryFlowerPetal; parentId=IntegrationItemID. zh from rowKey (refreshed Steam build 26936481, 2026-11-30) + editor EN where present.",
   "flowers": [
     {
       "id": "F_02001",
@@ -39,7 +39,7 @@
     },
     {
       "id": "FA_0203",
-      "zh": "有关“同门”的记忆之花",
+      "zh": "有关“同门“的记忆之花",
       "en": "MEMORY FLOWER: FELLOW DISCIPLES",
       "ownMapId": "FuJiZhiLin",
       "parentId": "",
@@ -57,7 +57,7 @@
     },
     {
       "id": "FA_0206",
-      "zh": "拳痴铁狂的记忆之花",
+      "zh": "铁狂的记忆之花",
       "en": "STONE HAND IRON FEVER'S MEMORY FLOWER",
       "ownMapId": "FuJiZhiLin",
       "parentId": "",
@@ -93,7 +93,7 @@
     },
     {
       "id": "FA_0304",
-      "zh": "寻觅·记忆之花",
+      "zh": "骨婉约与魏三船",
       "en": "MEMORY FLOWER: THE SEARCH",
       "ownMapId": "HouJie",
       "parentId": "",
@@ -111,7 +111,7 @@
     },
     {
       "id": "FA_0401",
-      "zh": "实验受害者的记忆之花",
+      "zh": "实验受害者的残存记忆",
       "en": "EXPERIMENT VICTIM'S MEMORY FLOWER",
       "ownMapId": "ZhengDaoDaYing",
       "parentId": "",
@@ -147,7 +147,7 @@
     },
     {
       "id": "FA_0505",
-      "zh": "正道大师们的记忆之花",
+      "zh": "大师们的记忆之花",
       "en": "MANDATE MASTERS' MEMORY FLOWER",
       "ownMapId": "LuJiaCun",
       "parentId": "",
@@ -165,7 +165,7 @@
     },
     {
       "id": "FA_0601",
-      "zh": "关于“山庄实验”的记忆之花",
+      "zh": "正道弟子调查镇中实验的记忆",
       "en": "MEMORY FLOWER: ESTATE EXPERIMENTS",
       "ownMapId": "HouJie",
       "parentId": "",
@@ -174,7 +174,7 @@
     },
     {
       "id": "FA_0602",
-      "zh": "白雪儿·记忆之花",
+      "zh": "白雪儿",
       "en": "MEMORY FLOWER: BAI XUE'ER",
       "ownMapId": "HouJie",
       "parentId": "",
@@ -201,7 +201,7 @@
     },
     {
       "id": "FA_0701",
-      "zh": "高员外的记忆之花",
+      "zh": "高员外的残存记忆",
       "en": "PATRON GAO'S MEMORY FLOWER",
       "ownMapId": "XiMeng",
       "parentId": "",
@@ -210,7 +210,7 @@
     },
     {
       "id": "FA_0702",
-      "zh": "囚命弟子的记忆之花",
+      "zh": "关于冷荼的残存记忆",
       "en": "THREAD-BINDING DISCIPLE'S MEMORY FLOWER",
       "ownMapId": "XiMeng",
       "parentId": "",
@@ -219,7 +219,7 @@
     },
     {
       "id": "FA_0704",
-      "zh": "玉儿的记忆之花",
+      "zh": "玉儿的残存记忆",
       "en": "YU'ER'S MEMORY FLOWER",
       "ownMapId": "XiMeng",
       "parentId": "",
@@ -228,7 +228,7 @@
     },
     {
       "id": "FA_0801",
-      "zh": "烟儿的记忆之花",
+      "zh": "烟儿的残存记忆",
       "en": "YAN'ER'S MEMORY FLOWER",
       "ownMapId": "MeiGuHu",
       "parentId": "",
@@ -237,7 +237,7 @@
     },
     {
       "id": "FA_0804",
-      "zh": "三面魔偶的记忆之花",
+      "zh": "女性高手的记忆之花",
       "en": "MEMORY FLOWER OF THE ABERRANT THREE-FACED PUPPET",
       "ownMapId": "XiMeng",
       "parentId": "",
@@ -246,7 +246,7 @@
     },
     {
       "id": "FA_1100",
-      "zh": "相煎何急·记忆之花",
+      "zh": "相煎何急",
       "en": "MEMORY FLOWER: BITTER KIN",
       "ownMapId": "HouJie",
       "parentId": "",
@@ -264,7 +264,7 @@
     },
     {
       "id": "FA_1201",
-      "zh": "水行帮众的记忆之花",
+      "zh": "白河帮众的残存记忆",
       "en": "BLACKWATER CREW'S MEMORY FLOWER",
       "ownMapId": "MeiGuHu",
       "parentId": "",
@@ -273,7 +273,7 @@
     },
     {
       "id": "FA_1300",
-      "zh": "再会兄长·记忆之花",
+      "zh": "再会兄长",
       "en": "MEMORY FLOWER: REUNION WITH BROTHER",
       "ownMapId": "PangZhen",
       "parentId": "",
@@ -300,7 +300,7 @@
     },
     {
       "id": "FA_1802",
-      "zh": "风雪刀客的记忆之花",
+      "zh": "风雪刀客的残存记忆",
       "en": "BLIZZARD BLADEMASTER'S MEMORY FLOWER",
       "ownMapId": "MeiGu_YiJi",
       "parentId": "",
@@ -309,7 +309,7 @@
     },
     {
       "id": "FA_1803",
-      "zh": "有关“禁忌浊经”的记忆之花",
+      "zh": "关于禁忌浊经的残存记忆",
       "en": "MEMORY FLOWER OF THE FORBIDDEN BLIGHT SCRIPTURE",
       "ownMapId": "MeiGu_YiJi",
       "parentId": "",
@@ -338,7 +338,7 @@
   "petals": [
     {
       "id": "F_02011",
-      "zh": "其一：唯一的救赎",
+      "zh": "白赤练的残存记忆·其一",
       "en": "I. THE ONLY SALVATION",
       "ownMapId": "",
       "parentId": "FA_0201",
@@ -347,7 +347,7 @@
     },
     {
       "id": "F_02012",
-      "zh": "其二：圣母谶言",
+      "zh": "白赤练的残存记忆·其二",
       "en": "II. THE LADY'S PROPHECY",
       "ownMapId": "",
       "parentId": "FA_0201",
@@ -356,7 +356,7 @@
     },
     {
       "id": "F_02021",
-      "zh": "其一：手谕",
+      "zh": "有关“龙体”的残存记忆·其一",
       "en": "I. THE HANDWRITTEN ORDER",
       "ownMapId": "",
       "parentId": "FA_0202",
@@ -365,7 +365,7 @@
     },
     {
       "id": "F_02022",
-      "zh": "其二：同流合污还是贪生怕死？",
+      "zh": "有关“龙体”的残存记忆·其二",
       "en": "II. CORRUPTION OR COWARDICE?",
       "ownMapId": "",
       "parentId": "FA_0202",
@@ -374,7 +374,7 @@
     },
     {
       "id": "F_02023",
-      "zh": "其三：崭新的力量",
+      "zh": "有关“龙体”的残存记忆·其三",
       "en": "III. A NEWFOUND POWER",
       "ownMapId": "",
       "parentId": "FA_0202",
@@ -383,7 +383,7 @@
     },
     {
       "id": "F_02041",
-      "zh": "其四：抗争之法",
+      "zh": "有关“龙体”的残存记忆·其四",
       "en": "IV. THE MEANS TO RESIST",
       "ownMapId": "",
       "parentId": "FA_0202",
@@ -392,7 +392,7 @@
     },
     {
       "id": "F_02031",
-      "zh": "其一：同门之谊",
+      "zh": "有关“同门”的残存记忆·其一",
       "en": "I. BONDS OF FELLOWSHIP",
       "ownMapId": "",
       "parentId": "FA_0203",
@@ -401,7 +401,7 @@
     },
     {
       "id": "F_02032",
-      "zh": "其二：三令五申",
+      "zh": "有关“同门”的残存记忆·其二",
       "en": "II. ORDERS REITERATED",
       "ownMapId": "",
       "parentId": "FA_0203",
@@ -410,7 +410,7 @@
     },
     {
       "id": "F_02033",
-      "zh": "其三：绝不姑息",
+      "zh": "有关“同门”的残存记忆·其三",
       "en": "III. NO LENIENCY",
       "ownMapId": "",
       "parentId": "FA_0203",
@@ -419,7 +419,7 @@
     },
     {
       "id": "F_02051",
-      "zh": "其一：弹奏",
+      "zh": "虚空的记忆之花1",
       "en": "I. THE PERFORMANCE",
       "ownMapId": "",
       "parentId": "FA_0205",
@@ -428,7 +428,7 @@
     },
     {
       "id": "F_02052",
-      "zh": "其二：病重",
+      "zh": "虚空的记忆之花2",
       "en": "II.GRAVELY ILL",
       "ownMapId": "",
       "parentId": "FA_0205",
@@ -437,7 +437,7 @@
     },
     {
       "id": "F_02053",
-      "zh": "其三：金玉阁",
+      "zh": "虚空的记忆之花3",
       "en": "III. THE GILDED LOTUS",
       "ownMapId": "",
       "parentId": "FA_0205",
@@ -446,7 +446,7 @@
     },
     {
       "id": "F_02054",
-      "zh": "其四：不速之客",
+      "zh": "虚空的记忆之花4",
       "en": "IV. AN UNINVITED GUEST",
       "ownMapId": "",
       "parentId": "FA_0205",
@@ -455,7 +455,7 @@
     },
     {
       "id": "F_02055",
-      "zh": "其五：移魂秘典",
+      "zh": "虚空的记忆之花5",
       "en": "V. SOUL DISPLACEMENT SCROLL",
       "ownMapId": "",
       "parentId": "FA_0205",
@@ -464,7 +464,7 @@
     },
     {
       "id": "F_02056",
-      "zh": "其六：新生",
+      "zh": "虚空的记忆之花6",
       "en": "VI. NEW LIFE",
       "ownMapId": "",
       "parentId": "FA_0205",
@@ -473,7 +473,7 @@
     },
     {
       "id": "F_02063",
-      "zh": "其一：衣钵",
+      "zh": "拳痴铁狂1",
       "en": "I. THE LEGACY",
       "ownMapId": "",
       "parentId": "FA_0206",
@@ -482,7 +482,7 @@
     },
     {
       "id": "F_02064",
-      "zh": "其二：不同的道路",
+      "zh": "拳痴铁狂2",
       "en": "II. DIFFERENT PATHS",
       "ownMapId": "",
       "parentId": "FA_0206",
@@ -491,7 +491,7 @@
     },
     {
       "id": "F_03002",
-      "zh": "其一：毒药还是解药？",
+      "zh": "二师兄的残存记忆",
       "en": "I. POISON OR CURE?",
       "ownMapId": "",
       "parentId": "FA_0300",
@@ -500,7 +500,7 @@
     },
     {
       "id": "F_03003",
-      "zh": "其二：空壳",
+      "zh": "三师兄的残存记忆",
       "en": "II. AN EMPTY SHELL",
       "ownMapId": "",
       "parentId": "FA_0300",
@@ -509,7 +509,7 @@
     },
     {
       "id": "F_03004",
-      "zh": "其三：谁会在意？",
+      "zh": "四师兄的残存记忆",
       "en": "III. WHO WOULD CARE?",
       "ownMapId": "",
       "parentId": "FA_0300",
@@ -518,7 +518,7 @@
     },
     {
       "id": "F_03005",
-      "zh": "其四：遥遥无期",
+      "zh": "五师弟的残存记忆",
       "en": "IV. BEYOND REACH",
       "ownMapId": "",
       "parentId": "FA_0300",
@@ -527,7 +527,7 @@
     },
     {
       "id": "F_03006",
-      "zh": "其五：百利无弊",
+      "zh": "六师弟的残存记忆",
       "en": "V. ALL GAIN, NO LOSS",
       "ownMapId": "",
       "parentId": "FA_0300",
@@ -536,7 +536,7 @@
     },
     {
       "id": "F_03007",
-      "zh": "其六：“公子”",
+      "zh": "七师弟的残存记忆",
       "en": "VI. \"MASTER BAI\"",
       "ownMapId": "",
       "parentId": "FA_0300",
@@ -545,7 +545,7 @@
     },
     {
       "id": "F_03011",
-      "zh": "其一：往事",
+      "zh": "倩倩的残存记忆·其一",
       "en": "I. THE PAST",
       "ownMapId": "",
       "parentId": "FA_0301",
@@ -554,7 +554,7 @@
     },
     {
       "id": "F_03012",
-      "zh": "其二：外壳",
+      "zh": "倩倩的残存记忆·其二",
       "en": "II. THE MASK",
       "ownMapId": "",
       "parentId": "FA_0301",
@@ -563,7 +563,7 @@
     },
     {
       "id": "F_03013",
-      "zh": "其三：师父",
+      "zh": "倩倩的残存记忆·其三",
       "en": "III. MASTER",
       "ownMapId": "",
       "parentId": "FA_0301",
@@ -572,7 +572,7 @@
     },
     {
       "id": "F_03031",
-      "zh": "其一：追杀",
+      "zh": "荒行子部下.追杀",
       "en": "I. THE HUNT",
       "ownMapId": "",
       "parentId": "FA_0303",
@@ -581,7 +581,7 @@
     },
     {
       "id": "F_03041",
-      "zh": "其二：分道扬镳",
+      "zh": "赵笛·分道扬镳",
       "en": "II. PARTING WAYS",
       "ownMapId": "",
       "parentId": "FA_0303",
@@ -590,7 +590,7 @@
     },
     {
       "id": "F_03042",
-      "zh": "其二：同赴",
+      "zh": "魏三船·错误",
       "en": "II. TOGETHER",
       "ownMapId": "",
       "parentId": "FA_0304",
@@ -599,7 +599,7 @@
     },
     {
       "id": "F_03043",
-      "zh": "其一：爱人的呼唤",
+      "zh": "骨婉约的残存记忆",
       "en": "I. A LOVER'S CALL",
       "ownMapId": "",
       "parentId": "FA_0304",
@@ -608,7 +608,7 @@
     },
     {
       "id": "F_03001",
-      "zh": "其二：自己的决定",
+      "zh": "大师兄的残存记忆",
       "en": "II. OWN DECISION",
       "ownMapId": "",
       "parentId": "FA_0310",
@@ -617,7 +617,7 @@
     },
     {
       "id": "F_03008",
-      "zh": "其一：正道的决定",
+      "zh": "红衣女剑客的残存记忆",
       "en": "I. THE MANDATE'S DECISION",
       "ownMapId": "",
       "parentId": "FA_0310",
@@ -626,7 +626,7 @@
     },
     {
       "id": "F_04011",
-      "zh": "其一：有谁来……救救我？",
+      "zh": "村妇.绝望",
       "en": "I. SOMEONE... PLEASE, SAVE ME...",
       "ownMapId": "",
       "parentId": "FA_0401",
@@ -635,7 +635,7 @@
     },
     {
       "id": "F_04012",
-      "zh": "其二：杀……杀！",
+      "zh": "女剑客.癫狂",
       "en": "II. KILL... KILL!",
       "ownMapId": "",
       "parentId": "FA_0401",
@@ -644,7 +644,7 @@
     },
     {
       "id": "F_04013",
-      "zh": "其三：求生？求死？",
+      "zh": "女掌门.解脱",
       "en": "III. TO LIVE? OR TO DIE?",
       "ownMapId": "",
       "parentId": "FA_0401",
@@ -653,7 +653,7 @@
     },
     {
       "id": "F_05011",
-      "zh": "其一：湖心",
+      "zh": "幻术师萤火.湖心秘密一",
       "en": "I. HEART OF THE LAKE",
       "ownMapId": "",
       "parentId": "FA_0501",
@@ -662,7 +662,7 @@
     },
     {
       "id": "F_05012",
-      "zh": "其二：幻术师聚落",
+      "zh": "幻术师萤火.湖心秘密二",
       "en": "II. PHANTOM ART ILLUSIONISTS' SETTLEMENT",
       "ownMapId": "",
       "parentId": "FA_0501",
@@ -671,7 +671,7 @@
     },
     {
       "id": "F_05013",
-      "zh": "其三：使者",
+      "zh": "幻术师萤火.湖心秘密三",
       "en": "III. THE HERALD",
       "ownMapId": "",
       "parentId": "FA_0501",
@@ -680,7 +680,7 @@
     },
     {
       "id": "F_05014",
-      "zh": "其四：祸端",
+      "zh": "幻术师萤火.湖心秘密四",
       "en": "IV. THE SOURCE OF CALAMITY",
       "ownMapId": "",
       "parentId": "FA_0501",
@@ -689,7 +689,7 @@
     },
     {
       "id": "F_05015",
-      "zh": "其五：杳无音信",
+      "zh": "幻术师萤火.湖心秘密五",
       "en": "V. NO WORD",
       "ownMapId": "",
       "parentId": "FA_0501",
@@ -698,7 +698,7 @@
     },
     {
       "id": "F_05016",
-      "zh": "其六：灭法之法",
+      "zh": "幻术师萤火.湖心秘密六",
       "en": "VI. THE ACOLYTE",
       "ownMapId": "",
       "parentId": "FA_0501",
@@ -707,7 +707,7 @@
     },
     {
       "id": "F_05021",
-      "zh": "其一：希望何在？",
+      "zh": "理性的武林人士",
       "en": "I. WHERE LIES HOPE?",
       "ownMapId": "",
       "parentId": "FA_0502",
@@ -716,7 +716,7 @@
     },
     {
       "id": "F_05041",
-      "zh": "其二：同生死！",
+      "zh": "飞贼三兄弟.同生死！",
       "en": "II. LIVE AND DIE TOGETHER",
       "ownMapId": "",
       "parentId": "FA_0502",
@@ -725,7 +725,7 @@
     },
     {
       "id": "F_05031",
-      "zh": "其一：爱人重逢",
+      "zh": "陆家村民.爱人重逢",
       "en": "I. LOVERS' REUNION",
       "ownMapId": "",
       "parentId": "FA_0503",
@@ -734,7 +734,7 @@
     },
     {
       "id": "F_05032",
-      "zh": "其二：是我儿吗？",
+      "zh": "陆家村民.是我儿吗？",
       "en": "II. IS THAT MY SON?",
       "ownMapId": "",
       "parentId": "FA_0503",
@@ -743,7 +743,7 @@
     },
     {
       "id": "F_05033",
-      "zh": "其三：孑然一身的解脱",
+      "zh": "陆家村民.孑然一身的解脱",
       "en": "III. A SOLITARY RELEASE",
       "ownMapId": "",
       "parentId": "FA_0503",
@@ -752,7 +752,7 @@
     },
     {
       "id": "F_05034",
-      "zh": "其四：那不是我爹！",
+      "zh": "陆家村民.那不是我爹！",
       "en": "IV. THAT IS NOT MY FATHER!",
       "ownMapId": "",
       "parentId": "FA_0503",
@@ -761,7 +761,7 @@
     },
     {
       "id": "F_05051",
-      "zh": "其一：正邪",
+      "zh": "大师的记忆之花1",
       "en": "I. THE RIGHTEOUS AND EVIL",
       "ownMapId": "",
       "parentId": "FA_0505",
@@ -770,7 +770,7 @@
     },
     {
       "id": "F_05052",
-      "zh": "其二：求愿",
+      "zh": "大师的记忆之花2",
       "en": "II. A WISH",
       "ownMapId": "",
       "parentId": "FA_0505",
@@ -779,7 +779,7 @@
     },
     {
       "id": "F_05053",
-      "zh": "其三：阴谋",
+      "zh": "大师的记忆之花3",
       "en": "III. THE CONSPIRACY",
       "ownMapId": "",
       "parentId": "FA_0505",
@@ -788,7 +788,7 @@
     },
     {
       "id": "F_06001",
-      "zh": "其一：离家游子",
+      "zh": "含辛茹苦的母亲：慈母心",
       "en": "I. THE SON WHO LEFT HOME",
       "ownMapId": "",
       "parentId": "FA_0600",
@@ -797,7 +797,7 @@
     },
     {
       "id": "F_06005",
-      "zh": "其二：大好前程",
+      "zh": "离家游子：建功立业",
       "en": "II. A PROMISING FUTURE",
       "ownMapId": "",
       "parentId": "FA_0600",
@@ -806,7 +806,7 @@
     },
     {
       "id": "F_06011",
-      "zh": "其一：失踪",
+      "zh": "正道弟子.山庄实验一",
       "en": "I. DISAPPEARANCES",
       "ownMapId": "",
       "parentId": "FA_0601",
@@ -815,7 +815,7 @@
     },
     {
       "id": "F_06012",
-      "zh": "其二：暗道",
+      "zh": "正道弟子.山庄实验二",
       "en": "II. THE HIDDEN PASSAGE",
       "ownMapId": "",
       "parentId": "FA_0601",
@@ -824,7 +824,7 @@
     },
     {
       "id": "F_06013",
-      "zh": "其三：消失的暗道",
+      "zh": "正道弟子.山庄实验三",
       "en": "III. THE VANISHED PASSAGE",
       "ownMapId": "",
       "parentId": "FA_0601",
@@ -833,7 +833,7 @@
     },
     {
       "id": "F_06004",
-      "zh": "其一：儿时的老树",
+      "zh": "白雪儿：青梅竹马",
       "en": "I. THE OLD TREE",
       "ownMapId": "",
       "parentId": "FA_0602",
@@ -842,7 +842,7 @@
     },
     {
       "id": "F_06022",
-      "zh": "其二：用心悔过",
+      "zh": "陈柱：用心悔过",
       "en": "II. A SINCERE REPENTANCE",
       "ownMapId": "",
       "parentId": "FA_0602",
@@ -851,7 +851,7 @@
     },
     {
       "id": "F_06031",
-      "zh": "其一：贺年",
+      "zh": "舞狮尊主的记忆1",
       "en": "I. NEW YEAR'S GREETINGS",
       "ownMapId": "",
       "parentId": "FA_0603",
@@ -860,7 +860,7 @@
     },
     {
       "id": "F_06032",
-      "zh": "其二：引荐",
+      "zh": "舞狮尊主的记忆2",
       "en": "II. THE INTRODUCTION",
       "ownMapId": "",
       "parentId": "FA_0603",
@@ -869,7 +869,7 @@
     },
     {
       "id": "F_06033",
-      "zh": "其四：妙法",
+      "zh": "舞狮尊主的记忆4",
       "en": "IV. WONDROUS ART",
       "ownMapId": "",
       "parentId": "FA_0603",
@@ -878,7 +878,7 @@
     },
     {
       "id": "F_06034",
-      "zh": "其五：变故",
+      "zh": "舞狮尊主的记忆5",
       "en": "V. THE UNEXPECTED TURN",
       "ownMapId": "",
       "parentId": "FA_0603",
@@ -887,7 +887,7 @@
     },
     {
       "id": "F_06035",
-      "zh": "其六：木人",
+      "zh": "舞狮尊主的记忆6",
       "en": "VI. WOODEN MAN",
       "ownMapId": "",
       "parentId": "FA_0603",
@@ -896,7 +896,7 @@
     },
     {
       "id": "F_06036",
-      "zh": "其三：虚实",
+      "zh": "舞狮尊主的记忆3",
       "en": "III. TRUTH AND ILLUSION",
       "ownMapId": "",
       "parentId": "FA_0603",
@@ -905,7 +905,7 @@
     },
     {
       "id": "F_06041",
-      "zh": "其一：生离",
+      "zh": "紫衣双剑1（后街）",
       "en": "I. PARTING",
       "ownMapId": "",
       "parentId": "FA_0604",
@@ -914,7 +914,7 @@
     },
     {
       "id": "F_06042",
-      "zh": "其二：非常之法",
+      "zh": "紫衣双剑2（大营）",
       "en": "II. EXTRAORDINARY MEANS",
       "ownMapId": "",
       "parentId": "FA_0604",
@@ -923,7 +923,7 @@
     },
     {
       "id": "F_06043",
-      "zh": "其三：舍己",
+      "zh": "紫衣刀卫1（大营）",
       "en": "III. SELF-SACRIFICE",
       "ownMapId": "",
       "parentId": "FA_0604",
@@ -932,7 +932,7 @@
     },
     {
       "id": "F_06044",
-      "zh": "其四：绝境",
+      "zh": "紫衣刀卫2（后街）",
       "en": "IV. DESPERATE STRAITS",
       "ownMapId": "",
       "parentId": "FA_0604",
@@ -941,7 +941,7 @@
     },
     {
       "id": "F_06045",
-      "zh": "其五：末路",
+      "zh": "白山剑护法1（后街）",
       "en": "V. DEAD END",
       "ownMapId": "",
       "parentId": "FA_0604",
@@ -950,7 +950,7 @@
     },
     {
       "id": "F_06046",
-      "zh": "其六：最好的时候",
+      "zh": "白山剑护法2（大营）",
       "en": "VI. THE GOLDEN DAYS",
       "ownMapId": "",
       "parentId": "FA_0604",
@@ -959,7 +959,7 @@
     },
     {
       "id": "F_07011",
-      "zh": "其一：囚命",
+      "zh": "高员外：囚命",
       "en": "I. THREAD-BINDING SECT",
       "ownMapId": "",
       "parentId": "FA_0701",
@@ -968,7 +968,7 @@
     },
     {
       "id": "F_07012",
-      "zh": "其二：非议",
+      "zh": "高员外：妙参造化",
       "en": "II. CRITICISM",
       "ownMapId": "",
       "parentId": "FA_0701",
@@ -977,7 +977,7 @@
     },
     {
       "id": "F_07013",
-      "zh": "其三：独占",
+      "zh": "高员外：独占",
       "en": "III. POSSESSION",
       "ownMapId": "",
       "parentId": "FA_0701",
@@ -986,7 +986,7 @@
     },
     {
       "id": "F_07021",
-      "zh": "其一：异常",
+      "zh": "囚命弟子：冷荼？之一",
       "en": "I. ABNORMALITY",
       "ownMapId": "",
       "parentId": "FA_0702",
@@ -995,7 +995,7 @@
     },
     {
       "id": "F_07022",
-      "zh": "其二：失踪",
+      "zh": "囚命弟子：冷荼？之二",
       "en": "II. GONE WITHOUT A TRACE",
       "ownMapId": "",
       "parentId": "FA_0702",
@@ -1004,7 +1004,7 @@
     },
     {
       "id": "F_07023",
-      "zh": "其三：梦差真身？",
+      "zh": "囚命弟子：梦差真身？",
       "en": "III. THE HERALD'S TRUE FORM...?",
       "ownMapId": "",
       "parentId": "FA_0702",
@@ -1013,7 +1013,7 @@
     },
     {
       "id": "F_07024",
-      "zh": "其四：梦差真身！",
+      "zh": "囚命弟子：梦差真身！",
       "en": "IV. THE HERALD'S TRUE FORM!",
       "ownMapId": "",
       "parentId": "FA_0702",
@@ -1049,7 +1049,7 @@
     },
     {
       "id": "F_08011",
-      "zh": "其一：浮华引",
+      "zh": "烟儿：浮华引",
       "en": "I. ALLURE OF VANITY",
       "ownMapId": "",
       "parentId": "FA_0801",
@@ -1058,7 +1058,7 @@
     },
     {
       "id": "F_08012",
-      "zh": "其二：血脉",
+      "zh": "明大掌门：血脉",
       "en": "II. BLOODLINE",
       "ownMapId": "",
       "parentId": "FA_0801",
@@ -1067,7 +1067,7 @@
     },
     {
       "id": "F_08013",
-      "zh": "其三：投湖",
+      "zh": "烟儿：投湖",
       "en": "III. INTO THE LAKE",
       "ownMapId": "",
       "parentId": "FA_0801",
@@ -1076,7 +1076,7 @@
     },
     {
       "id": "F_08014",
-      "zh": "其四：烟千岁",
+      "zh": "烟儿：烟千岁",
       "en": "IV. YAN QIANSUI",
       "ownMapId": "",
       "parentId": "FA_0801",
@@ -1085,7 +1085,7 @@
     },
     {
       "id": "F_08015",
-      "zh": "其五：供奉",
+      "zh": "至高者：供奉",
       "en": "V. THE OFFERING",
       "ownMapId": "",
       "parentId": "FA_0801",
@@ -1094,7 +1094,7 @@
     },
     {
       "id": "F_08016",
-      "zh": "其六：物是人非",
+      "zh": "烟儿：物是人非",
       "en": "VI. ALL HAS CHANGED",
       "ownMapId": "",
       "parentId": "FA_0801",
@@ -1103,7 +1103,7 @@
     },
     {
       "id": "F_08041",
-      "zh": "其一：游医",
+      "zh": "女性高手的记忆1",
       "en": "I. THE WANDERING HEALER",
       "ownMapId": "",
       "parentId": "FA_0804",
@@ -1112,7 +1112,7 @@
     },
     {
       "id": "F_08042",
-      "zh": "其二：寒冰与混沌",
+      "zh": "女性高手的记忆2",
       "en": "II. FROST AND CHAOS",
       "ownMapId": "",
       "parentId": "FA_0804",
@@ -1121,7 +1121,7 @@
     },
     {
       "id": "F_08043",
-      "zh": "其三：三魂合一",
+      "zh": "女性高手的记忆3",
       "en": "III. THREE SOULS AS ONE",
       "ownMapId": "",
       "parentId": "FA_0804",
@@ -1130,7 +1130,7 @@
     },
     {
       "id": "F_06002",
-      "zh": "其一：辜负",
+      "zh": "镇中农户：相煎何急",
       "en": "I. BETRAYAL",
       "ownMapId": "",
       "parentId": "FA_1100",
@@ -1139,7 +1139,7 @@
     },
     {
       "id": "F_11001",
-      "zh": "其二：歧途",
+      "zh": "腐坏暴徒：歧途",
       "en": "II. THE WRONG PATH",
       "ownMapId": "",
       "parentId": "FA_1100",
@@ -1148,7 +1148,7 @@
     },
     {
       "id": "F_12001",
-      "zh": "其五：镜子和遗迹",
+      "zh": "冷荼与至高者1：镜子和遗迹",
       "en": "V. MIRRORS AND RUINS",
       "ownMapId": "",
       "parentId": "FA_1200",
@@ -1157,7 +1157,7 @@
     },
     {
       "id": "FS_12001",
-      "zh": "其一：紫色碎片",
+      "zh": "左殇与冷荼：紫色碎片1",
       "en": "I. DISCORDANT SHARD",
       "ownMapId": "",
       "parentId": "FA_1200",
@@ -1166,7 +1166,7 @@
     },
     {
       "id": "FS_12002",
-      "zh": "其二：分享",
+      "zh": "左殇与冷荼：紫色碎片2",
       "en": "II. SHARING",
       "ownMapId": "",
       "parentId": "FA_1200",
@@ -1175,7 +1175,7 @@
     },
     {
       "id": "FS_12003",
-      "zh": "其三：无限煌心",
+      "zh": "左殇与冷荼：紫色碎片3",
       "en": "III. RADIANT HEART",
       "ownMapId": "",
       "parentId": "FA_1200",
@@ -1184,7 +1184,7 @@
     },
     {
       "id": "FS_12004",
-      "zh": "其四：装载煌心之躯",
+      "zh": "左殇与冷荼：紫色碎片4",
       "en": "IV. VESSEL OF THE RADIANT HEART",
       "ownMapId": "",
       "parentId": "FA_1200",
@@ -1193,7 +1193,7 @@
     },
     {
       "id": "FS_14001",
-      "zh": "其六：枯骨裂缝",
+      "zh": "冷荼与至高者2：枯骨裂缝",
       "en": "VI. RIFT OF BONES",
       "ownMapId": "",
       "parentId": "FA_1200",
@@ -1202,7 +1202,7 @@
     },
     {
       "id": "F_12011",
-      "zh": "其一：捕鱼",
+      "zh": "白河帮众：捕鱼",
       "en": "I. FISHING",
       "ownMapId": "",
       "parentId": "FA_1201",
@@ -1211,7 +1211,7 @@
     },
     {
       "id": "F_12012",
-      "zh": "其二：游龙帮主",
+      "zh": "白河帮众：游龙帮主",
       "en": "II. YOU LOONG, THE CREW LEADER",
       "ownMapId": "",
       "parentId": "FA_1201",
@@ -1220,7 +1220,7 @@
     },
     {
       "id": "F_12013",
-      "zh": "其三：自愿改造",
+      "zh": "白河帮众：自愿改造",
       "en": "III. VOLUNTARY TRANSCENSION",
       "ownMapId": "",
       "parentId": "FA_1201",
@@ -1229,7 +1229,7 @@
     },
     {
       "id": "F_12014",
-      "zh": "其四：捕旱鱼",
+      "zh": "白河帮众：捕旱鱼",
       "en": "IV. FISHING ON DRY LAND",
       "ownMapId": "",
       "parentId": "FA_1201",
@@ -1238,7 +1238,7 @@
     },
     {
       "id": "F_06003",
-      "zh": "其一：断指",
+      "zh": "大家闺秀：再会兄长",
       "en": "I. THE SEVERED FINGER",
       "ownMapId": "",
       "parentId": "FA_1300",
@@ -1247,7 +1247,7 @@
     },
     {
       "id": "F_13001",
-      "zh": "其二：连枝",
+      "zh": "怪面：牵挂胞妹",
       "en": "II. KINDRED BRANCHES",
       "ownMapId": "",
       "parentId": "FA_1300",
@@ -1256,7 +1256,7 @@
     },
     {
       "id": "F_13011",
-      "zh": "其一：细腿",
+      "zh": "正道受害者：怪力之一",
       "en": "I. SCRAWNY LEG",
       "ownMapId": "",
       "parentId": "FA_1301",
@@ -1265,7 +1265,7 @@
     },
     {
       "id": "F_13012",
-      "zh": "其二：内讧",
+      "zh": "正道受害者：怪力之二",
       "en": "II. INFIGHTING",
       "ownMapId": "",
       "parentId": "FA_1301",
@@ -1274,7 +1274,7 @@
     },
     {
       "id": "F_13013",
-      "zh": "其三：主谋",
+      "zh": "正道受害者：怪力之三",
       "en": "III. MASTERMIND",
       "ownMapId": "",
       "parentId": "FA_1301",
@@ -1283,7 +1283,7 @@
     },
     {
       "id": "FS_18001",
-      "zh": "其一：玄家后人",
+      "zh": "左殇与玄礼1",
       "en": "I. DESCENDANT OF THE XUAN CLAN",
       "ownMapId": "",
       "parentId": "FA_1800",
@@ -1292,7 +1292,7 @@
     },
     {
       "id": "FS_18002",
-      "zh": "其四：梦华",
+      "zh": "左殇与玄礼4",
       "en": "IV. MENG HUA",
       "ownMapId": "",
       "parentId": "FA_1800",
@@ -1301,7 +1301,7 @@
     },
     {
       "id": "FS_18003",
-      "zh": "其二：天外之物",
+      "zh": "左殇与玄礼2",
       "en": "II. OBJECT FROM BEYOND THE HEAVENS",
       "ownMapId": "",
       "parentId": "FA_1800",
@@ -1310,7 +1310,7 @@
     },
     {
       "id": "FS_18004",
-      "zh": "其三：“龙”与“浊”",
+      "zh": "左殇与玄礼3",
       "en": "III. \"LÓNG\" AND \"THE BLIGHT\"",
       "ownMapId": "",
       "parentId": "FA_1800",
@@ -1319,7 +1319,7 @@
     },
     {
       "id": "FS_18005",
-      "zh": "其五：融于“浊”者",
+      "zh": "左殇与玄礼5",
       "en": "V. FUSED WITH THE BLIGHT",
       "ownMapId": "",
       "parentId": "FA_1800",
@@ -1328,7 +1328,7 @@
     },
     {
       "id": "FS_18006",
-      "zh": "其六：掌控",
+      "zh": "左殇与玄礼6",
       "en": "VI. CONTROL",
       "ownMapId": "",
       "parentId": "FA_1800",
@@ -1337,7 +1337,7 @@
     },
     {
       "id": "F_18021",
-      "zh": "其一：危机",
+      "zh": "囚命外围队长：白影",
       "en": "I. PERIL",
       "ownMapId": "",
       "parentId": "FA_1802",
@@ -1346,7 +1346,7 @@
     },
     {
       "id": "F_18022",
-      "zh": "其二：追凶",
+      "zh": "风雪刀客：探寻",
       "en": "II. PURSUIT",
       "ownMapId": "",
       "parentId": "FA_1802",
@@ -1355,7 +1355,7 @@
     },
     {
       "id": "F_18023",
-      "zh": "其三：深入",
+      "zh": "幸存幻术师：刀客",
       "en": "III. INTO THE DEPTHS",
       "ownMapId": "",
       "parentId": "FA_1802",
@@ -1364,7 +1364,7 @@
     },
     {
       "id": "F_18024",
-      "zh": "其四：中计",
+      "zh": "风雪刀客：中计",
       "en": "IV. THE TRAP",
       "ownMapId": "",
       "parentId": "FA_1802",
@@ -1373,7 +1373,7 @@
     },
     {
       "id": "F_18025",
-      "zh": "其五：狂乱",
+      "zh": "风雪刀客：最后的安排",
       "en": "V. FRENZY",
       "ownMapId": "",
       "parentId": "FA_1802",
@@ -1382,7 +1382,7 @@
     },
     {
       "id": "F_18026",
-      "zh": "其六：封印",
+      "zh": "白影6：封印",
       "en": "VI. THE SEAL",
       "ownMapId": "",
       "parentId": "FA_1802",
@@ -1391,7 +1391,7 @@
     },
     {
       "id": "F_18031",
-      "zh": "其一：开启之日",
+      "zh": "禁忌浊经：之一",
       "en": "I. THE DAY IT BEGAN",
       "ownMapId": "",
       "parentId": "FA_1803",
@@ -1400,7 +1400,7 @@
     },
     {
       "id": "F_18032",
-      "zh": "其二：无上力量",
+      "zh": "禁忌浊经：之二",
       "en": "II. SUPREME POWER",
       "ownMapId": "",
       "parentId": "FA_1803",
@@ -1409,7 +1409,7 @@
     },
     {
       "id": "F_18033",
-      "zh": "其三：归于覆没",
+      "zh": "禁忌浊经：之三",
       "en": "III. TOTAL RUIN",
       "ownMapId": "",
       "parentId": "FA_1803",
@@ -1418,7 +1418,7 @@
     },
     {
       "id": "F_18041",
-      "zh": "其一：外围突破",
+      "zh": "闯入者：外围突破",
       "en": "I. BREAKING THROUGH",
       "ownMapId": "",
       "parentId": "FA_1804",
@@ -1427,7 +1427,7 @@
     },
     {
       "id": "F_18042",
-      "zh": "其二：探寻",
+      "zh": "闯入者：探寻",
       "en": "II. THE SEARCH",
       "ownMapId": "",
       "parentId": "FA_1804",
@@ -1436,7 +1436,7 @@
     },
     {
       "id": "F_70001",
-      "zh": "其一：守，守，守",
+      "zh": "荒行子1",
       "en": "I. DEFEND. DEFEND. DEFEND.",
       "ownMapId": "",
       "parentId": "FA_7000",
@@ -1445,7 +1445,7 @@
     },
     {
       "id": "F_70002",
-      "zh": "其二：最后的支柱",
+      "zh": "荒行子2",
       "en": "II. THE LAST PILLAR",
       "ownMapId": "",
       "parentId": "FA_7000",
@@ -1454,7 +1454,7 @@
     },
     {
       "id": "F_70003",
-      "zh": "其三：同道殊途",
+      "zh": "荒行子3",
       "en": "III. DIFFERENT PATHS",
       "ownMapId": "",
       "parentId": "FA_7000",
@@ -1463,7 +1463,7 @@
     },
     {
       "id": "F_70004",
-      "zh": "其四：何以歼敌？",
+      "zh": "荒行子4",
       "en": "IV. HOW TO DEFEAT THEM?",
       "ownMapId": "",
       "parentId": "FA_7000",
@@ -1472,7 +1472,7 @@
     },
     {
       "id": "F_70005",
-      "zh": "其五：诛邪",
+      "zh": "荒行子5",
       "en": "V. ZHU XIE",
       "ownMapId": "",
       "parentId": "FA_7000",
@@ -1481,7 +1481,7 @@
     },
     {
       "id": "F_70006",
-      "zh": "其六：崭新的道路",
+      "zh": "荒行子6",
       "en": "VI. A NEW PATH FORWARD",
       "ownMapId": "",
       "parentId": "FA_7000",

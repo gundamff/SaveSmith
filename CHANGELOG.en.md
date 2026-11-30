@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [0.18.3] - 2026-11-30
+
+### Changed
+
+- **Phantom Blade Zero**: refresh Codex books / pages / memory flowers / petals Chinese display names from Steam build `26936481` unpack; item IDs and parent links unchanged
+
 ## [0.18.2] - 2026-11-26
 
 ### Added

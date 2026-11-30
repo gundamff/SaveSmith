@@ -96,7 +96,9 @@ raw IoStore dumps.
 
 ## Literature books / memories (`codexBooks.json`, `codexMemories.json`)
 
-From the full `DT_InventoryData` dump (CUE4Parse `%TEMP%\pbz-lit-export\out\inventory-full.json`):
+From the full `DT_InventoryData` dump (CUE4Parse `%TEMP%\pbz-lit-export\out\inventory-full.json`;
+`zh` display names refreshed 2026-11-30 from Steam build `26936481`
+`%TEMP%\pbz-rebuild-export\out\DT_InventoryData.json` `_rowKey`):
 
 - Books: `EItemTypes::Book` (22) + pages `EItemTypes::BookPage` (218)
 - Memories: `MemoryFlower` (37) + `MemoryFlowerPetal` remnants (128)
