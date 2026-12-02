@@ -17,6 +17,11 @@ export interface NumBounds {
   max: number
   /** el-input-number step; default 1 */
   step?: number
+  /**
+   * When false, only min/max apply. Ratio fields keep the game's extra digits;
+   * snapping them onto a grid (or to an integer) rewrites untouched saves.
+   */
+  quantize?: boolean
 }
 
 /** Per stat_id hard caps for rolled_modifiers / item stats.amount */
@@ -68,23 +73,33 @@ const ITEM_STAT_BOUNDS: Record<string, NumBounds> = {
   internal_cooldown_sec: { min: 0, max: 20, step: 0.1 }
 }
 
+/**
+ * Defense is a ratio double, not an integer stat.
+ * Live save 2026-12-02 (`campaign_save_2.res`, 26 mercenaries):
+ *   birth_defense        0.007 – 0.115
+ *   growth_base_defense  0.01  – 0.14
+ *   career_defense       0.149 – 0.384
+ * Integer rounding (step 1) turned every one of these into 0.
+ */
+const DEFENSE_BOUNDS: NumBounds = { min: 0, max: 2, step: 0.001, quantize: false }
+
 const FIGHTER_FIELD_BOUNDS: Record<string, NumBounds> = {
   birth_max_hp: { min: 0, max: 3000 },
   birth_max_mana: { min: 0, max: 600 },
   birth_max_stamina: { min: 0, max: 250 },
   birth_move_speed: { min: 0, max: 200 },
-  birth_defense: { min: 0, max: 150 },
+  birth_defense: DEFENSE_BOUNDS,
   birth_damage_precise: { min: 0, max: 200 },
   growth_base_max_hp: { min: 0, max: 800 },
   growth_base_max_mana: { min: 0, max: 300 },
   growth_base_move_speed: { min: 0, max: 200 },
-  growth_base_defense: { min: 0, max: 150 },
+  growth_base_defense: DEFENSE_BOUNDS,
   growth_base_damage: { min: 0, max: 500 },
   career_max_hp: { min: 0, max: 5000 },
   career_max_mana: { min: 0, max: 800 },
   career_max_stamina: { min: 0, max: 250 },
   career_move_speed: { min: 0, max: 200 },
-  career_defense: { min: 0, max: 200 },
+  career_defense: DEFENSE_BOUNDS,
   career_damage: { min: 0, max: 800 },
   career_damage_precise: { min: 0, max: 200 }
 }
@@ -116,7 +131,7 @@ export function fighterFieldBounds(fieldKey: string): NumBounds {
   if (fieldKey.includes('max_mana')) return { min: 0, max: 800 }
   if (fieldKey.includes('max_stamina')) return { min: 0, max: 250 }
   if (fieldKey.includes('move_speed')) return { min: 0, max: 200 }
-  if (fieldKey.includes('defense')) return { min: 0, max: 200 }
+  if (fieldKey.includes('defense')) return DEFENSE_BOUNDS
   if (fieldKey.includes('damage')) return { min: 0, max: 800 }
   return GENERIC_FALLBACK
 }
@@ -135,10 +150,12 @@ export function injuryBattlesBounds(): NumBounds {
 
 export function clampToBounds(n: number, bounds: NumBounds): number {
   if (!Number.isFinite(n)) return bounds.min
-  const step = bounds.step ?? 1
   let v = n
-  if (step < 1) v = Math.round(v / step) * step
-  else v = Math.round(v)
+  if (bounds.quantize !== false) {
+    const step = bounds.step ?? 1
+    if (step > 0 && step < 1) v = Math.round(v / step) * step
+    else v = Math.round(v)
+  }
   return Math.max(bounds.min, Math.min(bounds.max, v))
 }
 

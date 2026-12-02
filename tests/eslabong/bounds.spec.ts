@@ -35,6 +35,15 @@ describe('eslabong bounds (option B)', () => {
     expect(clampFighterField('career_damage', -5)).toBe(0)
   })
 
+  it('keeps ratio defense instead of rounding it to 0', () => {
+    expect(fighterFieldBounds('birth_defense').step).toBeLessThan(1)
+    expect(clampFighterField('birth_defense', 0.11504988149866581)).toBe(0.11504988149866581)
+    expect(clampFighterField('growth_base_defense', 0.015)).toBe(0.015)
+    expect(clampFighterField('career_defense', 0.36509200216729404)).toBe(0.36509200216729404)
+    expect(clampFighterField('birth_defense', -0.2)).toBe(0)
+    expect(clampFighterField('career_defense', 9)).toBe(fighterFieldBounds('career_defense').max)
+  })
+
   it('clampToBounds respects fractional steps', () => {
     const bounds = { min: 0, max: 10, step: 0.1 }
     expect(clampToBounds(1.23, bounds)).toBeCloseTo(1.2)

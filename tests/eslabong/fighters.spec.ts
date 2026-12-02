@@ -232,6 +232,7 @@ describe('eslabong fighters model', () => {
     expect(again.personality.adaptability).toBe(1)
     expect(again.aiProfile.aggression).toBeCloseTo(0.11)
     expect(again.birth.birth_max_hp).toBe(600)
+    expect(again.birth.birth_defense).toBeCloseTo(0.1)
     expect(again.equippedItemInstanceIds).toEqual(['item-x', ''])
 
     const fighter = doc.wire.resources[1]!

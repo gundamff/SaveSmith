@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [0.18.4] - 2026-12-02
+
+### Fixed
+
+- **Eslabong**: mercenary defense is a 0–1 ratio (birth / growth base / career) and is no longer rounded to an integer. Every save was writing defense as 0, and the editor step of 1 could not restore it. Writes keep the original fraction; values outside 0–2 are still clamped.
+
 ## [0.18.3] - 2026-11-30
 
 ### Changed
