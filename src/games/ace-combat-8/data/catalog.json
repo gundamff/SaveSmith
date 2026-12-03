@@ -1,5 +1,5 @@
 {
-  "note": "Names extracted from local ac8-save-editor assets (DT_* + text_CP_B). Not redistributing PNG icons.",
+  "note": "Names extracted from local ac8-save-editor assets (DT_* + text_CP_B), plus Ver.1.02.000 rows (Steam build 26581806): Su-30SM -MIHALY- and the Season 2 skins/emblems. Not redistributing PNG icons.",
   "weaponOrder": [
     "ELiveWeaponID::WID_NONE",
     "ELiveWeaponID::WID_mg",
@@ -436,6 +436,19 @@
       ]
     },
     {
+      "id": 37010,
+      "code": "su30sm_L001",
+      "name": "Su-30SM Flanker-H -MIHALY-",
+      "sort": 3110,
+      "category": "EPlaneCategory::Fighter",
+      "missionOnly": false,
+      "spWeapons": [
+        "ELiveWeaponID::WID_8aam",
+        "ELiveWeaponID::WID_hpaa",
+        "ELiveWeaponID::WID_lasm"
+      ]
+    },
+    {
       "id": 30010,
       "code": "su33",
       "name": "Su-33 Flanker-D",
@@ -554,6 +567,210 @@
     }
   ],
   "skins": [
+    {
+      "id": 137010001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Joker Skin",
+      "sort": 42003
+    },
+    {
+      "id": 137007001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Queen Skin",
+      "sort": 42006
+    },
+    {
+      "id": 137012001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Wings of Theve Skin",
+      "sort": 42012
+    },
+    {
+      "id": 137013001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Wings \"X Mark\" Skin",
+      "sort": 42013
+    },
+    {
+      "id": 137014001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Five Wings \"Covering X Mark\" Skin",
+      "sort": 42014
+    },
+    {
+      "id": 137015001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Five Wings (Rex) Skin",
+      "sort": 42015
+    },
+    {
+      "id": 137021001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Joker (Professor) Skin",
+      "sort": 42021
+    },
+    {
+      "id": 137025001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Five Wings (Professor) Skin",
+      "sort": 42025
+    },
+    {
+      "id": 137031001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Joker (Tasha) Skin",
+      "sort": 42031
+    },
+    {
+      "id": 137035001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Five Wings (Tasha) Skin",
+      "sort": 42035
+    },
+    {
+      "id": 137041001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Joker (Noise) Skin",
+      "sort": 42041
+    },
+    {
+      "id": 137045001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Five Wings (Noise) Skin",
+      "sort": 42045
+    },
+    {
+      "id": 137051001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Queen (Little Bee) Skin",
+      "sort": 42051
+    },
+    {
+      "id": 137055001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Five Wings (Little Bee) Skin",
+      "sort": 42055
+    },
+    {
+      "id": 137001001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- FCU Skin",
+      "sort": 42071
+    },
+    {
+      "id": 137002001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Sotoa Skin",
+      "sort": 42072
+    },
+    {
+      "id": 137003001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Special Skin",
+      "sort": 42073
+    },
+    {
+      "id": 137101001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- I3 Skin",
+      "sort": 42100
+    },
+    {
+      "id": 137112001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Forest Striped Camo Skin",
+      "sort": 42103
+    },
+    {
+      "id": 137113001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Ocean Striped Camo Skin",
+      "sort": 42104
+    },
+    {
+      "id": 137114001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Blood Striped Camo Skin",
+      "sort": 42105
+    },
+    {
+      "id": 137117001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Pop Striped Camo Skin",
+      "sort": 42108
+    },
+    {
+      "id": 137121001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Sand Contour Lines Skin",
+      "sort": 42110
+    },
+    {
+      "id": 137123001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Ocean Contour Lines Skin",
+      "sort": 42112
+    },
+    {
+      "id": 137126001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Jungle Contour Lines Skin",
+      "sort": 42115
+    },
+    {
+      "id": 137127001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Techno Contour Lines Skin",
+      "sort": 42116
+    },
+    {
+      "id": 137130001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Two-Tone Black/Gray Skin",
+      "sort": 42117
+    },
+    {
+      "id": 137131001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Two-Tone Red Skin",
+      "sort": 42118
+    },
+    {
+      "id": 137135001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Two-Tone Black/Yellow Skin",
+      "sort": 42122
+    },
+    {
+      "id": 137137001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Two-Tone Yellow/Red Skin",
+      "sort": 42124
+    },
+    {
+      "id": 137301001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- Legendary Skin",
+      "sort": 42200
+    },
+    {
+      "id": 137401001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- PREMIUM ACE PASS Gold Skin",
+      "sort": 42201
+    },
+    {
+      "id": 137402001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- PREMIUM ACE PASS Silver Skin",
+      "sort": 42202
+    },
+    {
+      "id": 137403001,
+      "plane": "su30sm_L001",
+      "name": "Su-30SM -MHY- PREMIUM ACE PASS Bronze Skin",
+      "sort": 42203
+    },
     {
       "id": 13010001,
       "plane": "a06e",
@@ -865,6 +1082,12 @@
       "plane": "a10c",
       "name": "A-10C Two-Tone Yellow/Red Skin",
       "sort": 1110124
+    },
+    {
+      "id": 1202001,
+      "plane": "a10c",
+      "name": "A-10C Desert Camo Skin",
+      "sort": 1110126
     },
     {
       "id": 31010001,
@@ -1347,6 +1570,12 @@
       "sort": 1600125
     },
     {
+      "id": 2202001,
+      "plane": "f02a",
+      "name": "F-2A Nagase Skin",
+      "sort": 1600126
+    },
+    {
       "id": 3010001,
       "plane": "f04e",
       "name": "F-4E Joker Skin",
@@ -1779,6 +2008,12 @@
       "sort": 1625124
     },
     {
+      "id": 23201001,
+      "plane": "f14d",
+      "name": "F-14D Blue Splinter Camo Skin",
+      "sort": 1625125
+    },
+    {
       "id": 23202001,
       "plane": "f14d",
       "name": "F-14D Zipang Skin",
@@ -1939,6 +2174,12 @@
       "plane": "f15c",
       "name": "F-15C Two-Tone Yellow/Red Skin",
       "sort": 1630124
+    },
+    {
+      "id": 4201001,
+      "plane": "f15c",
+      "name": "F-15C Climb King Skin",
+      "sort": 1630125
     },
     {
       "id": 25010001,
@@ -2373,6 +2614,30 @@
       "sort": 1640100
     },
     {
+      "id": 22112001,
+      "plane": "f16c",
+      "name": "F-16C Forest Striped Camo Skin",
+      "sort": 1640103
+    },
+    {
+      "id": 22113001,
+      "plane": "f16c",
+      "name": "F-16C Ocean Striped Camo Skin",
+      "sort": 1640104
+    },
+    {
+      "id": 22114001,
+      "plane": "f16c",
+      "name": "F-16C Blood Striped Camo Skin",
+      "sort": 1640105
+    },
+    {
+      "id": 22117001,
+      "plane": "f16c",
+      "name": "F-16C Pop Striped Camo Skin",
+      "sort": 1640108
+    },
+    {
       "id": 22130001,
       "plane": "f16c",
       "name": "F-16C Two-Tone Black/Gray Skin",
@@ -2509,6 +2774,30 @@
       "plane": "f22a",
       "name": "F-22A I3 Skin",
       "sort": 1650100
+    },
+    {
+      "id": 5112001,
+      "plane": "f22a",
+      "name": "F-22A Forest Striped Camo Skin",
+      "sort": 1650103
+    },
+    {
+      "id": 5113001,
+      "plane": "f22a",
+      "name": "F-22A Ocean Striped Camo Skin",
+      "sort": 1650104
+    },
+    {
+      "id": 5114001,
+      "plane": "f22a",
+      "name": "F-22A Blood Striped Camo Skin",
+      "sort": 1650105
+    },
+    {
+      "id": 5117001,
+      "plane": "f22a",
+      "name": "F-22A Pop Striped Camo Skin",
+      "sort": 1650108
     },
     {
       "id": 5130001,
@@ -2865,6 +3154,12 @@
       "sort": 1680124
     },
     {
+      "id": 7202001,
+      "plane": "f18c",
+      "name": "F/A-18C Arctic Splinter Camo Skin",
+      "sort": 1680126
+    },
+    {
       "id": 32010001,
       "plane": "f18e",
       "name": "F/A-18E Joker Skin",
@@ -2971,6 +3266,30 @@
       "plane": "f18e",
       "name": "F/A-18E I3 Skin",
       "sort": 1685100
+    },
+    {
+      "id": 32112001,
+      "plane": "f18e",
+      "name": "F/A-18E Forest Striped Camo Skin",
+      "sort": 1685103
+    },
+    {
+      "id": 32113001,
+      "plane": "f18e",
+      "name": "F/A-18E Ocean Striped Camo Skin",
+      "sort": 1685104
+    },
+    {
+      "id": 32114001,
+      "plane": "f18e",
+      "name": "F/A-18E Blood Striped Camo Skin",
+      "sort": 1685105
+    },
+    {
+      "id": 32117001,
+      "plane": "f18e",
+      "name": "F/A-18E Pop Striped Camo Skin",
+      "sort": 1685108
     },
     {
       "id": 32130001,
@@ -3483,6 +3802,12 @@
       "sort": 2020124
     },
     {
+      "id": 17201001,
+      "plane": "mr2k",
+      "name": "Mirage 2000-5 Experimental Skin",
+      "sort": 2020125
+    },
+    {
       "id": 14010001,
       "plane": "rflm",
       "name": "Rafale M Joker Skin",
@@ -3969,6 +4294,12 @@
       "sort": 3000124
     },
     {
+      "id": 27201001,
+      "plane": "m21b",
+      "name": "MiG-21bis Yellow Rider Skin",
+      "sort": 3000125
+    },
+    {
       "id": 27202001,
       "plane": "m21b",
       "name": "MiG-21bis Red Jet Skin",
@@ -4135,6 +4466,12 @@
       "plane": "m29a",
       "name": "MiG-29A Two-Tone Yellow/Red Skin",
       "sort": 3010124
+    },
+    {
+      "id": 20201001,
+      "plane": "m29a",
+      "name": "MiG-29A Blue Camo Skin",
+      "sort": 3010125
     },
     {
       "id": 20202001,
@@ -5019,6 +5356,30 @@
       "sort": 3160100
     },
     {
+      "id": 26121001,
+      "plane": "su47",
+      "name": "Su-47 Sand Contour Lines Skin",
+      "sort": 3160110
+    },
+    {
+      "id": 26123001,
+      "plane": "su47",
+      "name": "Su-47 Ocean Contour Lines Skin",
+      "sort": 3160112
+    },
+    {
+      "id": 26126001,
+      "plane": "su47",
+      "name": "Su-47 Jungle Contour Lines Skin",
+      "sort": 3160115
+    },
+    {
+      "id": 26127001,
+      "plane": "su47",
+      "name": "Su-47 Techno Contour Lines Skin",
+      "sort": 3160116
+    },
+    {
       "id": 26130001,
       "plane": "su47",
       "name": "Su-47 Two-Tone Black/Gray Skin",
@@ -5041,6 +5402,12 @@
       "plane": "su47",
       "name": "Su-47 Two-Tone Yellow/Red Skin",
       "sort": 3160124
+    },
+    {
+      "id": 26201001,
+      "plane": "su47",
+      "name": "Su-47 Blue Splinter Camo Skin",
+      "sort": 3160125
     },
     {
       "id": 26202001,
@@ -5577,6 +5944,12 @@
       "sort": 4100124
     },
     {
+      "id": 19202001,
+      "plane": "ea36",
+      "name": "EA-36 Night Camo Skin",
+      "sort": 4100126
+    },
+    {
       "id": 18010001,
       "plane": "fa36",
       "name": "FA-36 Joker Skin",
@@ -5845,6 +6218,60 @@
       "plane": "x40a",
       "name": "X-40 I3 Skin",
       "sort": 4300100
+    },
+    {
+      "id": 16121001,
+      "plane": "x40a",
+      "name": "X-40 Sand Contour Lines Skin",
+      "sort": 4300110
+    },
+    {
+      "id": 16123001,
+      "plane": "x40a",
+      "name": "X-40 Ocean Contour Lines Skin",
+      "sort": 4300112
+    },
+    {
+      "id": 16126001,
+      "plane": "x40a",
+      "name": "X-40 Jungle Contour Lines Skin",
+      "sort": 4300115
+    },
+    {
+      "id": 16127001,
+      "plane": "x40a",
+      "name": "X-40 Techno Contour Lines Skin",
+      "sort": 4300116
+    },
+    {
+      "id": 16130001,
+      "plane": "x40a",
+      "name": "X-40 Two-Tone Black/Gray Skin",
+      "sort": 4300117
+    },
+    {
+      "id": 16131001,
+      "plane": "x40a",
+      "name": "X-40 Two-Tone Red Skin",
+      "sort": 4300118
+    },
+    {
+      "id": 16135001,
+      "plane": "x40a",
+      "name": "X-40 Two-Tone Black/Yellow Skin",
+      "sort": 4300122
+    },
+    {
+      "id": 16137001,
+      "plane": "x40a",
+      "name": "X-40 Two-Tone Yellow/Red Skin",
+      "sort": 4300124
+    },
+    {
+      "id": 16201001,
+      "plane": "x40a",
+      "name": "X-40 Blue Metal Skin",
+      "sort": 4300125
     }
   ],
   "emblems": [
@@ -6554,6 +6981,41 @@
       "sort": 400460
     },
     {
+      "id": 222003,
+      "name": "Apollon Oil Tech",
+      "sort": 400470
+    },
+    {
+      "id": 223003,
+      "name": "Meteor Energy",
+      "sort": 400480
+    },
+    {
+      "id": 224003,
+      "name": "Cosmology Connections",
+      "sort": 400490
+    },
+    {
+      "id": 226003,
+      "name": "Round Table",
+      "sort": 400510
+    },
+    {
+      "id": 661003,
+      "name": "Free Erusea",
+      "sort": 625380
+    },
+    {
+      "id": 662003,
+      "name": "Free Erusea (Basic)",
+      "sort": 625390
+    },
+    {
+      "id": 663003,
+      "name": "Free Erusea (Basic / Low-Vis 1)",
+      "sort": 625400
+    },
+    {
       "id": 446003,
       "name": "Galm",
       "sort": 630000
@@ -6734,6 +7196,186 @@
       "sort": 631070
     },
     {
+      "id": 779003,
+      "name": "Federal Republic of Aurelia",
+      "sort": 640000
+    },
+    {
+      "id": 780003,
+      "name": "Federal Republic of Aurelia (Basic)",
+      "sort": 640001
+    },
+    {
+      "id": 781003,
+      "name": "Federal Republic of Aurelia (Basic / Low-Vis 1)",
+      "sort": 640002
+    },
+    {
+      "id": 782003,
+      "name": "Democratic Republic of Leasath",
+      "sort": 640003
+    },
+    {
+      "id": 783003,
+      "name": "Democratic Republic of Leasath (Basic)",
+      "sort": 640004
+    },
+    {
+      "id": 784003,
+      "name": "Democratic Republic of Leasath (Basic / Low-Vis 1)",
+      "sort": 640005
+    },
+    {
+      "id": 772003,
+      "name": "WNE",
+      "sort": 670000
+    },
+    {
+      "id": 773003,
+      "name": "Arrowblades",
+      "sort": 670001
+    },
+    {
+      "id": 774003,
+      "name": "Arrowblades (Low-Vis 1)",
+      "sort": 670002
+    },
+    {
+      "id": 775003,
+      "name": "Arrowblades (Low-Vis 2)",
+      "sort": 670003
+    },
+    {
+      "id": 776003,
+      "name": "Arrowblades (Low-Vis 3)",
+      "sort": 670004
+    },
+    {
+      "id": 777003,
+      "name": "Bone Arrow",
+      "sort": 670005
+    },
+    {
+      "id": 778003,
+      "name": "Reaper \"Ribbon\"",
+      "sort": 670006
+    },
+    {
+      "id": 573003,
+      "name": "Count",
+      "sort": 680040
+    },
+    {
+      "id": 639003,
+      "name": "Sol",
+      "sort": 680700
+    },
+    {
+      "id": 640003,
+      "name": "Sol (Low-Vis 1)",
+      "sort": 680710
+    },
+    {
+      "id": 641003,
+      "name": "Sol (Low-Vis 2)",
+      "sort": 680720
+    },
+    {
+      "id": 642003,
+      "name": "Sol (Low-Vis 3)",
+      "sort": 680730
+    },
+    {
+      "id": 643003,
+      "name": "Mimic (Basic)",
+      "sort": 680740
+    },
+    {
+      "id": 644003,
+      "name": "Mimic (Basic / Low-Vis 1)",
+      "sort": 680750
+    },
+    {
+      "id": 645003,
+      "name": "Mimic (Basic / Low-Vis 2)",
+      "sort": 680760
+    },
+    {
+      "id": 646003,
+      "name": "Ghost (Basic)",
+      "sort": 680770
+    },
+    {
+      "id": 647003,
+      "name": "Ghost (Basic / Low-Vis 1)",
+      "sort": 680780
+    },
+    {
+      "id": 648003,
+      "name": "Ghost (Basic / Low-Vis 2)",
+      "sort": 680790
+    },
+    {
+      "id": 649003,
+      "name": "ISEV",
+      "sort": 680800
+    },
+    {
+      "id": 650003,
+      "name": "ISEV (Low-Vis 1)",
+      "sort": 680810
+    },
+    {
+      "id": 651003,
+      "name": "ISEV (Low-Vis 2)",
+      "sort": 680820
+    },
+    {
+      "id": 652003,
+      "name": "ISEV (Low-Vis 3)",
+      "sort": 680830
+    },
+    {
+      "id": 653003,
+      "name": "The Kingdom of Erusea",
+      "sort": 680840
+    },
+    {
+      "id": 654003,
+      "name": "The Kingdom of Erusea (Basic)",
+      "sort": 680850
+    },
+    {
+      "id": 655003,
+      "name": "The Kingdom of Erusea (Basic / Low-Vis 1)",
+      "sort": 680860
+    },
+    {
+      "id": 656003,
+      "name": "EASA",
+      "sort": 680870
+    },
+    {
+      "id": 657003,
+      "name": "EASA (Basic)",
+      "sort": 680880
+    },
+    {
+      "id": 658003,
+      "name": "Voslage",
+      "sort": 680890
+    },
+    {
+      "id": 659003,
+      "name": "Voslage (Low-Vis 1)",
+      "sort": 680900
+    },
+    {
+      "id": 660003,
+      "name": "IUN",
+      "sort": 680910
+    },
+    {
       "id": 230003,
       "name": "Flame",
       "sort": 730000
@@ -6752,6 +7394,66 @@
       "id": 233003,
       "name": "Flame (Low-Vis 3)",
       "sort": 730030
+    },
+    {
+      "id": 234003,
+      "name": "Lightning",
+      "sort": 730040
+    },
+    {
+      "id": 235003,
+      "name": "Lightning (Low-Vis 1)",
+      "sort": 730050
+    },
+    {
+      "id": 236003,
+      "name": "Lightning (Low-Vis 2)",
+      "sort": 730060
+    },
+    {
+      "id": 237003,
+      "name": "Lightning (Low-Vis 3)",
+      "sort": 730070
+    },
+    {
+      "id": 238003,
+      "name": "Big Wave",
+      "sort": 730080
+    },
+    {
+      "id": 239003,
+      "name": "Big Wave (Low-Vis 1)",
+      "sort": 730090
+    },
+    {
+      "id": 240003,
+      "name": "Big Wave (Low-Vis 2)",
+      "sort": 730100
+    },
+    {
+      "id": 241003,
+      "name": "Big Wave (Low-Vis 3)",
+      "sort": 730110
+    },
+    {
+      "id": 242003,
+      "name": "Snowflake",
+      "sort": 730120
+    },
+    {
+      "id": 243003,
+      "name": "Snowflake (Low-Vis 1)",
+      "sort": 730130
+    },
+    {
+      "id": 244003,
+      "name": "Snowflake (Low-Vis 2)",
+      "sort": 730140
+    },
+    {
+      "id": 245003,
+      "name": "Snowflake (Low-Vis 3)",
+      "sort": 730150
     },
     {
       "id": 71003,
@@ -7272,6 +7974,16 @@
       "id": 174003,
       "name": "Air Force \"99\"",
       "sort": 741030
+    },
+    {
+      "id": 770003,
+      "name": "ACE COMBAT 30th Anniversary",
+      "sort": 800000
+    },
+    {
+      "id": 771003,
+      "name": "Happy New Year 2027 ”Nugget”",
+      "sort": 800001
     }
   ],
   "missions": [

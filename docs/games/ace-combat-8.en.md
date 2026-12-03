@@ -128,6 +128,7 @@ Compared with [RivaTesu/ac8-save-editor](https://github.com/RivaTesu/ac8-save-ed
 - Module: `src/games/ace-combat-8/`
 - Snapshot script: `node scripts/ac8-snapshot-save.mjs <Campaign.sav> [out.json]`
 - Name catalog: `node scripts/ac8-extract-catalog.mjs <ac8-save-editor/assets>` (writes `src/games/ace-combat-8/data/catalog.json`; does not copy PNGs)
+- Ver.1.02.000 (Steam build 26581806) appends Su-30SM Flanker-H -MIHALY-, 69 skins, and 57 emblems. Current catalog: 37 aircraft, 951 skins, 342 emblems.
 - Design: [2026-10-02](../design/2026-10-02-ace-combat-8-design.md) · [deepening 2026-10-04](../design/2026-10-04-ace-combat-8-deepening-design.md)
 
 Back to [README](../../README.en.md).

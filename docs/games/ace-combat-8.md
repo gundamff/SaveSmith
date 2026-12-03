@@ -128,6 +128,7 @@ Checksum = FCrc::MemCrc32(PackedDataBytes, FCrc::StrCrc32(TEXT("XnMVqmFJnH!2")))
 - 模块代码：`src/games/ace-combat-8/`
 - 字段快照脚本：`node scripts/ac8-snapshot-save.mjs <Campaign.sav> [out.json]`
 - 名称表提取：`node scripts/ac8-extract-catalog.mjs <ac8-save-editor/assets>`（写入 `src/games/ace-combat-8/data/catalog.json`；不复制 PNG）
+- Ver.1.02.000（Steam build 26581806）在该表上追加了 Su-30SM Flanker-H -MIHALY-、69 个涂装、57 个徽章。当前目录：机体 37、涂装 951、徽章 342。
 - 设计：[2026-10-02](../design/2026-10-02-ace-combat-8-design.md) · [深化 2026-10-04](../design/2026-10-04-ace-combat-8-deepening-design.md)
 
 返回 [README](../../README.md)。

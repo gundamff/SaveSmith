@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [0.18.5] - 2026-12-03
+
+### Added
+
+- **ACE COMBAT 8**: catalog now includes Ver.1.02.000 (Steam build 26581806) Su-30SM Flanker-H -MIHALY- with SP weapons 8AAM / HPAA / LASM, plus 69 skins and 57 emblems from that update. Toggles still write the campaign save the same way.
+
 ## [0.18.4] - 2026-12-02
 
 ### Fixed
