@@ -8,6 +8,13 @@ import {
   sealBag,
   type StringBag
 } from './model/bag'
+import { readUnlockAllVideo, writeUnlockAllVideo, UNLOCK_ALL_VIDEO_KEY } from './model/codex'
+import {
+  projectFavorability,
+  writeFavorability,
+  fillAllFavorability,
+  type FavorabilityKey
+} from './model/favorability'
 import { projectResources, writeResource, type ResourceKey } from './model/resources'
 
 export interface Re2IraState {
@@ -20,7 +27,11 @@ export interface Re2IraState {
   savedRaw: Record<string, unknown>
   data: Record<string, string>
   resources: Record<ResourceKey, number>
+  favorability: Record<FavorabilityKey, number>
+  unlockAllVideo: boolean
   dirty: boolean
+  dirtySlot: boolean
+  dirtyOuterKeys: Set<string>
 }
 
 export function parse(files: SlotBytes[], ctx?: ParseContext): Re2IraState {
@@ -44,15 +55,47 @@ export function parse(files: SlotBytes[], ctx?: ParseContext): Re2IraState {
     savedRaw: parsed.raw,
     data: parsed.Data,
     resources: projectResources(parsed.Data),
-    dirty: false
+    favorability: projectFavorability(parsed.Data),
+    unlockAllVideo: readUnlockAllVideo(opened.bag),
+    dirty: false,
+    dirtySlot: false,
+    dirtyOuterKeys: new Set()
   }
+}
+
+function commitSlotData(state: Re2IraState): void {
+  state.savedRaw.Data = state.data
+  state.bag.set(`${state.slotId}_Data`, JSON.stringify(state.savedRaw))
 }
 
 export function setResource(state: Re2IraState, key: ResourceKey, value: number): void {
   writeResource(state.data, key, value)
-  state.savedRaw.Data = state.data
-  state.bag.set(`${state.slotId}_Data`, JSON.stringify(state.savedRaw))
+  commitSlotData(state)
   state.resources = projectResources(state.data)
+  state.dirtySlot = true
+  state.dirty = true
+}
+
+export function setFavorability(state: Re2IraState, key: FavorabilityKey, value: number): void {
+  writeFavorability(state.data, key, value)
+  commitSlotData(state)
+  state.favorability = projectFavorability(state.data)
+  state.dirtySlot = true
+  state.dirty = true
+}
+
+export function fillFavorability(state: Re2IraState): void {
+  fillAllFavorability(state.data)
+  commitSlotData(state)
+  state.favorability = projectFavorability(state.data)
+  state.dirtySlot = true
+  state.dirty = true
+}
+
+export function setUnlockAllVideo(state: Re2IraState, enabled: boolean): void {
+  writeUnlockAllVideo(state.bag, enabled)
+  state.unlockAllVideo = enabled
+  state.dirtyOuterKeys.add(UNLOCK_ALL_VIDEO_KEY)
   state.dirty = true
 }
 
@@ -61,7 +104,8 @@ export function serialize(state: Re2IraState): SerializedFile[] {
     bag: state.bag,
     rawPlain: state.rawPlain,
     originalCipher: state.originalCipher,
-    dirtySlotIds: state.dirty ? new Set([state.slotId]) : new Set()
+    dirtySlotIds: state.dirtySlot ? new Set([state.slotId]) : new Set(),
+    dirtyOuterKeys: state.dirtyOuterKeys
   })
   return [{ relativePath: state.relativePath, bytes }]
 }
@@ -69,6 +113,10 @@ export function serialize(state: Re2IraState): SerializedFile[] {
 export function validate(state: Re2IraState): ValidationIssue[] {
   const issues: ValidationIssue[] = []
   for (const [k, v] of Object.entries(state.resources)) {
+    if (v === undefined) continue
+    if (!Number.isInteger(v) || v < 0) issues.push({ code: 'INVALID_FORMAT', args: [k] })
+  }
+  for (const [k, v] of Object.entries(state.favorability)) {
     if (v === undefined) continue
     if (!Number.isInteger(v) || v < 0) issues.push({ code: 'INVALID_FORMAT', args: [k] })
   }
