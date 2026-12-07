@@ -129,4 +129,49 @@ describe('re2ira bag', () => {
     expect(plainAfter).toContain(`${keyToken}:${JSON.stringify(manualUpdated)}`)
     expect(plainAfter).toContain('property_Property_Money\\":\\"4242')
   })
+
+  it('sealBag inserts missing IsUnLockAllVideo outer key', () => {
+    const cipher = makeCipherFixture()
+    const opened = openBagFromCipher(cipher)
+    expect(opened.bag.has('IsUnLockAllVideo')).toBe(false)
+    opened.bag.set('IsUnLockAllVideo', 'True')
+    const sealed = sealBag({
+      bag: opened.bag,
+      rawPlain: opened.rawPlain,
+      originalCipher: opened.originalCipher,
+      dirtySlotIds: new Set(),
+      dirtyOuterKeys: new Set(['IsUnLockAllVideo'])
+    })
+    const bagObj = JSON.parse(new TextDecoder().decode(decryptSaveDat(sealed))) as Record<string, unknown>
+    expect(bagObj.IsUnLockAllVideo).toBe('True')
+    expect(bagObj.Language).toBe('Chinese')
+  })
+
+  it('sealBag replaces existing outer string key', () => {
+    const cipher = makeCipherFixture()
+    const opened = openBagFromCipher(cipher)
+    opened.bag.set('Language', 'English')
+    const sealed = sealBag({
+      bag: opened.bag,
+      rawPlain: opened.rawPlain,
+      originalCipher: opened.originalCipher,
+      dirtySlotIds: new Set(),
+      dirtyOuterKeys: new Set(['Language'])
+    })
+    const bagObj = JSON.parse(new TextDecoder().decode(decryptSaveDat(sealed))) as Record<string, unknown>
+    expect(bagObj.Language).toBe('English')
+  })
+
+  it('sealBag empty dirtySlotIds and empty dirtyOuterKeys returns identical cipher', () => {
+    const cipher = makeCipherFixture()
+    const opened = openBagFromCipher(cipher)
+    const sealed = sealBag({
+      bag: opened.bag,
+      rawPlain: opened.rawPlain,
+      originalCipher: opened.originalCipher,
+      dirtySlotIds: new Set(),
+      dirtyOuterKeys: new Set()
+    })
+    expect(sealed).toEqual(opened.originalCipher)
+  })
 })

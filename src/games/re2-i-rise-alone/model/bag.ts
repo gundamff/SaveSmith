@@ -231,13 +231,35 @@ function replaceJsonStringProperty(plain: string, propKey: string, unescapedStri
   return plain.slice(0, valueStart) + escaped + plain.slice(end)
 }
 
+export function upsertJsonStringProperty(
+  plain: string,
+  propKey: string,
+  unescapedStringValue: string
+): string {
+  try {
+    return replaceJsonStringProperty(plain, propKey, unescapedStringValue)
+  } catch (e) {
+    if (!(e instanceof ModuleError) || e.code !== 'MISSING_FIELD') throw e
+  }
+  // Insert after first top-level `{`
+  let i = 0
+  while (i < plain.length && plain[i] !== '{') i++
+  if (i >= plain.length) throw new ModuleError('INVALID_FORMAT', ['bag'])
+  const escapedKey = JSON.stringify(propKey)
+  const escapedVal = JSON.stringify(unescapedStringValue)
+  const insertion = `${escapedKey}:${escapedVal},`
+  return plain.slice(0, i + 1) + insertion + plain.slice(i + 1)
+}
+
 export function sealBag(args: {
   bag: StringBag
   rawPlain: string
   originalCipher: Uint8Array
   dirtySlotIds: ReadonlySet<string>
+  dirtyOuterKeys?: ReadonlySet<string>
 }): Uint8Array {
-  if (args.dirtySlotIds.size === 0) {
+  const outer = args.dirtyOuterKeys ?? new Set<string>()
+  if (args.dirtySlotIds.size === 0 && outer.size === 0) {
     return new Uint8Array(args.originalCipher)
   }
   let plain = args.rawPlain
@@ -246,6 +268,11 @@ export function sealBag(args: {
     const newValue = args.bag.get(dataKey)
     if (newValue === undefined) throw new ModuleError('MISSING_FIELD', [dataKey])
     plain = replaceJsonStringProperty(plain, dataKey, newValue)
+  }
+  for (const key of outer) {
+    const newValue = args.bag.get(key)
+    if (newValue === undefined) throw new ModuleError('MISSING_FIELD', [key])
+    plain = upsertJsonStringProperty(plain, key, newValue)
   }
   return encryptSaveDat(new TextEncoder().encode(plain))
 }
