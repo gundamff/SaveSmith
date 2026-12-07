@@ -819,18 +819,17 @@ export const zh: MessageTree = {
       LBNFavorability: '老板娘',
       LQTFavorability: '李青铜',
       XFPFavorability: '小富婆',
-      XXGFavorability: 'XXG',
-      WDLYFavorability: 'WDLY',
-      ZXSNFavorability: 'ZXSN',
-      DBNFavorability: 'DBN',
-      MSFavorability: 'MS',
-      PZFavorability: 'PZ',
-      XJMFavorability: 'XJM',
-      LJFavorability: '雷军',
-      NAMFavorability: 'NAM'
+      XXGFavorability: '吸血鬼',
+      WDLYFavorability: '公司老板',
+      ZXSNFavorability: '神秘少女',
+      DBNFavorability: '贷款人',
+      MSFavorability: '秘书',
+      PZFavorability: '盆栽',
+      XJMFavorability: '洗脚妹',
+      LJFavorability: '李啾啾',
+      NAMFavorability: '女按摩师'
     },
     codex: {
-      hint: '账号级：写入 IsUnLockAllVideo，与当前选中槽无关。先退出游戏；Steam Cloud 可能回滚。若开启后故事仍大面积锁定，需再解包查其它键。',
       unlockAll: '解锁全部图鉴故事',
       unlocked: '已开启全解锁',
       locked: '未开启全解锁'

@@ -830,18 +830,17 @@ export const en: MessageTree = {
       LBNFavorability: 'Shop owner',
       LQTFavorability: 'Li Qingtong',
       XFPFavorability: 'Rich girl',
-      XXGFavorability: 'XXG',
-      WDLYFavorability: 'WDLY',
-      ZXSNFavorability: 'ZXSN',
-      DBNFavorability: 'DBN',
-      MSFavorability: 'MS',
-      PZFavorability: 'PZ',
-      XJMFavorability: 'XJM',
-      LJFavorability: 'Lei Jun',
-      NAMFavorability: 'NAM'
+      XXGFavorability: 'Vampire',
+      WDLYFavorability: 'Company boss',
+      ZXSNFavorability: 'Mysterious girl',
+      DBNFavorability: 'Lender',
+      MSFavorability: 'Secretary',
+      PZFavorability: 'Penzai',
+      XJMFavorability: 'Footbath girl',
+      LJFavorability: 'Li Jiujiu',
+      NAMFavorability: 'Female masseuse'
     },
     codex: {
-      hint: 'Account-wide: writes IsUnLockAllVideo, independent of the selected slot. Quit the game first; Steam Cloud may roll back. If stories stay locked after enabling, unpack the save to find other keys.',
       unlockAll: 'Unlock all codex stories',
       unlocked: 'Full unlock enabled',
       locked: 'Full unlock disabled'

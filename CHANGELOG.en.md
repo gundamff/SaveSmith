@@ -4,10 +4,12 @@
 
 ## [Unreleased]
 
+## [0.18.7] - 2026-12-07
+
 ### Added
 
-- **Re2 I Rise Alone**: Favorability tab (current-slot whitelisted `*Favorability`, missing keys created, fill-all)
-- **Re2 I Rise Alone**: Codex tab account-level “unlock all codex stories” (`IsUnLockAllVideo` on outer bag); profile `???` out of scope; if stories stay locked after enable, follow HANDTEST gate before claiming complete
+- **Re2 I Rise Alone**: Favorability tab (current-slot whitelisted `*Favorability`, missing keys created, fill-all; Chinese labels from unpack mapping)
+- **Re2 I Rise Alone**: Codex tab “unlock all codex stories” (`IsUnLockAllVideo` on outer bag); profile `???` out of scope
 
 ## [0.18.6] - 2026-12-07
 

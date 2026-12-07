@@ -24,7 +24,6 @@ function onToggle(enabled: string | number | boolean): void {
 
 <template>
   <div class="r2ira-codex" :data-ss-rev="editor.rev">
-    <p class="r2ira-hint">{{ t('r2ira.codex.hint') }}</p>
     <div class="r2ira-codex-row">
       <span class="r2ira-codex-label">{{ t('r2ira.codex.unlockAll') }}</span>
       <el-switch :model-value="unlockAllVideo" @change="onToggle" />
@@ -34,12 +33,6 @@ function onToggle(enabled: string | number | boolean): void {
 </template>
 
 <style scoped>
-.r2ira-hint {
-  color: var(--el-text-color-secondary);
-  margin: 0 0 12px;
-  max-width: 520px;
-  line-height: 1.5;
-}
 .r2ira-codex-row {
   display: flex;
   align-items: center;
