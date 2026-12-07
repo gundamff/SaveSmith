@@ -17,6 +17,8 @@ Unofficial save-editing notes. Rights holder **Proudmate Entertainment** (Steam 
 | Tab | Content |
 |-----|---------|
 | Resources | All protagonist base stats (`GetAllPropertyKey`); missing keys are created on save |
+| Favorability | Whitelisted character favor for the **current slot** (`property_Property_*Favorability`); missing keys created on save; optional fill-all (999) |
+| Codex | Account-level toggle: outer bag `IsUnLockAllVideo` (`"True"` / `"False"`), independent of selected slot; inserted on save if missing |
 
 | UI | `Data` key |
 |----|------------|
@@ -29,9 +31,11 @@ Unofficial save-editing notes. Rights holder **Proudmate Entertainment** (Steam 
 | Money | `property_Property_Money` |
 | Pressure | `property_Property_Pressure` |
 
-**Rule:** all eight fields are always shown; missing keys display as 0 and are created when you save. On-screen values may include temporary round buffs.
+**Rule:** all eight resource fields and the favorability whitelist are always shown; missing keys display as 0 and are created when you save. On-screen values may include temporary round buffs.
 
-**Out of scope:** favorability (including `MMFavorability`), codex/unlocks, items, story flags, outer mgr bag, `CurKey`, etc.
+**Codex:** enabling “unlock all codex stories” only sets `IsUnLockAllVideo`; it does not populate `_globalUnLockSaveKeyStr`. If stories stay mostly locked in-game, unpack further before claiming codex support is complete. Character profile `???` entries (`property_Value_*`) are out of scope for this release.
+
+**Still out of scope:** per-entry codex toggles, items, story flags, `CurKey`, and other outer mgr keys besides `IsUnLockAllVideo`.
 
 AES-192-ECB-PKCS7 encrypted UTF-8 JSON bag (clean-room). Key derived from in-game constants; decryption uses the existing SaveSmith dependency `node-forge`—no standalone runtime bundled with this game module.
 
@@ -39,7 +43,7 @@ AES-192-ECB-PKCS7 encrypted UTF-8 JSON bag (clean-room). Key derived from in-gam
 
 1. **Fully quit the game** before saving edits.
 2. Prefer a **copy** of the save; the tool also auto-backs up.
-3. Saves replace only dirty slots’ `{uuid}_Data` strings; other outer keys and untouched slots stay as-is, then the whole bag is re-encrypted to `SaveData.dat`.
+3. Saves patch only dirty slots’ `{uuid}_Data` and dirty outer keys (e.g. codex `IsUnLockAllVideo`); untouched slots and other outer keys stay as-is, then the whole bag is re-encrypted to `SaveData.dat`.
 4. Steam Cloud syncs `*.dat` and may roll back local edits.
 5. No hard caps on validation; extreme values may be clamped or misbehave in-game.
 

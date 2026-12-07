@@ -378,3 +378,9 @@ WebView2 说明写在 [README.md](../README.md) / [README.en.md](../README.en.md
 - [ ] 游戏内确认行动力生效；存档出现 `property_Property_Execution`
 - [ ] 同法抽测酒量 `CapacityForLiquor`
 
+### R2IRA5. 好感度与图鉴（图鉴验收闸门）
+
+- [ ] 重生2：好感度改数后游戏内心形一致
+- [ ] 重生2：开启「解锁全部图鉴故事」后角色收集/故事列表解锁
+- [ ] 若图鉴仍大面积锁定：停止宣称完成，再解包（勿发版该项）
+
