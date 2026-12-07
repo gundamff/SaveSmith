@@ -3,7 +3,6 @@ import { ModuleError } from '@sdk/error'
 /**
  * Protagonist stats from FrameWork.Tool.GetAllPropertyKey():
  * Stamina, Wisdom, Charm, Morality, CapacityForLiquor, Execution, Money, Pressure.
- * Favorability (MMFavorability) stays out of phase-1.
  */
 export const RESOURCE_KEYS = [
   'Stamina',

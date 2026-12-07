@@ -806,7 +806,11 @@ export const en: MessageTree = {
     }
   },
   r2ira: {
-    tabs: { resources: 'Resources' },
+    tabs: {
+      resources: 'Resources',
+      favorability: 'Favorability',
+      codex: 'Codex'
+    },
     resources: {
       hint: 'All protagonist base stats are editable; missing keys are created on save. On-screen values may include temporary round buffs. Quit the game first; Steam Cloud may roll back.',
       Stamina: 'Physique',
@@ -817,6 +821,30 @@ export const en: MessageTree = {
       Execution: 'Action points',
       Money: 'Money',
       Pressure: 'Pressure'
+    },
+    favorability: {
+      hint: 'Favor for characters in the current save slot; missing keys are created on save. Fill all writes 999. Quit the game first.',
+      fillAll: 'Fill all',
+      MMFavorability: 'Younger sister',
+      BZPFavorability: 'Landlady',
+      LBNFavorability: 'Shop owner',
+      LQTFavorability: 'Li Qingtong',
+      XFPFavorability: 'Rich girl',
+      XXGFavorability: 'XXG',
+      WDLYFavorability: 'WDLY',
+      ZXSNFavorability: 'ZXSN',
+      DBNFavorability: 'DBN',
+      MSFavorability: 'MS',
+      PZFavorability: 'PZ',
+      XJMFavorability: 'XJM',
+      LJFavorability: 'Lei Jun',
+      NAMFavorability: 'NAM'
+    },
+    codex: {
+      hint: 'Account-wide: writes IsUnLockAllVideo, independent of the selected slot. Quit the game first; Steam Cloud may roll back. If stories stay locked after enabling, unpack the save to find other keys.',
+      unlockAll: 'Unlock all codex stories',
+      unlocked: 'Full unlock enabled',
+      locked: 'Full unlock disabled'
     }
   },
   error: {

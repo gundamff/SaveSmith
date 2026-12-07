@@ -795,7 +795,11 @@ export const zh: MessageTree = {
     }
   },
   r2ira: {
-    tabs: { resources: '资源' },
+    tabs: {
+      resources: '资源',
+      favorability: '好感度',
+      codex: '图鉴'
+    },
     resources: {
       hint: '主角全部基础属性均可改；缺键会写入存档。界面显示可能含回合临时加成，与基数不完全一致。请先退出游戏；Steam Cloud 可能回滚。',
       Stamina: '体能',
@@ -806,6 +810,30 @@ export const zh: MessageTree = {
       Execution: '行动力',
       Money: '金钱',
       Pressure: '压力'
+    },
+    favorability: {
+      hint: '当前存档槽角色好感；缺键保存时补建。一键拉满写入 999。请先退出游戏。',
+      fillAll: '一键拉满',
+      MMFavorability: '妹妹',
+      BZPFavorability: '包租婆',
+      LBNFavorability: '老板娘',
+      LQTFavorability: '李青铜',
+      XFPFavorability: '小富婆',
+      XXGFavorability: 'XXG',
+      WDLYFavorability: 'WDLY',
+      ZXSNFavorability: 'ZXSN',
+      DBNFavorability: 'DBN',
+      MSFavorability: 'MS',
+      PZFavorability: 'PZ',
+      XJMFavorability: 'XJM',
+      LJFavorability: '雷军',
+      NAMFavorability: 'NAM'
+    },
+    codex: {
+      hint: '账号级：写入 IsUnLockAllVideo，与当前选中槽无关。先退出游戏；Steam Cloud 可能回滚。若开启后故事仍大面积锁定，需再解包查其它键。',
+      unlockAll: '解锁全部图鉴故事',
+      unlocked: '已开启全解锁',
+      locked: '未开启全解锁'
     }
   },
   error: {
