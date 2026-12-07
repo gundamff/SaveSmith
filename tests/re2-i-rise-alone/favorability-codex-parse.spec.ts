@@ -25,6 +25,24 @@ describe('re2ira favorability+codex parse', () => {
     expect(slot.Data.property_Property_MMFavorability).toBe('88')
   })
 
+  it('setUnlockAllVideo alone does not dirty the slot', () => {
+    const bytes = makeCipherFixture()
+    const state = parse([{ relativePath: 'SaveData.dat', bytes }], { slotId: MANUAL_SLOT_ID })
+    const plainBefore = new TextDecoder().decode(decryptSaveDat(bytes))
+    const bagBefore = JSON.parse(plainBefore) as Record<string, string>
+    const slotDataBefore = bagBefore[`${MANUAL_SLOT_ID}_Data`]!
+
+    setUnlockAllVideo(state, true)
+    expect(state.dirtySlot).toBe(false)
+    expect(state.dirty).toBe(true)
+
+    const out = serialize(state)
+    const plain = new TextDecoder().decode(decryptSaveDat(out[0]!.bytes))
+    const bag = JSON.parse(plain) as Record<string, string>
+    expect(bag[`${MANUAL_SLOT_ID}_Data`]).toBe(slotDataBefore)
+    expect(bag.IsUnLockAllVideo).toBe('True')
+  })
+
   it('fillFavorability upserts all keys on current slot', () => {
     const state = parse([{ relativePath: 'SaveData.dat', bytes: makeCipherFixture() }], {
       slotId: AUTO_SLOT_ID

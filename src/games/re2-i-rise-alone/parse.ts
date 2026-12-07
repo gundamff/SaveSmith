@@ -34,6 +34,10 @@ export interface Re2IraState {
   dirtyOuterKeys: Set<string>
 }
 
+function syncDirty(state: Re2IraState): void {
+  state.dirty = state.dirtySlot || state.dirtyOuterKeys.size > 0
+}
+
 export function parse(files: SlotBytes[], ctx?: ParseContext): Re2IraState {
   const file = files.find((f) => /savedata\.dat$/i.test(f.relativePath.replace(/\\/g, '/')))
   if (!file) throw new ModuleError('MISSING_FIELD', ['SaveData.dat'])
@@ -73,7 +77,7 @@ export function setResource(state: Re2IraState, key: ResourceKey, value: number)
   commitSlotData(state)
   state.resources = projectResources(state.data)
   state.dirtySlot = true
-  state.dirty = true
+  syncDirty(state)
 }
 
 export function setFavorability(state: Re2IraState, key: FavorabilityKey, value: number): void {
@@ -81,7 +85,7 @@ export function setFavorability(state: Re2IraState, key: FavorabilityKey, value:
   commitSlotData(state)
   state.favorability = projectFavorability(state.data)
   state.dirtySlot = true
-  state.dirty = true
+  syncDirty(state)
 }
 
 export function fillFavorability(state: Re2IraState): void {
@@ -89,14 +93,14 @@ export function fillFavorability(state: Re2IraState): void {
   commitSlotData(state)
   state.favorability = projectFavorability(state.data)
   state.dirtySlot = true
-  state.dirty = true
+  syncDirty(state)
 }
 
 export function setUnlockAllVideo(state: Re2IraState, enabled: boolean): void {
   writeUnlockAllVideo(state.bag, enabled)
   state.unlockAllVideo = enabled
   state.dirtyOuterKeys.add(UNLOCK_ALL_VIDEO_KEY)
-  state.dirty = true
+  syncDirty(state)
 }
 
 export function serialize(state: Re2IraState): SerializedFile[] {
