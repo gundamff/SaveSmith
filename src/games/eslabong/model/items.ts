@@ -109,20 +109,42 @@ function statsFromStatsProp(raw: ResValue | undefined): ItemStatLine[] | null {
   return out
 }
 
-function rolledModifiersFromStats(stats: ItemStatLine[]): Record<string, number> {
+function numberRecord(raw: ResValue | undefined): Record<string, number> {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw) || isRawValue(raw)) return {}
   const out: Record<string, number> = {}
-  for (const line of stats) {
-    if (!line.statId) continue
-    const value =
-      typeof line.amount === 'number' && Number.isFinite(line.amount)
-        ? clampItemStatAmount(line.statId, line.amount)
-        : typeof line.ratio === 'number' && Number.isFinite(line.ratio)
-          ? line.ratio
-          : null
-    if (value === null) continue
-    out[line.statId] = value
+  for (const [key, value] of Object.entries(raw)) {
+    if (typeof value === 'number' && Number.isFinite(value)) out[key] = value
   }
   return out
+}
+
+function rolledModifiersFromStats(
+  stats: ItemStatLine[],
+  previous: Record<string, number>
+): { value: Record<string, number>; changed: boolean } {
+  const out: Record<string, number> = {}
+  let changed = false
+  for (const line of stats) {
+    if (!line.statId) continue
+    const prev = previous[line.statId]
+    const untouched = typeof prev === 'number' && prev === line.amount
+    const value =
+      untouched
+        ? line.amount
+        : typeof line.amount === 'number' && Number.isFinite(line.amount)
+          ? clampItemStatAmount(line.statId, line.amount)
+          : typeof line.ratio === 'number' && Number.isFinite(line.ratio)
+            ? line.ratio
+            : null
+    if (value === null) continue
+    if (!untouched) changed = true
+    out[line.statId] = value
+  }
+  const prevKeys = Object.keys(previous)
+  const nextKeys = Object.keys(out)
+  if (prevKeys.length !== nextKeys.length) changed = true
+  else if (prevKeys.some((key) => out[key] !== previous[key])) changed = true
+  return { value: out, changed }
 }
 
 function statsToPropValue(stats: ItemStatLine[]): ResValue {
@@ -203,12 +225,8 @@ export function applyItem(doc: ResourceDoc, row: ItemRow): void {
   writePropIfPresent(res, ITEM_EQUIPPED_SLOT_KEY, row.equippedSlot)
   writePropIfPresent(res, ITEM_INVENTORY_SLOT_KEY, row.inventorySlot)
 
-  const rolled = rolledModifiersFromStats(
-    row.stats.map((line) => ({
-      ...line,
-      amount: clampItemStatAmount(line.statId, line.amount)
-    }))
-  )
-  writePropValue(res, ITEM_ROLLED_MODIFIERS_KEY, rolled)
+  const previous = numberRecord(readPropValue(res, ITEM_ROLLED_MODIFIERS_KEY))
+  const rolled = rolledModifiersFromStats(row.stats, previous)
+  if (rolled.changed) writePropValue(res, ITEM_ROLLED_MODIFIERS_KEY, rolled.value)
   writePropIfPresent(res, ITEM_STATS_KEY, statsToPropValue(row.stats))
 }

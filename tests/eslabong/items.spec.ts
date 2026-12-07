@@ -194,6 +194,20 @@ describe('eslabong items model', () => {
     expect(slot?.value).toEqual({ kind: 'int', value: 3 })
   })
 
+  it('applyItem keeps an affix the game wrote outside the editor cap', () => {
+    const doc = makeItemDoc()
+    const item = doc.wire.resources[0]!
+    const rolled = item.properties.find((p) => p.name === ITEM_ROLLED_MODIFIERS_KEY)
+    if (!rolled || rolled.value.kind !== 'dict') throw new Error('expected rolled_modifiers dict')
+    rolled.value.entries.push({
+      key: { kind: 'string', value: 'hp_perc' },
+      value: { kind: 'int', value: -10 }
+    })
+    const row = listOwnedItems(doc)[0]!
+    applyItem(doc, row)
+    expect(listOwnedItems(doc)[0]!.stats.find((s) => s.statId === 'hp_perc')!.amount).toBe(-10)
+  })
+
   it('applyItem clamps stat amounts on write', () => {
     const doc = makeItemDoc()
     const [row] = listOwnedItems(doc)

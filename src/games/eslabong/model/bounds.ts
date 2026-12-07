@@ -83,22 +83,28 @@ const ITEM_STAT_BOUNDS: Record<string, NumBounds> = {
  */
 const DEFENSE_BOUNDS: NumBounds = { min: 0, max: 2, step: 0.001, quantize: false }
 
+/**
+ * Live save 2026-12-02: birth_move_speed up to 220.7, career_move_speed up to 260.2.
+ * The old cap of 200 rewrote every faster fighter on save.
+ */
+const MOVE_SPEED_BOUNDS: NumBounds = { min: 0, max: 400 }
+
 const FIGHTER_FIELD_BOUNDS: Record<string, NumBounds> = {
   birth_max_hp: { min: 0, max: 3000 },
   birth_max_mana: { min: 0, max: 600 },
   birth_max_stamina: { min: 0, max: 250 },
-  birth_move_speed: { min: 0, max: 200 },
+  birth_move_speed: MOVE_SPEED_BOUNDS,
   birth_defense: DEFENSE_BOUNDS,
   birth_damage_precise: { min: 0, max: 200 },
   growth_base_max_hp: { min: 0, max: 800 },
   growth_base_max_mana: { min: 0, max: 300 },
-  growth_base_move_speed: { min: 0, max: 200 },
+  growth_base_move_speed: MOVE_SPEED_BOUNDS,
   growth_base_defense: DEFENSE_BOUNDS,
   growth_base_damage: { min: 0, max: 500 },
   career_max_hp: { min: 0, max: 5000 },
   career_max_mana: { min: 0, max: 800 },
   career_max_stamina: { min: 0, max: 250 },
-  career_move_speed: { min: 0, max: 200 },
+  career_move_speed: MOVE_SPEED_BOUNDS,
   career_defense: DEFENSE_BOUNDS,
   career_damage: { min: 0, max: 800 },
   career_damage_precise: { min: 0, max: 200 }
@@ -130,7 +136,7 @@ export function fighterFieldBounds(fieldKey: string): NumBounds {
   if (fieldKey.includes('max_hp')) return { min: 0, max: 5000 }
   if (fieldKey.includes('max_mana')) return { min: 0, max: 800 }
   if (fieldKey.includes('max_stamina')) return { min: 0, max: 250 }
-  if (fieldKey.includes('move_speed')) return { min: 0, max: 200 }
+  if (fieldKey.includes('move_speed')) return MOVE_SPEED_BOUNDS
   if (fieldKey.includes('defense')) return DEFENSE_BOUNDS
   if (fieldKey.includes('damage')) return { min: 0, max: 800 }
   return GENERIC_FALLBACK

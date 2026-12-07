@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [0.18.6] - 2026-12-07
+
+### Fixed
+
+- **Eslabong**: untouched mercenary numbers are no longer rounded or capped on save. Career move speed in a live save reaches about 260; the old cap of 200 wrote every faster fighter as 200. Item affixes the game wrote outside the editor range are kept too.
+- **Eslabong**: saving no longer copies the skill list over the hotkey bar when the skills were not edited. Order, empty slots, and extra slots stay. Hotkeys are updated only when the skill list itself changes.
+- **Eslabong**: the experience cap is 20000, up from 5000. Autosaves already contain 5723, and opening a fighter no longer snaps that experience down to 5000.
+
 ## [0.18.5] - 2026-12-03
 
 ### Added

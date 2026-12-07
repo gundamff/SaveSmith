@@ -39,7 +39,11 @@ export const FIGHTER_ROSTER_PATH = 'owned_mercenaries' as const
  * Caps keep a small headroom above the observed soft ceiling without absurd values.
  */
 export const MAX_LEVEL = 50
-export const MAX_EXP = 5000
+/**
+ * Autosave 2026-12-07: level 16 fighters already at 5723.
+ * The old cap of 5000 made the number input snap those values on open.
+ */
+export const MAX_EXP = 20000
 
 /** Mercenary instance identity / display (on the fighter Resource). */
 export const FIGHTER_ID_KEY = 'instance_id' as const
@@ -54,8 +58,9 @@ export const FIGHTER_GROWTH_STYLES_KEY = 'growth_styles' as const
 /**
  * Skills live as a string array `active_abilities` (res://… paths), NOT skill_01 props
  * (skill_01 absent from string table / all resources on the dump).
- * Projected to FighterRow.skills as skill_01..skill_0N; apply writes active_abilities
- * and mirrors ability_hotkey_slots when that prop exists.
+ * Projected to FighterRow.skills as skill_01..skill_0N. apply writes active_abilities
+ * only when that list changed, and only then mirrors ability_hotkey_slots.
+ * An untouched hotkey bar can differ in order, empty slots, and length.
  */
 export const FIGHTER_ACTIVE_ABILITIES_KEY = 'active_abilities' as const
 export const FIGHTER_ABILITY_HOTKEY_SLOTS_KEY = 'ability_hotkey_slots' as const

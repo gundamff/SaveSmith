@@ -11,6 +11,7 @@ import {
   MAX_EXP,
   MAX_LEVEL
 } from '../../src/games/eslabong/model/fields'
+import { fighterFieldBounds } from '../../src/games/eslabong/model/bounds'
 import {
   applyFighter,
   clearInjury,
@@ -171,7 +172,7 @@ describe('eslabong fighters model', () => {
   it('locks roster path and progress caps from dump comments', () => {
     expect(FIGHTER_ROSTER_PATH).toBe('owned_mercenaries')
     expect(MAX_LEVEL).toBeGreaterThanOrEqual(43)
-    expect(MAX_EXP).toBeGreaterThanOrEqual(1380)
+    expect(MAX_EXP).toBeGreaterThanOrEqual(5723)
     expect(FIGHTER_BIRTH_KEYS.length).toBeGreaterThan(0)
     expect(FIGHTER_GROWTH_BASE_KEYS.length).toBeGreaterThan(0)
     expect(FIGHTER_CAREER_KEYS.length).toBeGreaterThan(0)
@@ -254,6 +255,53 @@ describe('eslabong fighters model', () => {
         { kind: 'string', value: 'res://Data/Abilities/c.tres' }
       ]
     })
+  })
+
+  it('applyFighter leaves hotkey slots alone when skills are unchanged', () => {
+    const doc = makeFighterDoc()
+    const fighter = doc.wire.resources[1]!
+    const hot = fighter.properties.find((p) => p.name === 'ability_hotkey_slots')
+    expect(hot).toBeTruthy()
+    hot!.value = {
+      kind: 'array',
+      items: [
+        { kind: 'string', value: 'res://Data/Abilities/c.tres' },
+        { kind: 'string', value: 'res://Data/Abilities/b.tres' },
+        { kind: 'string', value: 'res://Data/Abilities/a.tres' },
+        { kind: 'string', value: '' }
+      ]
+    }
+    const row = listFighters(doc)[0]!
+    applyFighter(doc, row)
+    expect(hot!.value).toMatchObject({
+      kind: 'array',
+      items: [
+        { kind: 'string', value: 'res://Data/Abilities/c.tres' },
+        { kind: 'string', value: 'res://Data/Abilities/b.tres' },
+        { kind: 'string', value: 'res://Data/Abilities/a.tres' },
+        { kind: 'string', value: '' }
+      ]
+    })
+  })
+
+  it('applyFighter keeps move speed the game wrote above the old editor cap', () => {
+    const doc = makeFighterDoc()
+    const fighter = doc.wire.resources[1]!
+    fighter.properties.push(
+      prop('birth_move_speed', { kind: 'double', value: 220.6811230488197 }),
+      prop('career_move_speed', { kind: 'double', value: 260.1616752074658 })
+    )
+    const row = listFighters(doc)[0]!
+    applyFighter(doc, row)
+    const kept = listFighters(doc)[0]!
+    expect(kept.birth.birth_move_speed).toBe(220.6811230488197)
+    expect(kept.career.career_move_speed).toBe(260.1616752074658)
+
+    row.career.career_move_speed = 9999
+    applyFighter(doc, row)
+    expect(listFighters(doc)[0]!.career.career_move_speed).toBe(
+      fighterFieldBounds('career_move_speed').max
+    )
   })
 
   it('clearInjury and maxProgress mutate the row only', () => {

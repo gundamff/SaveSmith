@@ -110,6 +110,10 @@ function writeNumberMap(res: IntResourceWire, map: Record<string, number>, keys:
   for (const [key, value] of Object.entries(map)) {
     if (!allowed.has(key)) continue
     if (typeof value !== 'number' || !Number.isFinite(value)) continue
+    // Clamp is for an edit. A value still equal to the wire was not edited;
+    // rounding or capping it rewrites every fighter on any save.
+    const current = readPropValue(res, key)
+    if (typeof current === 'number' && current === value) continue
     writePropValue(res, key, clampFighterField(key, value))
   }
 }
@@ -126,6 +130,11 @@ function readSkills(res: IntResourceWire): Record<string, string> {
     if (typeof item === 'string') out[skillKey(i)] = item
   })
   return out
+}
+
+function sameStringList(current: ResValue | undefined, next: readonly string[]): boolean {
+  if (!Array.isArray(current) || current.length !== next.length) return false
+  return current.every((item, i) => item === next[i])
 }
 
 function skillsToArray(skills: Record<string, string>): string[] {
@@ -220,9 +229,12 @@ export function applyFighter(doc: ResourceDoc, row: FighterRow): void {
   writeNumberMap(res, row.career, FIGHTER_CAREER_KEYS)
 
   const skillArr = skillsToArray(row.skills)
-  writePropValue(res, FIGHTER_ACTIVE_ABILITIES_KEY, skillArr)
-  if (getProp(res, FIGHTER_ABILITY_HOTKEY_SLOTS_KEY)) {
-    writePropValue(res, FIGHTER_ABILITY_HOTKEY_SLOTS_KEY, skillArr)
+  const currentSkills = readPropValue(res, FIGHTER_ACTIVE_ABILITIES_KEY)
+  if (!sameStringList(currentSkills, skillArr)) {
+    writePropValue(res, FIGHTER_ACTIVE_ABILITIES_KEY, skillArr)
+    if (getProp(res, FIGHTER_ABILITY_HOTKEY_SLOTS_KEY)) {
+      writePropValue(res, FIGHTER_ABILITY_HOTKEY_SLOTS_KEY, skillArr)
+    }
   }
 
   writePropValue(res, FIGHTER_INJURED_KEY, row.injured)

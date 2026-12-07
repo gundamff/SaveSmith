@@ -168,12 +168,14 @@ function setStatField(
   })
 }
 
-function statAmountMin(statId: string): number {
-  return itemStatBounds(statId).min
+function statAmountMin(statId: string, value?: number): number {
+  const bound = itemStatBounds(statId).min
+  return typeof value === 'number' && Number.isFinite(value) ? Math.min(bound, value) : bound
 }
 
-function statAmountMax(statId: string): number {
-  return itemStatBounds(statId).max
+function statAmountMax(statId: string, value?: number): number {
+  const bound = itemStatBounds(statId).max
+  return typeof value === 'number' && Number.isFinite(value) ? Math.max(bound, value) : bound
 }
 
 function statAmountStep(statId: string): number {
@@ -282,8 +284,8 @@ function statOptionLabel(id: string): string {
             <el-form-item :label="t('es.items.amount')">
               <el-input-number
                 :model-value="row.amount"
-                :min="statAmountMin(row.statId)"
-                :max="statAmountMax(row.statId)"
+                :min="statAmountMin(row.statId, row.amount)"
+                :max="statAmountMax(row.statId, row.amount)"
                 :step="statAmountStep(row.statId)"
                 controls-position="right"
                 @update:model-value="(v) => setStatField(row.index, 'amount', v ?? undefined)"

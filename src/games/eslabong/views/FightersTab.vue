@@ -213,7 +213,10 @@ function setNum(
   if (v === undefined || Number.isNaN(v)) return
   let n = v
   if (field === 'level') n = Math.max(0, Math.min(MAX_LEVEL, Math.floor(v)))
-  else if (field === 'experience') n = Math.max(0, Math.min(MAX_EXP, Math.floor(v)))
+  else if (field === 'experience') {
+    const cap = Math.max(MAX_EXP, draft.experience)
+    n = Math.max(0, Math.min(cap, Math.floor(v)))
+  }
   else n = clampFighterField('injury_battles_remaining', Math.max(0, Math.floor(v)))
   draft[field] = n
   withFighter(selectedIndex.value, (row) => {
@@ -268,24 +271,28 @@ function setEquippedExceptional(itemIndex: number, v: boolean | string | number)
   })
 }
 
-function fieldMin(key: string): number {
-  return fighterFieldBounds(key).min
+function fieldMin(key: string, value?: number): number {
+  const bound = fighterFieldBounds(key).min
+  return typeof value === 'number' && Number.isFinite(value) ? Math.min(bound, value) : bound
 }
 
-function fieldMax(key: string): number {
-  return fighterFieldBounds(key).max
+function fieldMax(key: string, value?: number): number {
+  const bound = fighterFieldBounds(key).max
+  return typeof value === 'number' && Number.isFinite(value) ? Math.max(bound, value) : bound
 }
 
 function fieldStep(key: string): number {
   return fighterFieldBounds(key).step ?? 1
 }
 
-function statMin(statId: string): number {
-  return itemStatBounds(statId).min
+function statMin(statId: string, value?: number): number {
+  const bound = itemStatBounds(statId).min
+  return typeof value === 'number' && Number.isFinite(value) ? Math.min(bound, value) : bound
 }
 
-function statMax(statId: string): number {
-  return itemStatBounds(statId).max
+function statMax(statId: string, value?: number): number {
+  const bound = itemStatBounds(statId).max
+  return typeof value === 'number' && Number.isFinite(value) ? Math.max(bound, value) : bound
 }
 
 function statStep(statId: string): number {
@@ -379,7 +386,7 @@ function skillOptionLabel(path: string): string {
           <el-input-number
             :model-value="draft.experience"
             :min="0"
-            :max="MAX_EXP"
+            :max="Math.max(MAX_EXP, draft.experience)"
             controls-position="right"
             @update:model-value="(v) => setNum('experience', v ?? undefined)"
           />
@@ -424,8 +431,8 @@ function skillOptionLabel(path: string): string {
             >
               <el-input-number
                 :model-value="st.amount"
-                :min="statMin(st.statId)"
-                :max="statMax(st.statId)"
+                :min="statMin(st.statId, st.amount)"
+                :max="statMax(st.statId, st.amount)"
                 :step="statStep(st.statId)"
                 controls-position="right"
                 @update:model-value="(v) => setEquippedStat(eq.itemIndex, st.index, st.statId, v ?? undefined)"
@@ -467,8 +474,8 @@ function skillOptionLabel(path: string): string {
         <el-form-item v-for="entry in draft.birth" :key="'b-' + entry.key" :label="entry.label">
           <el-input-number
             :model-value="entry.value"
-            :min="fieldMin(entry.key)"
-            :max="fieldMax(entry.key)"
+            :min="fieldMin(entry.key, entry.value)"
+            :max="fieldMax(entry.key, entry.value)"
             :step="fieldStep(entry.key)"
             controls-position="right"
             @update:model-value="(v) => setMapNum('birth', entry.key, v ?? undefined)"
@@ -482,8 +489,8 @@ function skillOptionLabel(path: string): string {
         >
           <el-input-number
             :model-value="entry.value"
-            :min="fieldMin(entry.key)"
-            :max="fieldMax(entry.key)"
+            :min="fieldMin(entry.key, entry.value)"
+            :max="fieldMax(entry.key, entry.value)"
             :step="fieldStep(entry.key)"
             controls-position="right"
             @update:model-value="(v) => setMapNum('growthBase', entry.key, v ?? undefined)"
@@ -493,8 +500,8 @@ function skillOptionLabel(path: string): string {
         <el-form-item v-for="entry in draft.career" :key="'c-' + entry.key" :label="entry.label">
           <el-input-number
             :model-value="entry.value"
-            :min="fieldMin(entry.key)"
-            :max="fieldMax(entry.key)"
+            :min="fieldMin(entry.key, entry.value)"
+            :max="fieldMax(entry.key, entry.value)"
             :step="fieldStep(entry.key)"
             controls-position="right"
             @update:model-value="(v) => setMapNum('career', entry.key, v ?? undefined)"
@@ -508,8 +515,8 @@ function skillOptionLabel(path: string): string {
         >
           <el-input-number
             :model-value="entry.value"
-            :min="fieldMin(entry.key)"
-            :max="fieldMax(entry.key)"
+            :min="fieldMin(entry.key, entry.value)"
+            :max="fieldMax(entry.key, entry.value)"
             :step="fieldStep(entry.key)"
             controls-position="right"
             @update:model-value="(v) => setMapNum('personality', entry.key, v ?? undefined)"
@@ -523,8 +530,8 @@ function skillOptionLabel(path: string): string {
         >
           <el-input-number
             :model-value="entry.value"
-            :min="fieldMin(entry.key)"
-            :max="fieldMax(entry.key)"
+            :min="fieldMin(entry.key, entry.value)"
+            :max="fieldMax(entry.key, entry.value)"
             :step="fieldStep(entry.key)"
             controls-position="right"
             @update:model-value="(v) => setMapNum('aiProfile', entry.key, v ?? undefined)"
