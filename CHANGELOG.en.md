@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [0.18.8] - 2026-12-11
+
+### Fixed
+
+- **Phantom Blade Zero**: Dust the game already stored above 99999999 no longer fails the whole save as invalid JSON. The stored number is kept. The resources field max is at least the current value, so opening the page does not lower it. Saves at or below that cap still cannot be edited above 99999999.
+
 ## [0.18.7] - 2026-12-07
 
 ### Added

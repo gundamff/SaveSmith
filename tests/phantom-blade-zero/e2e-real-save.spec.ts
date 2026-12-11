@@ -87,7 +87,6 @@ describe.skipIf(!SAVE)('phantom-blade-zero real save (PBZ_SAVE)', () => {
       const resources = projectResources(slot)
       expect(Number.isSafeInteger(resources.dust)).toBe(true)
       expect(resources.dust).toBeGreaterThanOrEqual(0)
-      expect(resources.dust).toBeLessThanOrEqual(MAX_DUST)
       for (const material of resources.materials) {
         expect(material.id).toMatch(/^Weapon_Material_/)
         expect(material.currentAmount).toBeGreaterThanOrEqual(0)

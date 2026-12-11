@@ -686,6 +686,7 @@ describe('PBZ views', () => {
     expect(text).toMatch(/accessory/)
     expect(text).toMatch(/projectResources/)
     expect(text).toMatch(/setDust/)
+    expect(text).toMatch(/Math\.max\(99_999_999/)
     expect(text).toMatch(/markDirty/)
     expect(text).not.toMatch(/deleteNightmareRunSlots/)
   })

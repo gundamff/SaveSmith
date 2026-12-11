@@ -207,13 +207,15 @@ export function projectInventory(
 }
 
 export function setDust(model: PbzSaveModel, slotName: string, value: number): void {
-  if (!isIntegerInRange(value, 0, MAX_DUST)) {
-    throw new ModuleError('PBZ_INVALID_EDIT', [slotName])
-  }
-
   const slot = requireSlot(model, slotName)
   const player = getRecord(slot.document, 'Player')
-  if (!player || !isIntegerInRange(player.Dust, 0, MAX_DUST)) {
+  // Live saves can store Dust above the editor cap. Keep that value, and do not
+  // allow an edit to climb past both the cap and the number already on the slot.
+  if (!player || !isStoredDust(player.Dust)) {
+    throw new ModuleError('PBZ_INVALID_EDIT', [slotName])
+  }
+  const ceiling = Math.max(MAX_DUST, player.Dust)
+  if (!isIntegerInRange(value, 0, ceiling)) {
     throw new ModuleError('PBZ_INVALID_EDIT', [slotName])
   }
   if (player.Dust === value) return
@@ -377,7 +379,7 @@ function validateDocument(slot: PbzEditableSlot, issues: ValidationIssue[]): voi
   const player = getRecord(slot.document, 'Player')
   if (!player) {
     issues.push({ code: 'PBZ_INVALID_PLAYER', args: [slot.name] })
-  } else if (!isIntegerInRange(player.Dust, 0, MAX_DUST)) {
+  } else if (!isStoredDust(player.Dust)) {
     issues.push({ code: 'PBZ_INVALID_DUST', args: [slot.name] })
   }
 
@@ -411,7 +413,7 @@ function validateDocument(slot: PbzEditableSlot, issues: ValidationIssue[]): voi
 
 function hasValidDocumentStructure(document: Record<string, unknown>): boolean {
   const player = getRecord(document, 'Player')
-  if (!player || !isIntegerInRange(player.Dust, 0, MAX_DUST)) return false
+  if (!player || !isStoredDust(player.Dust)) return false
 
   const inventory = document.Inventory
   if (inventory === undefined) return true
@@ -574,6 +576,10 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
 
 function isSafeInteger(value: unknown): value is number {
   return typeof value === 'number' && Number.isSafeInteger(value)
+}
+
+function isStoredDust(value: unknown): value is number {
+  return isSafeInteger(value) && value >= 0
 }
 
 function isIntegerInRange(value: unknown, min: number, max: number): value is number {

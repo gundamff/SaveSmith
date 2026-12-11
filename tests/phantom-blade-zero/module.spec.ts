@@ -194,6 +194,19 @@ describe('phantom-blade-zero parse and serialize', () => {
     )
   })
 
+  it('opens a slot whose Dust is above the editor cap and round-trips it', async () => {
+    const live = 528_109_333
+    const bytes = await makePbzsFixture([
+      { name: 'AutoSave0', compression: 0, payload: json(document(live)) }
+    ])
+    const state = await parse([{ relativePath: 'PBZSaveGame.sav', bytes }])
+    expect(projectResources(state.model.slots[0]!).dust).toBe(live)
+    expect(validate(state)).toEqual([])
+    const [output] = await serialize(state)
+    const reparsed = await parse([output!])
+    expect(projectResources(reparsed.model.slots[0]!).dust).toBe(live)
+  })
+
   it('treats NightmareRun slots as editable and persists Dust edits', async () => {
     const bytes = await makePbzsFixture([
       { name: '__Advanced__', compression: 0, payload: encoder.encode('opaque') },

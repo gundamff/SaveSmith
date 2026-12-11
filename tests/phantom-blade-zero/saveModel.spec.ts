@@ -128,7 +128,6 @@ describe('phantom-blade-zero save model', () => {
     ['non-object Player', payload({ Player: [] })],
     ['non-integer Dust', payload({ Player: { Dust: 1.5 } })],
     ['negative Dust', payload({ Player: { Dust: -1 } })],
-    ['oversized Dust', payload({ Player: { Dust: 100_000_000 } })],
     ['non-object Inventory', payload({ Player: { Dust: 1 }, Inventory: [] })],
     [
       'non-object InventoryInfos',
@@ -140,6 +139,28 @@ describe('phantom-blade-zero save model', () => {
       'PBZ_INVALID_JSON',
       ['AutoSave1']
     )
+  })
+
+  it('keeps Dust the game already stored above the editor cap', () => {
+    const live = 528_109_333
+    const editable = parseEditableSlot('AutoSave0', payload({ Player: { Dust: live } }))
+    expect(projectResources(editable).dust).toBe(live)
+
+    const model = createSaveModel([editable])
+    selectSlot(model, editable.name)
+    expect(validateSaveModel(model)).toEqual([])
+
+    setDust(model, editable.name, live)
+    expect(editable.dirty).toBe(false)
+    expectModuleError(() => setDust(model, editable.name, live + 1), 'PBZ_INVALID_EDIT')
+    expect(editable.dirty).toBe(false)
+
+    setDust(model, editable.name, 100_000_000)
+    expect(projectResources(editable).dust).toBe(100_000_000)
+    const saved = JSON.parse(
+      new TextDecoder().decode(serializeDirtySlots(model).get(editable.name)!)
+    ) as { Player: { Dust: number } }
+    expect(saved.Player.Dust).toBe(100_000_000)
   })
 
   it('projects eligible materials in stable id order and returns snapshots', () => {
@@ -495,7 +516,7 @@ describe('phantom-blade-zero save model', () => {
     const editable = slot()
     const model = createSaveModel([editable])
     setDust(model, editable.name, 11)
-    ;(editable.document.Player as Record<string, unknown>).Dust = 100_000_000
+    ;(editable.document.Player as Record<string, unknown>).Dust = -1
 
     expectModuleError(
       () => serializeDirtySlots(model),

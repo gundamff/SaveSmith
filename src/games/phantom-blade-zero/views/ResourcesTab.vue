@@ -65,6 +65,10 @@ function changeDust(value: number | undefined): void {
   if (value === undefined || Number.isNaN(value)) return
   editor.markDirty(() => setDust(editor.save.model, selectedSlotName.value, value))
 }
+
+function dustInputMax(dust: number): number {
+  return Math.max(99_999_999, Number.isSafeInteger(dust) ? dust : 0)
+}
 </script>
 
 <template>
@@ -96,7 +100,7 @@ function changeDust(value: number | undefined): void {
         <el-input-number
           :model-value="resources.dust"
           :min="0"
-          :max="99999999"
+          :max="dustInputMax(resources.dust)"
           :step="1"
           @update:model-value="(value) => changeDust(value ?? undefined)"
         />
