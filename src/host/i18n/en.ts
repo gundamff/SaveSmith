@@ -846,6 +846,44 @@ export const en: MessageTree = {
       locked: 'Full unlock disabled'
     }
   },
+  lc2: {
+    tabs: {
+      gems: 'Soul stones'
+    },
+    gems: {
+      hint: 'Soul stones only. Affix lists come from the game table: each affix belongs to one shape, and main and sub share that table. Hexagons have no sub affix; the game removes one. … in a description is the number the game fills in from the stone level. Changing shape swaps the affix when the current one does not belong there. The game keeps hexagons at 1 and every other stone at 5; sheet values of 10, 15, and 20 are rewritten back down. A value already above the cap is kept until you change it. Max all levels writes that cap onto every stone. Changing shape or deleting unequips the stone and does not rewrite the weapon socket. Hexagon and Ancient stones can be granted again by tasks. Quit the game first; Steam Cloud may roll back.',
+      search: 'Search affixes',
+      allShapes: 'All shapes',
+      shape: 'Shape',
+      equip: 'Socket',
+      equipped: 'Equipped',
+      unequipped: 'Unequipped',
+      allEquip: 'Any socket',
+      hexNoSub: 'Hexagons have no sub affix. The game removes one.',
+      main: 'Main affix',
+      sub: 'Sub affix',
+      level: 'Level',
+      hash: 'Id',
+      none: 'None',
+      add: 'Add',
+      fillLevels: 'Max all levels',
+      fillLevelsConfirm: 'Set every soul stone main and sub affix to the level the game keeps? Hexagons become 1, and the rest become 5. Higher values are lowered.',
+      edit: 'Edit',
+      delete: 'Delete',
+      deleteConfirm: 'Delete this soul stone? Sockets holding it will be emptied.',
+      confirmTitle: 'Confirm',
+      confirm: 'OK',
+      cancel: 'Cancel',
+      empty: 'This slot has no soul-stone list, so stones cannot be added.',
+      count: '{0}'
+    },
+    shapes: {
+      triangle: 'Triangle',
+      square: 'Square',
+      circle: 'Circle',
+      hexagon: 'Hexagon'
+    }
+  },
   error: {
     EMPTY_SERIALIZE: 'Serialize produced an empty or invalid payload; write aborted',
     UNKNOWN_ACTION: 'Unknown action: {0}',
@@ -926,6 +964,11 @@ export const en: MessageTree = {
     BXP_WIKI_BOUNDS: 'Invalid encyclopedia section bounds',
     BXP_WIKI_EMPTY: 'Encyclopedia section has no entries',
     BXP_COMBO_ROWS: 'Combo row count {0} does not match ball count {1}',
-    BXP_COMBO_MARKER: 'Combo array is missing its format marker'
+    BXP_COMBO_MARKER: 'Combo array is missing its format marker',
+    LC2_LEVEL: 'Invalid soul stone level: {0} (this shape allows 1–{1})',
+    LC2_AFFIX: 'Affix {0} is not legal on shape {1}',
+    LC2_SHAPE: 'Invalid soul stone shape: {0}',
+    LC2_HASH: 'Duplicate soul stone id: {0}',
+    LC2_ADD: 'This save has no shape {0} stone to copy'
   }
 }

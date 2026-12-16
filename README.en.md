@@ -56,6 +56,7 @@ Per-game editable fields, default paths, and caveats live in the docs linked bel
 | [Phantom Blade Zero](docs/games/phantom-blade-zero.en.md) | S-GAME Studio | Supported (Dust / upgrade materials / Traversing Charm; searchable add; verified build 26266538; offline only) | [English](docs/games/phantom-blade-zero.en.md) · [中文](docs/games/phantom-blade-zero.md) |
 | [BALL x PIT](docs/games/ball-x-pit.en.md) | Kenny Sun / Devolver Digital | Supported (town resources + one-click ball/passive/combo encyclopedia unlock) | [English](docs/games/ball-x-pit.en.md) · [中文](docs/games/ball-x-pit.md) |
 | [Re2 I Rise Alone](docs/games/re2-i-rise-alone.en.md) | Proudmate Entertainment | Supported (8 base stats + favorability + unlock-all-codex toggle; missing keys created) | [English](docs/games/re2-i-rise-alone.en.md) · [中文](docs/games/re2-i-rise-alone.md) |
+| [Lost Castle 2](docs/games/lost-castle-2.en.md) | Hunter Studio | Supported (soul stone affix / level / shape / add / delete; V 1.1.0.1) | [English](docs/games/lost-castle-2.en.md) · [中文](docs/games/lost-castle-2.md) |
 
 When adding a game: ship the module, add a row here, and write `docs/games/<id>.md` (+ `.en.md`).
 

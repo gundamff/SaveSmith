@@ -9,6 +9,7 @@ import { dragonSwordModule } from '../games/dragon-sword'
 import { eslabongModule } from '../games/eslabong'
 import { finalFantasyResonanceModule } from '../games/final-fantasy-resonance'
 import { phantomBladeZeroModule } from '../games/phantom-blade-zero'
+import { lostCastle2Module } from '../games/lost-castle-2'
 import { re2IRiseAloneModule } from '../games/re2-i-rise-alone'
 import { terrariaModule } from '../games/terraria'
 import { wanderburgModule } from '../games/wanderburg'
@@ -26,5 +27,6 @@ export const modules: GameModule[] = [
   finalFantasyResonanceModule,
   phantomBladeZeroModule,
   ballXPitModule,
-  re2IRiseAloneModule
+  re2IRiseAloneModule,
+  lostCastle2Module
 ]

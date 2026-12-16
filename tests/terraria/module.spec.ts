@@ -48,7 +48,8 @@ describe('terrariaModule catalog / locate / registry', () => {
       'final-fantasy-resonance',
       'phantom-blade-zero',
       'ball-x-pit',
-      're2-i-rise-alone'
+      're2-i-rise-alone',
+      'lost-castle-2'
     ])
     expect(modules).toContain(terrariaModule)
   })

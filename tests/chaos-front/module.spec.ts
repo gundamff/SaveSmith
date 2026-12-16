@@ -81,7 +81,8 @@ describe('chaosFrontModule catalog / locate', () => {
       'final-fantasy-resonance',
       'phantom-blade-zero',
       'ball-x-pit',
-      're2-i-rise-alone'
+      're2-i-rise-alone',
+      'lost-castle-2'
     ])
     expect(modules[0]).toBe(chaosFrontModule)
     expect(modules[3]).toBe(wanderburgModule)

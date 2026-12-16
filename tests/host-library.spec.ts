@@ -6,7 +6,7 @@ import { modules } from '@host/registry'
 describe('registry', () => {
   it('registers compiled game modules in registry order', () => {
     expect(Array.isArray(modules)).toBe(true)
-    expect(modules).toHaveLength(13)
+    expect(modules).toHaveLength(14)
     expect(modules.map((m) => m.id)).toEqual([
       'chaos-front',
       'chaos-galaxy-2',
@@ -20,7 +20,8 @@ describe('registry', () => {
       'final-fantasy-resonance',
       'phantom-blade-zero',
       'ball-x-pit',
-      're2-i-rise-alone'
+      're2-i-rise-alone',
+      'lost-castle-2'
     ])
   })
 })

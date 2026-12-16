@@ -56,6 +56,7 @@
 | [影之刃零 / Phantom Blade Zero](docs/games/phantom-blade-zero.md) | S-GAME Studio | 已支持（意识尘埃 / 强化材料 / 穿行符；可搜索添加；已验证 build 26266538；仅限离线单机） | [中文](docs/games/phantom-blade-zero.md) · [English](docs/games/phantom-blade-zero.en.md) |
 | [BALL x PIT](docs/games/ball-x-pit.md) | Kenny Sun / Devolver Digital | 已支持（城镇资源 + 弹珠/被动/组合图鉴一键点亮） | [中文](docs/games/ball-x-pit.md) · [English](docs/games/ball-x-pit.en.md) |
 | [重生2我独自逆袭 / Re2 I Rise Alone](docs/games/re2-i-rise-alone.md) | Proudmate Entertainment | 已支持（8 项属性 + 好感度 + 图鉴全解锁开关；缺键可补建） | [中文](docs/games/re2-i-rise-alone.md) · [English](docs/games/re2-i-rise-alone.en.md) |
+| [失落城堡 2 / Lost Castle 2](docs/games/lost-castle-2.md) | Hunter Studio | 已支持（灵魂石词条 / 等级 / 形状 / 增删；V 1.1.0.1） | [中文](docs/games/lost-castle-2.md) · [English](docs/games/lost-castle-2.en.md) |
 
 新增游戏时：补模块 + 在本表加一行 + 在 `docs/games/` 写独立说明。
 

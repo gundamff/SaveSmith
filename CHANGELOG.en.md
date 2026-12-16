@@ -2,7 +2,20 @@
 
 [中文](CHANGELOG.md) | **English**
 
-## [Unreleased]
+## [0.18.9] - 2026-12-16
+
+### Fixed
+
+- **Lost Castle 2**: Hexagon soul stones no longer keep a sub affix. The game's sub-affix table has no hexagon row, and loading the save removes it.
+- **Lost Castle 2**: Soul-stone levels are clamped to the value the game keeps. `LC2.Gem`'s static constructor stores `s_MaxLevel = 5` and `s_MaxLevel_Special = 1`. Sheet caps of 10, 15, and 20 are rewritten back down in-game.
+
+### Changed
+
+- **Lost Castle 2**: Affixes show the in-game effect text. The list marks equipped and unequipped stones. Soul stones can be raised or lowered, main and sub, to the level the game keeps in one step. The level column shows main / sub.
+
+### Added
+
+- **Lost Castle 2**: Soul stone tab. Edit shape, main affix, sub affix, and level; add by copying a same-shape stone; delete. Affixes come from the game's `GemSkillSheetAsset`: each affix belongs to one shape. Levels cap at 1 for hexagons and 5 for every other stone. Changing shape or deleting unequips the stone. An unchanged stone list writes the original bytes back. Checked against V 1.1.0.1. Shape, add, and delete still need an in-game pass. Library cover is the Steam store header (App 2445690, © Hunter Studio).
 
 ## [0.18.8] - 2026-12-11
 

@@ -835,6 +835,44 @@ export const zh: MessageTree = {
       locked: '未开启全解锁'
     }
   },
+  lc2: {
+    tabs: {
+      gems: '灵魂石'
+    },
+    gems: {
+      hint: '只改灵魂石。词条下拉来自游戏词条表：每条词条只属于一种形状，主词条和副词条用同一张表。六边没有副词条，写上去进游戏会被清掉。描述里的…是游戏按等级填的数值。换形状时，如果当前词条不属于新形状，会换成该形状的一条。游戏实际保留的等级是六边 1、其余 5；词条表里的 10、15、20 进游戏后会被改回去。已经超出上限的原值会留着，直到你去改它。一键拉满会把每颗石头写成这个上限。改形状或删除会卸下这颗石头，不改武器孔本身的形状。六边和古代石可能被任务重新发回。请先退出游戏；Steam Cloud 可能回滚。',
+      search: '搜索词条',
+      allShapes: '全部形状',
+      shape: '形状',
+      equip: '装备',
+      equipped: '已装备',
+      unequipped: '未装备',
+      allEquip: '不限装备',
+      hexNoSub: '六边没有副词条。游戏会把六边上的副词条清掉。',
+      main: '主词条',
+      sub: '副词条',
+      level: '等级',
+      hash: '编号',
+      none: '无',
+      add: '新增',
+      fillLevels: '一键拉满等级',
+      fillLevelsConfirm: '把每颗灵魂石的主词条和副词条都调到游戏会保留的等级？六边是 1，其余是 5。已经更高的会降下来。',
+      edit: '编辑',
+      delete: '删除',
+      deleteConfirm: '删除这颗灵魂石？已经镶上的孔会卸下。',
+      confirmTitle: '确认',
+      confirm: '确定',
+      cancel: '取消',
+      empty: '这个槽没有灵魂石列表，不能新增。',
+      count: '{0} 颗'
+    },
+    shapes: {
+      triangle: '三角',
+      square: '方形',
+      circle: '圆形',
+      hexagon: '六边'
+    }
+  },
   error: {
     EMPTY_SERIALIZE: '序列化结果为空或字节无效，已拒绝写入',
     UNKNOWN_ACTION: '未知动作：{0}',
@@ -911,6 +949,11 @@ export const zh: MessageTree = {
     BXP_WIKI_BOUNDS: '图鉴段边界无效',
     BXP_WIKI_EMPTY: '图鉴段缺少条目',
     BXP_COMBO_ROWS: '组合行数 {0} 与弹珠数 {1} 不一致',
-    BXP_COMBO_MARKER: '组合数组缺少格式标记'
+    BXP_COMBO_MARKER: '组合数组缺少格式标记',
+    LC2_LEVEL: '灵魂石等级无效：{0}（该形状允许 1–{1}）',
+    LC2_AFFIX: '词条 {0} 不能用在形状 {1} 上',
+    LC2_SHAPE: '灵魂石形状无效：{0}',
+    LC2_HASH: '灵魂石编号冲突：{0}',
+    LC2_ADD: '这个存档没有形状 {0} 的石头，不能照着新增'
   }
 }
