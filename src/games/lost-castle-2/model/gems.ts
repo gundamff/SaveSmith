@@ -469,6 +469,18 @@ function clearHash(text: string, hash: number): string {
   )
 }
 
+const TICKS_PER_SECOND = 10_000_000n
+
+/** The game keeps the newer of local and Steam cloud by this clock. One second per save. */
+export function advanceSaveTimestamp(text: string): string {
+  const match = /"mSaveTimeStamp":\s*(-?\d+)/.exec(text)
+  if (!match || match.index === undefined) return text
+  const next = (BigInt(match[1]!) + TICKS_PER_SECOND).toString()
+  const full = match[0]
+  const updated = full.replace(/-?\d+$/, next)
+  return text.slice(0, match.index) + updated + text.slice(match.index + full.length)
+}
+
 /** Splice gem objects back into the original JSON text. Equip refs are cleared on delete or shape change. */
 export function rebuildPlaintext(state: Lc2State): string {
   let text = state.plaintext

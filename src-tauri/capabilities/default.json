@@ -11,6 +11,7 @@
     "allow-list-relative-file-paths",
     "allow-read-file-bytes",
     "allow-write-atomic",
+    "allow-write-steam-cloud-cache",
     "allow-list-backups",
     "allow-restore-backup",
     "allow-delete-backup",

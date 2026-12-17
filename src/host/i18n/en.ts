@@ -46,6 +46,7 @@ export const en: MessageTree = {
     busyView: 'Loading panel…',
     backups: 'Backups',
     savedToast: 'Saved {0} file(s) · {1}',
+    cloudMissing: 'Saved locally. The Steam cloud cache was not updated, so launching the game can still restore the previous stones.',
     noChangesToast: 'No changes to save',
     validationFailed: 'Validation failed',
     saveFailed: 'Save failed',

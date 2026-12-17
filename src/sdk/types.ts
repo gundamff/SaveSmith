@@ -88,6 +88,8 @@ export interface GameModule<S = unknown> {
   parse(files: SlotBytes[], ctx?: ParseContext): S | Promise<S>
   serialize(state: S): SerializedFile[] | Promise<SerializedFile[]>
   validate(state: S): ValidationIssue[]
+  /** Slot file names that also live in the Steam remote cache for `catalog.steamAppId`. */
+  cloudFileNames?: readonly string[]
   actions(state: S): ActionSpec[]
   applyAction(state: S, id: string, payload?: unknown): S
   views: ViewSpec[]

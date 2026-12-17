@@ -58,6 +58,20 @@ export function writeAtomic(
   })
 }
 
+export function writeSteamCloud(input: {
+  appId: number
+  accountId: string | null
+  fileName: string
+  bytes: Uint8Array
+}): Promise<{ written: boolean; detail: string }> {
+  return invoke('write_steam_cloud_cache', {
+    appId: input.appId,
+    accountId: input.accountId,
+    fileName: input.fileName,
+    bytes: Array.from(input.bytes)
+  })
+}
+
 export function listBackups(dir: string, relativePath: string): Promise<BackupInfoDto[]> {
   return invoke<BackupInfoDto[]>('list_backups', { dir, relativePath })
 }

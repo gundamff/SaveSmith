@@ -24,6 +24,11 @@ description = "Enables the write_atomic command."
 commands.allow = ["write_atomic"]
 
 [[permission]]
+identifier = "allow-write-steam-cloud-cache"
+description = "Enables the write_steam_cloud_cache command."
+commands.allow = ["write_steam_cloud_cache"]
+
+[[permission]]
 identifier = "allow-list-backups"
 description = "Enables the list_backups command."
 commands.allow = ["list_backups"]

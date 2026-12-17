@@ -1,5 +1,6 @@
 mod fs_ops;
 mod logging;
+mod steam_cloud;
 
 use std::fs;
 use std::path::Path;
@@ -65,6 +66,16 @@ fn write_atomic(dir: String, relative_path: String, bytes: Vec<u8>) -> Result<St
 }
 
 #[tauri::command]
+fn write_steam_cloud_cache(
+    app_id: u32,
+    account_id: Option<String>,
+    file_name: String,
+    bytes: Vec<u8>,
+) -> Result<steam_cloud::CloudCacheResult, String> {
+    steam_cloud::write_steam_cloud_cache(app_id, account_id.as_deref(), &file_name, &bytes)
+}
+
+#[tauri::command]
 fn list_backups(dir: String, relative_path: String) -> Result<Vec<BackupInfo>, String> {
     fs_ops::list_backups(Path::new(&dir), &relative_path)
 }
@@ -123,6 +134,7 @@ pub fn run() {
             list_relative_file_paths,
             read_file_bytes,
             write_atomic,
+            write_steam_cloud_cache,
             list_backups,
             restore_backup,
             delete_backup,

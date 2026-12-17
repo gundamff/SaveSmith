@@ -2,6 +2,12 @@
 
 [中文](CHANGELOG.md) | **English**
 
+## [0.18.10] - 2026-12-17
+
+### Fixed
+
+- **Lost Castle 2**: Edited soul stones are no longer replaced by the Steam cloud copy after launching the game. Saving writes the same file into the Steam cloud cache and moves the in-file save time forward by one second. If the cache cannot be found, the editor says so and still saves locally.
+
 ## [0.18.9] - 2026-12-16
 
 ### Fixed

@@ -42,7 +42,7 @@ Slot files are Base64-wrapped 3DES-CBC (key `HUNTER!!` zero-padded to 24 bytes, 
 
 1. **Quit the game** before saving.
 2. Prefer a **copy** of the save. The tool also keeps its own backups.
-3. Steam Cloud may overwrite local edits. Pause cloud sync, or accept the rollback.
+3. Saving also writes the Steam cloud cache and moves the save timestamp forward. If that cache is missing, the save notice says the game can still restore the previous file.
 4. Single-player, your own save only.
 
 ## Tests

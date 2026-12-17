@@ -1,7 +1,7 @@
 import { bytesEqual } from '@sdk/session'
 import type { ParseContext, SerializedFile, SlotBytes, ValidationIssue } from '@sdk/types'
 import { decryptSave, encryptSave } from './crypto/tripleDes'
-import { readDocument, rebuildPlaintext, validateGems, type Lc2State } from './model/gems'
+import { advanceSaveTimestamp, readDocument, rebuildPlaintext, validateGems, type Lc2State } from './model/gems'
 
 export type { Lc2State }
 
@@ -42,7 +42,8 @@ export function parse(files: SlotBytes[], ctx?: ParseContext): Lc2State {
 }
 
 export function serialize(state: Lc2State): SerializedFile[] {
-  const plain = state.dirty ? rebuildPlaintext(state) : state.plaintext
+  const rebuilt = state.dirty ? rebuildPlaintext(state) : state.plaintext
+  const plain = rebuilt === state.plaintext ? rebuilt : advanceSaveTimestamp(rebuilt)
   const bytes = plain === state.plaintext ? copyBytes(state.originalBytes) : encryptSave(plain)
   return [
     { relativePath: state.relativePath, bytes },

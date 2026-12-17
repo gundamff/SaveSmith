@@ -6,6 +6,7 @@ import type { GameModule, ListedFile, SlotBytes, SlotInfo, ValidationIssue } fro
 import { translateError } from '../i18n'
 import { touchLibraryRecent } from '../libraryOrder'
 import { logError, logEvent } from '../logger'
+import { planCloudWrites, type SteamCloudWrite } from '../steamCloud'
 import {
   deleteBackup,
   listBackups,
@@ -14,6 +15,7 @@ import {
   readFileBytes,
   restoreBackup,
   writeAtomic,
+  writeSteamCloud,
   type BackupInfoDto
 } from '../tauri'
 
@@ -29,10 +31,11 @@ export interface SessionIo {
   restoreBackup(dir: string, relativePath: string, name: string): Promise<void>
   deleteBackup(dir: string, name: string): Promise<void>
   listRelativeFilePaths?(dir: string, maxDepth?: number): Promise<string[]>
+  writeSteamCloud?(input: SteamCloudWrite): Promise<{ written: boolean; detail: string }>
 }
 
 export type SaveOutcome =
-  | { kind: 'saved'; fileCount: number; at: number }
+  | { kind: 'saved'; fileCount: number; at: number; cloud: 'written' | 'missing' | 'skipped' }
   | { kind: 'noChanges'; at: number }
   | { kind: 'invalid'; issues: ValidationIssue[]; at: number }
   | { kind: 'failed'; at: number }
@@ -47,6 +50,7 @@ const defaultIo: SessionIo = {
   listDirNames,
   readFileBytes,
   writeAtomic,
+  writeSteamCloud,
   listBackups,
   restoreBackup,
   deleteBackup,
@@ -87,6 +91,33 @@ async function readIdentifyFiles(dir: string, names: string[], identifyAnyOf: st
     }
   }
   return out
+}
+
+async function writeCloudCache(
+  mod: GameModule,
+  changed: Array<{ relativePath: string; bytes: Uint8Array }>,
+  sessionFiles: Array<{ relativePath: string }>
+): Promise<'written' | 'missing' | 'skipped'> {
+  const names = mod.cloudFileNames
+  const appId = mod.catalog.steamAppId
+  if (!names?.length || !appId || !sessionIo.writeSteamCloud) return 'skipped'
+  const plans = planCloudWrites(appId, names, changed, sessionFiles)
+  if (plans.length === 0) return 'skipped'
+  let missed = 0
+  for (const plan of plans) {
+    try {
+      const result = await sessionIo.writeSteamCloud(plan)
+      logEvent(
+        'info',
+        `steam cloud ${result.written ? 'written' : result.detail} file=${plan.fileName} account=${plan.accountId ?? '-'}`
+      )
+      if (!result.written) missed++
+    } catch (e) {
+      missed++
+      logError(`steam cloud cache write failed file=${plan.fileName}`, e)
+    }
+  }
+  return missed === 0 ? 'written' : 'missing'
 }
 
 export const useSessionStore = defineStore('session', () => {
@@ -335,6 +366,7 @@ export const useSessionStore = defineStore('session', () => {
           }
         }
 
+        const cloud = await writeCloudCache(mod, changed, next)
         state.value = committedState
         original.value = committedFiles.map((file) => ({
           relativePath: file.relativePath,
@@ -348,7 +380,7 @@ export const useSessionStore = defineStore('session', () => {
           next.map((f) => f.relativePath)
         await refreshBackups(sessionFiles)
         await refreshSlots()
-        lastSave.value = { kind: 'saved', fileCount: changed.length, at: Date.now() }
+        lastSave.value = { kind: 'saved', fileCount: changed.length, cloud, at: Date.now() }
         lastError.value = null
         logEvent(
           'info',

@@ -46,6 +46,7 @@ export const zh: MessageTree = {
     busyView: '正在加载面板…',
     backups: '备份',
     savedToast: '已保存 {0} 个文件 · {1}',
+    cloudMissing: '本地已保存。没有写上 Steam 云缓存，进游戏后云存档仍可能把这次修改盖回去。',
     noChangesToast: '没有改动需要保存',
     validationFailed: '校验失败',
     saveFailed: '保存失败',

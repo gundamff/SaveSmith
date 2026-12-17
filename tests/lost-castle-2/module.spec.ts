@@ -45,6 +45,7 @@ function documentText(): string {
     '  "mGameTime": 10,',
     '  "mGameDifficulty": 1,',
     '  "mCoin": 12345,',
+    '  "mSaveTimeStamp": 134419752109057660,',
     '  "mInscriptionSaveData": {',
     '    "mInscriptionGemList": null',
     '  },',
@@ -116,6 +117,14 @@ describe('lost castle 2 parse / serialize', () => {
     const other = doc.mInscriptionMgrSaveData.mInscriptionGemList[1]!
     expect(other.mHashID).toBe(TRIANGLE)
     expect(other.SubPowerData?.mPowerType).toBe('Gem#B_001')
+  })
+
+  it('advances mSaveTimeStamp when a gem changes', () => {
+    const { state } = load()
+    updateGem(state, 0, { mainLevel: 5 })
+    const text = decryptOut(serialize(state)[0]!.bytes)
+    const stamp = text.match(/"mSaveTimeStamp":\s*(-?\d+)/)?.[1]
+    expect(stamp).toBe('134419752119057660')
   })
 
   it('uses the unpacked shape table and each affix cap', () => {

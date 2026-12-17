@@ -23,11 +23,12 @@ export const lostCastle2Module: GameModule<Lc2State> = {
     publisher: 'Hunter Studio',
     steamAppId: 2445690,
     summary: {
-      zh: '非官方存档修改器：编辑灵魂石的词条、等级和形状，可新增、删除、一键拉满。等级按游戏实际保留的上限（六边 1，其余 5）。请先退出游戏；Steam Cloud 可能回滚。',
-      en: 'Unofficial save editor for soul stones: affixes, level, shape, add, delete, and max levels. Levels use the cap the game keeps (hexagons 1, everything else 5). Quit the game first; Steam Cloud may roll back edits.'
+      zh: '非官方存档修改器：编辑灵魂石的词条、等级和形状，可新增、删除、一键拉满。等级按游戏实际保留的上限（六边 1，其余 5）。请先退出游戏。保存时会把同一份档写入 Steam 云缓存。',
+      en: 'Unofficial save editor for soul stones: affixes, level, shape, add, delete, and max levels. Levels use the cap the game keeps (hexagons 1, everything else 5). Quit the game first. Saving also writes the Steam cloud cache.'
     }
   },
   locate,
+  cloudFileNames: ['SaveData_0', 'SaveData_1', 'SaveData_2', 'SaveData_3'],
   listSlots,
   parse,
   serialize,

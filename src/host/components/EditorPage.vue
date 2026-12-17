@@ -121,6 +121,7 @@ async function onSave(): Promise<void> {
         t('editor.savedToast', outcome.fileCount, formatClockTime(outcome.at)),
         'success'
       )
+      if (outcome.cloud === 'missing') pushToast(t('editor.cloudMissing'), 'error', 8000)
     } else if (outcome?.kind === 'noChanges') {
       pushToast(t('editor.noChangesToast'), 'info')
     }
