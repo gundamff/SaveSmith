@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest'
 import { exportSqlite, openSqlite, type SqlJsDb } from '../../src/games/dragon-sword/db/sqlite'
 import { applySave } from '../../src/games/dragon-sword/model/applySave'
 import { loadSave } from '../../src/games/dragon-sword/model/loadSave'
-import { isEarnableCharacter } from '../../src/games/dragon-sword/model/characters'
 import type { DragonSwordState } from '../../src/games/dragon-sword/model/types'
 
 const META = {
@@ -121,12 +120,7 @@ describe('karma applySave', () => {
 })
 
 describe('character catalog earnable guard', () => {
-  it('treats every CID as not earnable while characters.json is an empty stub', () => {
-    expect(isEarnableCharacter(10001)).toBe(false)
-    expect(isEarnableCharacter(10040)).toBe(false)
-  })
-
-  it('does not INSERT a new tb_character row when the catalog is empty', async () => {
+  it('does not INSERT an unknown CID', async () => {
     const db = await makeKarmaDb()
     try {
       const state = loadFrom(db)

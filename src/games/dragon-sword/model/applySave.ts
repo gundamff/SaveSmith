@@ -6,10 +6,12 @@
  *
  * Currencies/stackables upsert. Characters, teams, equipment, cook stacks,
  * karma, costumes, mounts, and user pos UPDATE in place so unprojected columns
- * (HP, GEM_DBID, dates, PLAY_TIME, …) stay. tb_switch UPSERTs BIT_FIELD per
+ * (HP, GEM_DBID, dates, ADV_LEVEL, …) stay. tb_advent_status writes NICK_NAME
+ * and PLAY_TIME only. tb_switch UPSERTs BIT_FIELD per
  * category. tb_title UPSERTs BIT_FIELD only (never INSERT OR REPLACE — that
- * would wipe FAV_BIT_FIELD). New characters INSERT only when the catalog marks
- * the CID earnable. Costumes/vehicles never INSERT in phase 1.
+ * would wipe FAV_BIT_FIELD). New characters INSERT only when the CID is on the
+ * live playable roster, and a matching tb_equip_mount row is created with
+ * zeroed slots. Costumes/vehicles never INSERT in phase 1.
  */
 import type { SqlJsDb } from '../db/sqlite'
 import { isEarnableCharacter } from './characters'
@@ -75,10 +77,16 @@ export function applySave(db: SqlJsDb, state: DragonSwordState): void {
     const [user, cid, level, exp, ascend] = charNeeded
     const updateSql = `UPDATE ${ident('tb_character')} SET ${ident(level)} = ?, ${ident(exp)} = ?, ${ident(ascend)} = ? WHERE ${ident(user)} = ? AND ${ident(cid)} = ?`
     const insertSql = `INSERT INTO ${ident('tb_character')} (${ident(user)}, ${ident(cid)}, ${ident(level)}, ${ident(exp)}, ${ident(ascend)}) VALUES (?, ?, ?, ?, ?)`
+    const unlockMountCols = pragmaCols(db, 'tb_equip_mount')
+    const unlockMountNeeded = requireCols(unlockMountCols, ['USER_DBID', 'CHARACTER_CID', 'VEHICLE'])
+    const mountInsertSql = unlockMountNeeded
+      ? `INSERT OR IGNORE INTO ${ident('tb_equip_mount')} (${ident(unlockMountNeeded[0])}, ${ident(unlockMountNeeded[1])}, ${ident(unlockMountNeeded[2])}) VALUES (?, ?, 0)`
+      : null
     for (const row of state.characters) {
       db.run(updateSql, [row.level, row.exp, row.ascend, state.userDbid, row.characterCid])
       if (db.getRowsModified() === 0 && isEarnableCharacter(row.characterCid)) {
         db.run(insertSql, [state.userDbid, row.characterCid, row.level, row.exp, row.ascend])
+        if (mountInsertSql) db.run(mountInsertSql, [state.userDbid, row.characterCid])
       }
     }
   }
@@ -230,6 +238,26 @@ export function applySave(db: SqlJsDb, state: DragonSwordState): void {
         `UPDATE ${ident('tb_user')} SET ${ident(region)} = ?, ${ident(section)} = ?, ${ident(x)} = ?, ${ident(y)} = ?, ${ident(z)} = ?`,
         [state.user.regionCid, state.user.sectionUid, state.user.posX, state.user.posY, state.user.posZ]
       )
+    }
+  }
+
+  const adventCols = pragmaCols(db, 'tb_advent_status')
+  const adventNeeded = requireCols(adventCols, ['NICK_NAME', 'PLAY_TIME'])
+  if (adventNeeded) {
+    const [nick, play] = adventNeeded
+    const userCol = adventCols.get('USER_DBID')
+    const nickName = state.nickName.trim()
+    const playTime = Math.max(0, Math.floor(state.playTime))
+    if (userCol) {
+      db.run(
+        `UPDATE ${ident('tb_advent_status')} SET ${ident(nick)} = ?, ${ident(play)} = ? WHERE CAST(${ident(userCol)} AS TEXT) = ?`,
+        [nickName, playTime, state.userDbid]
+      )
+    } else {
+      db.run(`UPDATE ${ident('tb_advent_status')} SET ${ident(nick)} = ?, ${ident(play)} = ?`, [
+        nickName,
+        playTime
+      ])
     }
   }
 }

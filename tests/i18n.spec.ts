@@ -78,6 +78,8 @@ const REQUIRED_KEYS = [
   'error.INVALID_STACK',
   'error.INVALID_POSITION',
   'error.UNKNOWN_TEAM_CID',
+  'error.INVALID_NICK_NAME',
+  'error.INVALID_PLAY_TIME',
   'error.COLLECTION_LENGTH',
   'error.LIFE_OVER_MAX',
   'error.MANA_OVER_MAX',

@@ -2,6 +2,19 @@
 
 [中文](CHANGELOG.md) | **English**
 
+## [Unreleased]
+
+## [0.18.11] - 2026-12-23
+
+### Added
+
+- **DragonSword: Awakening**: The World tab can edit the Mercenary Crew name and playtime (hours/minutes). The name writes `tb_advent_status.NICK_NAME`; playtime writes `PLAY_TIME` on the same table (seconds).
+- **DragonSword: Awakening**: The Unlock tab can grant heroes already in this game version. The write inserts `tb_character` and a zeroed `tb_equip_mount` row. Unreleased characters and cosmetics are not inserted.
+
+### Fixed
+
+- **DragonSword: Awakening**: Auto-detect reads this machine's Steam library list and prefers the library that actually has the game installed, so edits are not written to a leftover `SaveGames` folder.
+
 ## [0.18.10] - 2026-12-17
 
 ### Fixed

@@ -21,6 +21,8 @@ function sampleState(patch?: Partial<DragonSwordState>): DragonSwordState {
     vehicles: [],
     equipMounts: [],
     user: { regionCid: 1, sectionUid: '0', posX: 1.5, posY: -2, posZ: 0 },
+    nickName: '2233',
+    playTime: 83636,
     ...patch
   }
 }
@@ -72,5 +74,23 @@ describe('dragon-sword validate', () => {
 
   it('allows empty team slots (CID 0)', () => {
     expect(validate(sampleState({ teams: [{ pageId: 1, slot1: 0, slot2: 0, slot3: 0 }] }))).toEqual([])
+  })
+
+  it('rejects empty, spaced, or oversized crew names', () => {
+    expect(validate(sampleState({ nickName: '' }))).toEqual([{ code: 'INVALID_NICK_NAME', args: [0] }])
+    expect(validate(sampleState({ nickName: 'Red Fox' }))).toEqual([
+      { code: 'INVALID_NICK_NAME', args: [7] }
+    ])
+    expect(validate(sampleState({ nickName: 'x'.repeat(33) }))).toEqual([
+      { code: 'INVALID_NICK_NAME', args: [33] }
+    ])
+  })
+
+  it('rejects negative or non-integer playtime seconds', () => {
+    expect(validate(sampleState({ playTime: -1 }))).toEqual([{ code: 'INVALID_PLAY_TIME', args: [-1] }])
+    expect(validate(sampleState({ playTime: 1.5 }))).toEqual([{ code: 'INVALID_PLAY_TIME', args: [1.5] }])
+    expect(validate(sampleState({ playTime: Number.NaN }))).toEqual([
+      { code: 'INVALID_PLAY_TIME', args: [Number.NaN] }
+    ])
   })
 })

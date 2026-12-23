@@ -78,6 +78,12 @@ function asString(value: unknown): string {
   return String(value)
 }
 
+function asText(value: unknown): string {
+  if (typeof value === 'string') return value
+  if (value == null) return ''
+  return String(value)
+}
+
 function asNumber(value: unknown): number {
   if (typeof value === 'number' && Number.isFinite(value)) return value
   if (typeof value === 'string' && value.length > 0) {
@@ -304,6 +310,17 @@ function loadUser(db: SqlJsDb): { userDbid: string | null; user: UserRow } {
   }
 }
 
+function loadAdventStatus(db: SqlJsDb): { nickName: string; playTime: number } {
+  const empty = { nickName: '', playTime: 0 }
+  const cols = pragmaCols(db, 'tb_advent_status')
+  const needed = requireCols(cols, ['NICK_NAME', 'PLAY_TIME'])
+  if (!needed) return empty
+  const [nick, play] = needed
+  const row = query(db, `SELECT ${ident(nick)}, ${ident(play)} FROM ${ident('tb_advent_status')} LIMIT 1`)[0]
+  if (!row) return empty
+  return { nickName: asText(row[0]), playTime: asNumber(row[1]) }
+}
+
 function firstUserDbid(db: SqlJsDb, table: string): string | null {
   const cols = pragmaCols(db, table)
   const userCol = cols.get('USER_DBID')
@@ -316,6 +333,7 @@ export function loadSave(db: SqlJsDb, meta: LoadMeta): DragonSwordState {
   const currencies = loadCurrencies(db)
   const stackables = loadStackables(db)
   const user = loadUser(db)
+  const advent = loadAdventStatus(db)
   const userDbid =
     user.userDbid ??
     currencies.userDbid ??
@@ -325,6 +343,7 @@ export function loadSave(db: SqlJsDb, meta: LoadMeta): DragonSwordState {
     firstUserDbid(db, 'tb_switch') ??
     firstUserDbid(db, 'tb_title') ??
     firstUserDbid(db, 'tb_karma') ??
+    firstUserDbid(db, 'tb_advent_status') ??
     '0'
   return {
     relativePath: meta.relativePath,
@@ -343,6 +362,8 @@ export function loadSave(db: SqlJsDb, meta: LoadMeta): DragonSwordState {
     costumes: loadCostumes(db),
     vehicles: loadVehicles(db),
     equipMounts: loadEquipMounts(db),
-    user: user.user
+    user: user.user,
+    nickName: advent.nickName,
+    playTime: advent.playTime
   }
 }

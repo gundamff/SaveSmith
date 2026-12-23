@@ -16,6 +16,8 @@ Default (Windows, typical Steam install):
 
 Other Steam libraries follow the same shape: `<library>\steamapps\common\DragonSword  Awakening\DS\Saved\SaveGames`. The install folder name has **two spaces** in the title.
 
+The editor reads this machine's Steam library list and prefers the library that actually has the game installed. If auto-detect opens a leftover `SaveGames` folder, pick the library the running game uses.
+
 Slots look like: `<accountId>/<accountId>_SlotN.db` (SQLCipher v4 encrypted SQLite). This module does not read or write `SPack_Slot*.sav` (UE slot summaries) or screenshots.
 
 If detection fails, use **Choose save folder** and point at `SaveGames` (numeric account folders underneath).
@@ -46,11 +48,13 @@ CID labels come from **derived JSON** exported from a local pak (see `scripts/RE
 | Characters | Level, XP, ascend |
 | Team | Three slot CIDs (owned characters or empty) |
 | Equipment | Enchant, XP, lock; stat CIDs read-only |
-| Unlock | Owned characters, title bitmask, karma (no unpaid inserts) |
+| Unlock | Owned characters, title bitmask, karma; can unlock the 23 heroes already in this game version (story or Fate's Invitation). Unreleased characters, cosmetics, and other paid content are not inserted |
 | Cosmetics | Owned costumes / vehicles / mounts only — no unowned paid CIDs |
-| World | Region, section, position |
+| World | Mercenary Crew name, playtime (hours/minutes), region, section, position |
 
-Auto-backup before write (last 10 per file); restore from the backup panel. Save is rejected if amounts/stacks are negative or non-finite, positions are non-finite, or a team CID is neither `0` nor an owned character.
+Crew name is `tb_advent_status.NICK_NAME`; playtime is `PLAY_TIME` on the same table (seconds). The name cannot be empty or contain spaces, and is capped at 32 UTF-8 bytes. Playtime on the load menu may refresh after you enter the game once.
+
+Auto-backup before write (last 10 per file); restore from the backup panel. Save is rejected if amounts/stacks are negative or non-finite, positions are non-finite, the crew name is invalid, playtime is invalid, or a team CID is neither `0` nor an owned character.
 
 ## Notes
 

@@ -4,8 +4,12 @@ import { t } from '../i18n'
 import { useDsEditor } from './inject'
 
 const MAX = 99_999_999
+const MAX_HOURS = 99_999
 
 interface UserSnapshot {
+  nickName: string
+  playHours: number
+  playMinutes: number
   regionCid: number
   sectionUid: string
   posX: number
@@ -18,7 +22,11 @@ const editor = useDsEditor()
 const snap = computed((): UserSnapshot => {
   void editor.rev
   const user = editor.save.user
+  const playTime = Number.isFinite(editor.save.playTime) ? Math.max(0, Math.floor(editor.save.playTime)) : 0
   return {
+    nickName: editor.save.nickName,
+    playHours: Math.floor(playTime / 3600),
+    playMinutes: Math.floor((playTime % 3600) / 60),
     regionCid: user.regionCid,
     sectionUid: user.sectionUid,
     posX: user.posX,
@@ -26,6 +34,32 @@ const snap = computed((): UserSnapshot => {
     posZ: user.posZ
   }
 })
+
+function changeNick(v: string): void {
+  editor.markDirty(() => {
+    editor.save.nickName = v
+  })
+}
+
+function changeHours(v: number | undefined): void {
+  if (v === undefined || Number.isNaN(v)) return
+  editor.markDirty(() => {
+    const hours = Math.max(0, Math.min(MAX_HOURS, Math.floor(v)))
+    const rest = Math.max(0, Math.floor(editor.save.playTime)) % 3600
+    editor.save.playTime = hours * 3600 + rest
+  })
+}
+
+function changeMinutes(v: number | undefined): void {
+  if (v === undefined || Number.isNaN(v)) return
+  editor.markDirty(() => {
+    const minutes = Math.max(0, Math.min(59, Math.floor(v)))
+    const current = Math.max(0, Math.floor(editor.save.playTime))
+    const hours = Math.floor(current / 3600)
+    const seconds = current % 60
+    editor.save.playTime = hours * 3600 + minutes * 60 + seconds
+  })
+}
 
 function changeRegion(v: number | undefined): void {
   if (v === undefined || Number.isNaN(v)) return
@@ -50,7 +84,39 @@ function changePos(field: 'posX' | 'posY' | 'posZ', v: number | undefined): void
 
 <template>
   <div :data-ss-rev="editor.rev">
+    <p class="hint">{{ t('world.crewHint') }}</p>
+    <p class="hint">{{ t('world.playHint') }}</p>
     <div class="grid">
+      <label class="field wide">
+        <span>{{ t('world.crewName') }}</span>
+        <el-input
+          size="small"
+          :model-value="snap.nickName"
+          @update:model-value="(v) => changeNick(String(v ?? ''))"
+        />
+      </label>
+      <label class="field">
+        <span>{{ t('world.playHours') }}</span>
+        <el-input-number
+          size="small"
+          :model-value="snap.playHours"
+          :min="0"
+          :max="MAX_HOURS"
+          controls-position="right"
+          @update:model-value="(v) => changeHours(v ?? undefined)"
+        />
+      </label>
+      <label class="field">
+        <span>{{ t('world.playMinutes') }}</span>
+        <el-input-number
+          size="small"
+          :model-value="snap.playMinutes"
+          :min="0"
+          :max="59"
+          controls-position="right"
+          @update:model-value="(v) => changeMinutes(v ?? undefined)"
+        />
+      </label>
       <label class="field">
         <span>{{ t('world.region') }}</span>
         <el-input-number
@@ -108,6 +174,11 @@ function changePos(field: 'posX' | 'posY' | 'posZ', v: number | undefined): void
 </template>
 
 <style scoped>
+.hint {
+  margin: 0 0 8px;
+  font-size: 12px;
+  opacity: 0.75;
+}
 .grid {
   display: flex;
   flex-wrap: wrap;
@@ -119,5 +190,8 @@ function changePos(field: 'posX' | 'posY' | 'posZ', v: number | undefined): void
   gap: 4px;
   font-size: 13px;
   min-width: 160px;
+}
+.wide {
+  min-width: 240px;
 }
 </style>

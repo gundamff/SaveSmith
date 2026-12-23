@@ -64,7 +64,7 @@ export const zh: MessageTree = {
     emptyTitles: '暂无称号目录',
     characters: '角色',
     emptyCharacters: '暂无角色',
-    catalogHint: '目录为空，仅能编辑已拥有角色，不会插入新角色',
+    catalogHint: '可提前解锁当前版本已实装的英雄。未实装角色和外观不会写入。',
     karma: '业力',
     emptyKarma: '暂无业力',
     cid: 'CID',
@@ -87,6 +87,11 @@ export const zh: MessageTree = {
     ownedHint: '仅能装备已拥有的外观与载具，不会插入未购买项'
   },
   world: {
+    crewName: '佣兵团名称',
+    crewHint: '不能为空、不能含空格，最长 32 字节',
+    playHours: '游玩小时',
+    playMinutes: '游玩分钟',
+    playHint: '按存档内秒数换算。读档界面的时长可能要进一次游戏后才刷新。',
     region: '区域 CID',
     section: '区块 UID',
     posX: 'X',
@@ -158,7 +163,7 @@ export const en: MessageTree = {
     emptyTitles: 'No title catalog',
     characters: 'Characters',
     emptyCharacters: 'No characters',
-    catalogHint: 'Catalog is empty; only owned characters can be edited, no new rows inserted',
+    catalogHint: 'Unlock heroes already in this game version. Unreleased characters and cosmetics are not written.',
     karma: 'Karma',
     emptyKarma: 'No karma rows',
     cid: 'CID',
@@ -181,6 +186,11 @@ export const en: MessageTree = {
     ownedHint: 'Equip owned costumes and vehicles only; unpurchased CIDs are not inserted'
   },
   world: {
+    crewName: 'Mercenary Crew name',
+    crewHint: 'Required, no spaces, max 32 UTF-8 bytes',
+    playHours: 'Play hours',
+    playMinutes: 'Play minutes',
+    playHint: 'Stored as seconds. The load-menu playtime may refresh after you enter the game once.',
     region: 'Region CID',
     section: 'Section UID',
     posX: 'X',

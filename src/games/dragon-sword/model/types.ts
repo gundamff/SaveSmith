@@ -119,4 +119,8 @@ export interface DragonSwordState {
   vehicles: VehicleRow[]
   equipMounts: EquipMountRow[]
   user: UserRow
+  /** tb_advent_status.NICK_NAME — Mercenary Crew name. */
+  nickName: string
+  /** tb_advent_status.PLAY_TIME — elapsed play seconds. */
+  playTime: number
 }

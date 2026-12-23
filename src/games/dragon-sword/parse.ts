@@ -76,6 +76,22 @@ function nonNegativeFinite(n: number): boolean {
   return Number.isFinite(n) && n >= 0
 }
 
+/** Game UI counts Mercenary Crew names in bytes; keep a conservative editor cap. */
+export const NICK_NAME_MAX_BYTES = 32
+
+function utf8Bytes(text: string): number {
+  return new TextEncoder().encode(text).length
+}
+
+function nickNameIssue(name: string): ValidationIssue | null {
+  const trimmed = name.trim()
+  const bytes = utf8Bytes(trimmed)
+  if (trimmed.length === 0 || /\s/.test(trimmed) || bytes > NICK_NAME_MAX_BYTES) {
+    return { code: 'INVALID_NICK_NAME', args: [bytes] }
+  }
+  return null
+}
+
 export function validate(state: DragonSwordState): ValidationIssue[] {
   const issues: ValidationIssue[] = []
   for (const row of state.currencies) {
@@ -105,6 +121,11 @@ export function validate(state: DragonSwordState): ValidationIssue[] {
         issues.push({ code: 'UNKNOWN_TEAM_CID', args: [team.pageId, cid] })
       }
     }
+  }
+  const nickIssue = nickNameIssue(state.nickName ?? '')
+  if (nickIssue) issues.push(nickIssue)
+  if (!Number.isInteger(state.playTime) || state.playTime < 0) {
+    issues.push({ code: 'INVALID_PLAY_TIME', args: [state.playTime] })
   }
   return issues
 }

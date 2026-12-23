@@ -16,6 +16,7 @@
     "allow-restore-backup",
     "allow-delete-backup",
     "allow-list-dir-entries",
+    "allow-list-steam-libraries",
     "allow-app-version",
     "allow-log-dir",
     "allow-log-append",

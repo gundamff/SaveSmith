@@ -110,6 +110,40 @@ describe('probeModuleSaveDir', () => {
       probeModuleSaveDir(locator, { USERPROFILE: 'C:\\Users\\a' }, listDirNames)
     ).resolves.toBeNull()
   })
+
+  it('prefers the Steam library that actually has the game over a leftover save folder', async () => {
+    const { dragonSwordModule } = await import('@games/dragon-sword')
+    const liveRoot = 'G:\\SteamLib'
+    const leftoverRoot = 'F:\\SteamLibrary'
+    const live = `${liveRoot}\\steamapps\\common\\DragonSword  Awakening\\DS\\Saved\\SaveGames`
+    const leftover = `${leftoverRoot}\\steamapps\\common\\DragonSword  Awakening\\DS\\Saved\\SaveGames`
+    const listDirNames = vi.fn(async (dir: string) => {
+      if (dir === live || dir === leftover) return ['136330193']
+      if (dir === `${liveRoot}\\steamapps`) return ['appmanifest_4570720.acf', 'common']
+      if (dir === `${leftoverRoot}\\steamapps`) return ['common']
+      return []
+    })
+    await expect(
+      probeModuleSaveDir(dragonSwordModule.locate, {}, listDirNames, {
+        steamLibraries: [leftoverRoot, liveRoot],
+        steamAppId: 4570720
+      })
+    ).resolves.toBe(live)
+  })
+
+  it('expands PROGRAMFILES Steam templates when the host provides those env vars', async () => {
+    const { dragonSwordModule } = await import('@games/dragon-sword')
+    const live =
+      'C:\\Program Files (x86)\\Steam\\steamapps\\common\\DragonSword  Awakening\\DS\\Saved\\SaveGames'
+    const listDirNames = vi.fn(async (dir: string) => (dir === live ? ['136330193'] : []))
+    await expect(
+      probeModuleSaveDir(
+        dragonSwordModule.locate,
+        { 'PROGRAMFILES(X86)': 'C:\\Program Files (x86)', PROGRAMFILES: 'C:\\Program Files' },
+        listDirNames
+      )
+    ).resolves.toBe(live)
+  })
 })
 
 describe('confirmSaveDir', () => {

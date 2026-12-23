@@ -10,6 +10,7 @@ import {
 } from '../libraryOrder'
 import { confirmSaveDir, probeModuleSaveDir } from '../probe'
 import { modules } from '../registry'
+import { listSteamLibraries } from '../steamLibraries'
 import { listDirNames, pickFolder } from '../tauri'
 import GameCard from './GameCard.vue'
 
@@ -50,16 +51,22 @@ async function windowsEnv(): Promise<Record<string, string | undefined>> {
   return {
     USERPROFILE: userProfile,
     DOCUMENTS: documents,
-    LOCALAPPDATA: localAppData || undefined
+    LOCALAPPDATA: localAppData || undefined,
+    PROGRAMFILES: 'C:\\Program Files',
+    'PROGRAMFILES(X86)': 'C:\\Program Files (x86)'
   }
 }
 
 async function probeAll(): Promise<void> {
   const env = await windowsEnv()
+  const steamLibraries = await listSteamLibraries()
   const next: Record<string, string> = { ...detected.value }
   for (const mod of modules) {
     try {
-      const dir = await probeModuleSaveDir(mod.locate, env, listDirNames)
+      const dir = await probeModuleSaveDir(mod.locate, env, listDirNames, {
+        steamLibraries,
+        steamAppId: mod.catalog.steamAppId
+      })
       if (dir) next[mod.id] = next[mod.id] ?? dir
     } catch {
       /* card stays on library.missing; keep any hand-picked dir */

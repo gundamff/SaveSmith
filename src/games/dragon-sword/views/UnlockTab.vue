@@ -168,8 +168,8 @@ function changeKarma(
     </el-table>
 
     <h4 class="section">{{ t('unlock.characters') }}</h4>
-    <p v-if="earnableRows.length === 0" class="ds-empty">{{ t('unlock.catalogHint') }}</p>
-    <el-table v-else :data="earnableRows" size="small" max-height="240" row-key="characterCid" class="gap">
+    <p class="ds-empty">{{ t('unlock.catalogHint') }}</p>
+    <el-table :data="earnableRows" size="small" max-height="240" row-key="characterCid" class="gap">
       <el-table-column :label="t('unlock.characters')" min-width="160">
         <template #default="{ row }">{{ row.label }}</template>
       </el-table-column>

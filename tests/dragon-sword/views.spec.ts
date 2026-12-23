@@ -40,6 +40,8 @@ function dummySave(partial: Partial<DragonSwordState> = {}): DragonSwordState {
     vehicles: [],
     equipMounts: [],
     user: { regionCid: 0, sectionUid: '0', posX: 0, posY: 0, posZ: 0 },
+    nickName: '2233',
+    playTime: 83636,
     ...partial
   }
 }
@@ -136,7 +138,10 @@ describe('module i18n', () => {
     'cosmetics.mounts',
     'world.region',
     'world.posX',
-    'world.section'
+    'world.section',
+    'world.crewName',
+    'world.playHours',
+    'world.playMinutes'
   ] as const
 
   it('resolves deep DS strings in both locales', () => {
@@ -428,6 +433,11 @@ describe('dragon-sword view sources', () => {
     expect(text).toMatch(/posX/)
     expect(text).toMatch(/posY/)
     expect(text).toMatch(/posZ/)
+    expect(text).toMatch(/nickName/)
+    expect(text).toMatch(/playTime/)
+    expect(text).toMatch(/world\.crewName/)
+    expect(text).toMatch(/world\.playHours/)
+    expect(text).toMatch(/world\.playMinutes/)
     const blocks = inputNumberBlocks(text)
     expect(blocks.length).toBeGreaterThan(0)
     for (const block of blocks) {

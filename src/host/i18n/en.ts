@@ -904,6 +904,8 @@ export const en: MessageTree = {
     INVALID_STACK: 'Invalid stack count (CID {0})',
     INVALID_POSITION: 'Position {0} is not a finite number',
     UNKNOWN_TEAM_CID: 'Team page {0} uses unknown character CID {1}',
+    INVALID_NICK_NAME: 'Invalid Mercenary Crew name ({0} bytes; required, no spaces, max 32 bytes)',
+    INVALID_PLAY_TIME: 'Invalid playtime: {0}',
     COLLECTION_LENGTH:
       'Collection {0} length {1} is shorter than catalog {2}; refusing rewrite',
     LIFE_OVER_MAX: 'Current life {0} exceeds max {1}',

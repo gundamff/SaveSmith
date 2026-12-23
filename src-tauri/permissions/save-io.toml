@@ -49,6 +49,11 @@ description = "Enables the list_dir_entries command."
 commands.allow = ["list_dir_entries"]
 
 [[permission]]
+identifier = "allow-list-steam-libraries"
+description = "Enables the list_steam_libraries command."
+commands.allow = ["list_steam_libraries"]
+
+[[permission]]
 identifier = "allow-app-version"
 description = "Enables the app_version command."
 commands.allow = ["app_version"]

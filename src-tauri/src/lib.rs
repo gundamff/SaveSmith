@@ -1,6 +1,7 @@
 mod fs_ops;
 mod logging;
 mod steam_cloud;
+mod steam_libraries;
 
 use std::fs;
 use std::path::Path;
@@ -96,6 +97,11 @@ fn list_dir_entries(dir: String) -> Result<Vec<DirEntryInfo>, String> {
 }
 
 #[tauri::command]
+fn list_steam_libraries() -> steam_libraries::SteamLibraryIndex {
+    steam_libraries::read_steam_library_index()
+}
+
+#[tauri::command]
 fn app_version() -> String {
     env!("CARGO_PKG_VERSION").to_string()
 }
@@ -139,6 +145,7 @@ pub fn run() {
             restore_backup,
             delete_backup,
             list_dir_entries,
+            list_steam_libraries,
             app_version,
             log_dir,
             log_append,

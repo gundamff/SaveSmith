@@ -9,6 +9,13 @@ describe('dragon-sword locate', () => {
     expect(locate.slotFilePatterns).toEqual(['*/*_Slot*.db'])
     expect(locate.windowsPathTemplates.some((p) => p.includes('DragonSword  Awakening'))).toBe(true)
   })
+
+  it('does not hardcode a machine-specific Steam install drive', () => {
+    expect(locate.windowsPathTemplates.some((p) => /D:\\Program Files\\steam/i.test(p))).toBe(false)
+    expect(locate.windowsPathTemplates.some((p) => p.includes('%PROGRAMFILES(X86)%\\Steam\\'))).toBe(
+      true
+    )
+  })
 })
 
 describe('dragon-sword listSlots', () => {

@@ -42,11 +42,93 @@ function hasUnexpandedVar(template: string, env: Record<string, string | undefin
   return [...template.matchAll(/%([^%]+)%/g)].some((m) => !env[m[1]!])
 }
 
+export interface ProbeSteamHint {
+  steamLibraries?: string[]
+  steamAppId?: number
+}
+
+function steamRelativeSuffix(template: string): string | null {
+  const norm = template.replace(/\//g, '\\')
+  const idx = norm.toLowerCase().indexOf('\\steamapps\\')
+  if (idx < 0) return null
+  return norm.slice(idx + 1)
+}
+
+async function libraryHasApp(
+  library: string,
+  appId: number,
+  listDirNames: (dir: string) => Promise<string[]>
+): Promise<boolean> {
+  try {
+    const names = await listDirNames(`${library}\\steamapps`)
+    const needle = `appmanifest_${appId}.acf`
+    return names.some((name) => name.toLowerCase() === needle)
+  } catch {
+    return false
+  }
+}
+
+async function identifyCandidate(
+  locator: SaveLocator,
+  candidate: string,
+  listDirNames: (dir: string) => Promise<string[]>
+): Promise<boolean> {
+  try {
+    const names = await listDirNames(candidate)
+    return identifySaveDir(locator, names)
+  } catch {
+    return false
+  }
+}
+
+async function probeSteamLibraries(
+  locator: SaveLocator,
+  listDirNames: (dir: string) => Promise<string[]>,
+  hint: ProbeSteamHint
+): Promise<string | null> {
+  const libraries = hint.steamLibraries ?? []
+  if (libraries.length === 0) return null
+  const suffixes = [
+    ...new Set(
+      locator.windowsPathTemplates
+        .map((template) => steamRelativeSuffix(template))
+        .filter((suffix): suffix is string => Boolean(suffix))
+    )
+  ]
+  if (suffixes.length === 0) return null
+
+  const installed: string[] = []
+  const rest: string[] = []
+  for (const library of libraries) {
+    if (hint.steamAppId && (await libraryHasApp(library, hint.steamAppId, listDirNames))) {
+      installed.push(library)
+    } else {
+      rest.push(library)
+    }
+  }
+
+  for (const library of [...installed, ...rest]) {
+    for (const suffix of suffixes) {
+      const dir = `${library}\\${suffix}`
+      const candidates = dir.includes('*') ? await expandWildcards(dir, listDirNames) : [dir]
+      for (const candidate of candidates) {
+        if (await identifyCandidate(locator, candidate, listDirNames)) return candidate
+      }
+    }
+  }
+  return null
+}
+
 export async function probeModuleSaveDir(
   locator: SaveLocator,
   env: Record<string, string | undefined>,
-  listDirNames: (dir: string) => Promise<string[]>
+  listDirNames: (dir: string) => Promise<string[]>,
+  steam?: ProbeSteamHint
 ): Promise<string | null> {
+  if (steam) {
+    const hit = await probeSteamLibraries(locator, listDirNames, steam)
+    if (hit) return hit
+  }
   for (const template of locator.windowsPathTemplates) {
     if (hasUnexpandedVar(template, env)) continue
     const dir = expandWindowsTemplate(template, env)
