@@ -77,3 +77,8 @@ commands.allow = ["log_tail"]
 identifier = "allow-open-external"
 description = "Enables the open_external command."
 commands.allow = ["open_external"]
+
+[[permission]]
+identifier = "allow-fetch-remote-manifest"
+description = "Enables the fetch_remote_manifest command."
+commands.allow = ["fetch_remote_manifest"]

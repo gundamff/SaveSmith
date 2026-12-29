@@ -1,5 +1,6 @@
 mod fs_ops;
 mod logging;
+mod remote_manifest;
 mod steam_cloud;
 mod steam_libraries;
 
@@ -122,6 +123,11 @@ async fn log_tail(lines: u32) -> Result<Vec<String>, String> {
 }
 
 #[tauri::command]
+async fn fetch_remote_manifest(url: String, timeout_ms: u64) -> Result<String, String> {
+    remote_manifest::fetch(&url, timeout_ms).await
+}
+
+#[tauri::command]
 fn open_external(app: tauri::AppHandle, url: String) -> Result<(), String> {
     assert_url_allowed(&url)?;
     app.opener()
@@ -150,6 +156,7 @@ pub fn run() {
             log_dir,
             log_append,
             log_tail,
+            fetch_remote_manifest,
             open_external
         ])
         .run(tauri::generate_context!())

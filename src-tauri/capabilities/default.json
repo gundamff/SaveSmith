@@ -21,6 +21,7 @@
     "allow-log-dir",
     "allow-log-append",
     "allow-log-tail",
+    "allow-fetch-remote-manifest",
     "allow-open-external"
   ]
 }
