@@ -118,6 +118,16 @@ async fn log_append(level: String, message: String) -> Result<(), String> {
 }
 
 #[tauri::command]
+async fn debug_log_append(level: String, message: String) -> Result<(), String> {
+    logging::append_debug_entry(&level, &message)
+}
+
+#[tauri::command]
+fn debug_logging_enabled() -> bool {
+    logging::debug_logging_enabled()
+}
+
+#[tauri::command]
 async fn log_tail(lines: u32) -> Result<Vec<String>, String> {
     logging::tail(lines as usize)
 }
@@ -155,6 +165,8 @@ pub fn run() {
             app_version,
             log_dir,
             log_append,
+            debug_log_append,
+            debug_logging_enabled,
             log_tail,
             fetch_remote_manifest,
             open_external

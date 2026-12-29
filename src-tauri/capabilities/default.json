@@ -20,6 +20,8 @@
     "allow-app-version",
     "allow-log-dir",
     "allow-log-append",
+    "allow-debug-log-append",
+    "allow-debug-logging-enabled",
     "allow-log-tail",
     "allow-fetch-remote-manifest",
     "allow-open-external"

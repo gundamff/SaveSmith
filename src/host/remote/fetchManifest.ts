@@ -1,3 +1,4 @@
+import { remoteDebug, sourceLabel } from './debugLog'
 import { parseManifest } from './parseManifest'
 import { defaultManifestFetch } from './transport'
 import type { RemoteManifest } from './types'
@@ -12,19 +13,50 @@ export interface FetchManifestOptions {
   fetchImpl?: typeof fetch
 }
 
+function elapsedMs(startedAt: number): number {
+  return Math.max(0, Date.now() - startedAt)
+}
+
 async function fetchOneManifest(
   url: string,
   fetchImpl: typeof fetch,
   timeoutMs: number,
   outerSignal?: AbortSignal
 ): Promise<RemoteManifest | null> {
+  const label = sourceLabel(url)
+  const startedAt = Date.now()
   const controller = new AbortController()
-  const onOuterAbort = (): void => controller.abort()
+  let abortKind: 'timeout' | 'cancelled' | null = null
+  const onOuterAbort = (): void => {
+    abortKind = 'cancelled'
+    controller.abort()
+  }
   if (outerSignal) {
-    if (outerSignal.aborted) return null
+    if (outerSignal.aborted) {
+      remoteDebug(`source=${label} result=fail reason=cancelled ms=${elapsedMs(startedAt)}`)
+      return null
+    }
     outerSignal.addEventListener('abort', onOuterAbort, { once: true })
   }
-  const timer = setTimeout(() => controller.abort(), timeoutMs)
+  const timer = setTimeout(() => {
+    abortKind = 'timeout'
+    controller.abort()
+  }, timeoutMs)
+
+  let logged = false
+  const logFail = (reason: string, detail?: string): void => {
+    if (logged) return
+    logged = true
+    const extra = detail ? ` detail=${detail}` : ''
+    remoteDebug(
+      `source=${label} result=fail reason=${reason}${extra} ms=${elapsedMs(startedAt)}`
+    )
+  }
+  const logOk = (): void => {
+    if (logged) return
+    logged = true
+    remoteDebug(`source=${label} result=ok ms=${elapsedMs(startedAt)}`)
+  }
 
   try {
     const load = async (): Promise<RemoteManifest | null> => {
@@ -35,16 +67,55 @@ async function fetchOneManifest(
         cache: 'no-store',
         redirect: 'follow'
       })
-      if (!response.ok) return null
-      const json: unknown = await response.json()
-      return parseManifest(json)
+      if (controller.signal.aborted) {
+        logFail(abortKind ?? 'aborted')
+        return null
+      }
+      if (!response.ok) {
+        logFail(`http_${response.status}`)
+        return null
+      }
+      let json: unknown
+      try {
+        json = await response.json()
+      } catch (error) {
+        if (controller.signal.aborted) {
+          logFail(abortKind ?? 'aborted')
+          return null
+        }
+        const detail = error instanceof Error ? error.message : String(error)
+        logFail('json_error', detail)
+        return null
+      }
+      try {
+        const parsed = parseManifest(json)
+        if (controller.signal.aborted) {
+          logFail(abortKind ?? 'aborted')
+          return null
+        }
+        logOk()
+        return parsed
+      } catch (error) {
+        const detail = error instanceof Error ? error.message : String(error)
+        logFail('parse_invalid', detail)
+        return null
+      }
     }
     // Native invokes cannot be cancelled, so settle on abort regardless.
     const aborted = new Promise<null>((resolve) => {
-      controller.signal.addEventListener('abort', () => resolve(null), { once: true })
+      controller.signal.addEventListener(
+        'abort',
+        () => {
+          logFail(abortKind ?? 'aborted')
+          resolve(null)
+        },
+        { once: true }
+      )
     })
     return await Promise.race([load(), aborted])
-  } catch {
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error)
+    logFail(abortKind ?? 'error', detail)
     return null
   } finally {
     clearTimeout(timer)
@@ -63,7 +134,14 @@ async function raceFirstValid(
 ): Promise<RemoteManifest | null> {
   if (urls.length === 0) return null
   if (urls.length === 1) {
-    return fetchOneManifest(urls[0]!, fetchImpl, timeoutMs)
+    const only = urls[0]!
+    const result = await fetchOneManifest(only, fetchImpl, timeoutMs)
+    if (result) {
+      remoteDebug(`race winner source=${sourceLabel(only)}`)
+    } else {
+      remoteDebug('race winner=none')
+    }
+    return result
   }
 
   return await new Promise<RemoteManifest | null>((resolve) => {
@@ -75,6 +153,7 @@ async function raceFirstValid(
       remaining -= 1
       if (!settled && remaining === 0) {
         settled = true
+        remoteDebug('race winner=none')
         resolve(null)
       }
     }
@@ -84,6 +163,7 @@ async function raceFirstValid(
         if (settled) return
         if (result) {
           settled = true
+          remoteDebug(`race winner source=${sourceLabel(url)}`)
           shared.abort()
           resolve(result)
           return
@@ -108,6 +188,21 @@ export async function fetchRemoteManifest(
   const timeoutMs = options.timeoutMs ?? REMOTE_MANIFEST_TIMEOUT_MS
   const fetchImpl = options.fetchImpl ?? defaultManifestFetch(timeoutMs)
 
-  if (typeof fetchImpl !== 'function') return null
-  return raceFirstValid(urls, fetchImpl, timeoutMs)
+  remoteDebug(
+    `fetch start sources=${urls.map(sourceLabel).join(',')} timeoutMs=${timeoutMs}`
+  )
+
+  if (typeof fetchImpl !== 'function') {
+    remoteDebug('fetch skip reason=no_fetch_impl')
+    return null
+  }
+  const result = await raceFirstValid(urls, fetchImpl, timeoutMs)
+  if (result) {
+    remoteDebug(
+      `fetch done ok=true announcements=${result.announcements.length} latestVersion=${result.latestVersion}`
+    )
+  } else {
+    remoteDebug('fetch done ok=false')
+  }
+  return result
 }
