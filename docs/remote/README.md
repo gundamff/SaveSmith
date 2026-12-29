@@ -13,7 +13,7 @@ https://raw.githubusercontent.com/gundamff/SaveSmith/main/docs/remote/manifest.j
 ```
 
 - 走 `raw.githubusercontent.com` 静态文件，**不**调用 GitHub REST API。
-- 超时约 4 秒；失败 / 超时 / JSON 无效时**静默跳过**，离线改档与现在一致。
+- 超时约 15 秒（照顾国内访问 GitHub 偏慢；拉取在后台进行，不挡游戏库）；失败 / 超时 / JSON 无效时**静默跳过**，离线改档与现在一致。
 
 ## 如何生效
 
