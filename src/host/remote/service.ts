@@ -89,6 +89,8 @@ export function ensureRemoteManifest(): Promise<void> {
         const [remote, version] = await Promise.all([fetchRemoteManifest(), getAppVersion()])
         currentVersion.value = version
         if (remote) manifest.value = remote
+      } catch {
+        /* Remote notices are optional; never surface load failures. */
       } finally {
         loaded.value = true
       }

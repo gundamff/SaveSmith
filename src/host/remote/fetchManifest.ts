@@ -1,4 +1,5 @@
 import { parseManifest } from './parseManifest'
+import { defaultManifestFetch } from './transport'
 import type { RemoteManifest } from './types'
 import { REMOTE_MANIFEST_TIMEOUT_MS, REMOTE_MANIFEST_URLS } from './urls'
 
@@ -26,16 +27,23 @@ async function fetchOneManifest(
   const timer = setTimeout(() => controller.abort(), timeoutMs)
 
   try {
-    const response = await fetchImpl(url, {
-      method: 'GET',
-      signal: controller.signal,
-      // Avoid stale CDN/browser cache hiding a just-published notice.
-      cache: 'no-store',
-      redirect: 'follow'
+    const load = async (): Promise<RemoteManifest | null> => {
+      const response = await fetchImpl(url, {
+        method: 'GET',
+        signal: controller.signal,
+        // Avoid stale CDN/browser cache hiding a just-published notice.
+        cache: 'no-store',
+        redirect: 'follow'
+      })
+      if (!response.ok) return null
+      const json: unknown = await response.json()
+      return parseManifest(json)
+    }
+    // Native invokes cannot be cancelled, so settle on abort regardless.
+    const aborted = new Promise<null>((resolve) => {
+      controller.signal.addEventListener('abort', () => resolve(null), { once: true })
     })
-    if (!response.ok) return null
-    const json: unknown = await response.json()
-    return parseManifest(json)
+    return await Promise.race([load(), aborted])
   } catch {
     return null
   } finally {
@@ -98,7 +106,7 @@ export async function fetchRemoteManifest(
     ? [options.url]
     : [...(options.urls ?? REMOTE_MANIFEST_URLS)]
   const timeoutMs = options.timeoutMs ?? REMOTE_MANIFEST_TIMEOUT_MS
-  const fetchImpl = options.fetchImpl ?? globalThis.fetch
+  const fetchImpl = options.fetchImpl ?? defaultManifestFetch(timeoutMs)
 
   if (typeof fetchImpl !== 'function') return null
   return raceFirstValid(urls, fetchImpl, timeoutMs)

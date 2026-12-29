@@ -308,3 +308,54 @@ describe('fetchRemoteManifest', () => {
     await expect(pending).resolves.toMatchObject({ latestVersion: '0.19.2-fast' })
   })
 })
+
+describe('native manifest transport', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    vi.useRealTimers()
+  })
+
+  function stubTauri(invoke: (cmd: string, args: Record<string, unknown>) => Promise<unknown>) {
+    const webviewFetch = vi.fn(async () => {
+      throw new TypeError('CORS blocked')
+    })
+    vi.stubGlobal('fetch', webviewFetch)
+    vi.stubGlobal('isTauri', true)
+    vi.stubGlobal('window', { __TAURI_INTERNALS__: { invoke } })
+    return webviewFetch
+  }
+
+  it('loads Gitee through the native command when GitHub fails', async () => {
+    const invoke = vi.fn(async (_cmd: string, args: Record<string, unknown>) => {
+      if (args.url === REMOTE_MANIFEST_URL_GITHUB) throw 'tls hang'
+      return JSON.stringify({ ...VALID_BODY, latestVersion: '0.19.3' })
+    })
+    const webviewFetch = stubTauri(invoke)
+    const result = await fetchRemoteManifest()
+    expect(result?.latestVersion).toBe('0.19.3')
+    expect(webviewFetch).not.toHaveBeenCalled()
+    expect(invoke).toHaveBeenCalledWith(
+      'fetch_remote_manifest',
+      { url: REMOTE_MANIFEST_URL_GITEE, timeoutMs: REMOTE_MANIFEST_TIMEOUT_MS },
+      undefined
+    )
+  })
+
+  it('returns null when native requests hang past the timeout', async () => {
+    vi.useFakeTimers()
+    stubTauri(() => new Promise(() => {}))
+    const pending = fetchRemoteManifest()
+    await vi.advanceTimersByTimeAsync(REMOTE_MANIFEST_TIMEOUT_MS)
+    await expect(pending).resolves.toBeNull()
+  })
+
+  it('keeps the Rust allowlist in sync with the client sources', () => {
+    const rust = readFileSync(
+      path.resolve(__dirname, '../src-tauri/src/remote_manifest.rs'),
+      'utf8'
+    )
+    for (const url of REMOTE_MANIFEST_URLS) {
+      expect(rust).toContain(`"${url}"`)
+    }
+  })
+})

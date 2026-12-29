@@ -12,7 +12,8 @@ export const REMOTE_MANIFEST_URL_GITHUB =
 
 /**
  * Public Gitee mirror — same file on `main`, anonymous raw (no token).
- * fetch() follows the 302 to raw.giteeusercontent.com automatically.
+ * Redirects to raw.giteeusercontent.com and sends no CORS header, so the
+ * desktop app loads it through the native `fetch_remote_manifest` command.
  */
 export const REMOTE_MANIFEST_URL_GITEE =
   'https://gitee.com/gundamff/SaveSmith/raw/main/docs/remote/manifest.json'

@@ -17,6 +17,7 @@ https://gitee.com/gundamff/SaveSmith/raw/main/docs/remote/manifest.json
 
 - 走静态 raw 文件，**不**调用 GitHub / Gitee REST API，也**不**内置任何 token。
 - Gitee 仓库为公开镜像：https://gitee.com/gundamff/SaveSmith ；匿名 raw 即可。
+- Gitee raw 不返回 `Access-Control-Allow-Origin`，网页 `fetch` 会被跨域拦截。桌面端因此通过 Rust 命令 `fetch_remote_manifest` 请求（`src-tauri/src/remote_manifest.rs`），只允许上面两个地址。改地址时要同时改 `src/host/remote/urls.ts` 和该 Rust 文件。
 - 每个源超时约 15 秒；拉取在后台进行，不挡游戏库。全部失败 / 超时 / JSON 无效时**静默跳过**，离线改档与现在一致。
 
 ## 如何生效

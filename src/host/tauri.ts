@@ -111,3 +111,7 @@ export function logTail(lines = 50): Promise<string[]> {
 export function openExternal(url: string): Promise<void> {
   return invoke('open_external', { url })
 }
+
+export function fetchRemoteManifestText(url: string, timeoutMs: number): Promise<string> {
+  return invoke<string>('fetch_remote_manifest', { url, timeoutMs })
+}
