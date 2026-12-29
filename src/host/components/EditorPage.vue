@@ -11,6 +11,7 @@ import { pushToast } from '../toast'
 import { getAppVersion } from '../version'
 import BackupPanel from './BackupPanel.vue'
 import ErrorDialog from './ErrorDialog.vue'
+import RemoteNotices from './RemoteNotices.vue'
 import SlotList from './SlotList.vue'
 
 const DS_CID_DB_URL = 'https://dragonswordawakening.th.gl/'
@@ -189,6 +190,13 @@ function openCidDb(): void {
 <template>
   <section class="editor">
     <p class="quit">{{ t('editor.quitGame') }}</p>
+    <div class="remote-wrap">
+      <RemoteNotices
+        :game-id="store.game?.id"
+        :show-update="false"
+        :show-announcements="false"
+      />
+    </div>
     <div class="toolbar">
       <button type="button" :disabled="store.busy" @click="onLibrary">{{ t('editor.library') }}</button>
       <button
@@ -288,6 +296,14 @@ function openCidDb(): void {
   background: #3a2a10;
   color: #f0d48a;
   font-size: 0.9rem;
+}
+
+.remote-wrap {
+  padding: 0.65rem 1.25rem 0;
+}
+
+.remote-wrap :deep(.remote-notices) {
+  margin-bottom: 0.65rem;
 }
 
 .toolbar {

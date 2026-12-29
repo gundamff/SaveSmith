@@ -1,0 +1,108 @@
+import { computed, ref } from 'vue'
+import type { AppLocale } from '../i18n'
+import { getAppVersion } from '../version'
+import { isNewerVersion } from './compareVersions'
+import { dismissNotice, isNoticeDismissed } from './dismiss'
+import { fetchRemoteManifest } from './fetchManifest'
+import type { LocaleNotice, RemoteManifest } from './types'
+import { GITHUB_RELEASES_URL } from './urls'
+
+const manifest = ref<RemoteManifest | null>(null)
+const currentVersion = ref('')
+const loaded = ref(false)
+const updateDismissed = ref(false)
+/** Bumps when the user dismisses a notice so computed views refresh. */
+const dismissTick = ref(0)
+
+let loadOnce: Promise<void> | null = null
+
+export function remoteManifest(): RemoteManifest | null {
+  return manifest.value
+}
+
+export function remoteManifestLoaded(): boolean {
+  return loaded.value
+}
+
+export const updateAvailable = computed(() => {
+  void dismissTick.value
+  if (updateDismissed.value) return false
+  const remote = manifest.value
+  if (!remote || !currentVersion.value) return false
+  return isNewerVersion(remote.latestVersion, currentVersion.value)
+})
+
+export const activeAnnouncements = computed(() => {
+  void dismissTick.value
+  const list = manifest.value?.announcements ?? []
+  return list.filter((n) => !isNoticeDismissed(`announcement:${n.id}`))
+})
+
+export function gameNotices(gameId: string | null | undefined): LocaleNotice[] {
+  void dismissTick.value
+  if (!gameId || !manifest.value) return []
+  const entry = manifest.value.games[gameId]
+  if (!entry) return []
+  return entry.notices.filter((n) => !isNoticeDismissed(`game:${gameId}:${n.id}`))
+}
+
+export function gameVerifiedBuilds(gameId: string | null | undefined): number[] {
+  if (!gameId || !manifest.value) return []
+  return manifest.value.games[gameId]?.verifiedSteamBuilds ?? []
+}
+
+export function noticeText(notice: LocaleNotice, locale: AppLocale): string {
+  return locale === 'en' ? notice.en : notice.zh
+}
+
+export function releasesUrl(): string {
+  return manifest.value?.releasesUrl || GITHUB_RELEASES_URL
+}
+
+export function latestRemoteVersion(): string {
+  return manifest.value?.latestVersion ?? ''
+}
+
+export function dismissAnnouncement(id: string): void {
+  dismissNotice(`announcement:${id}`)
+  dismissTick.value += 1
+}
+
+export function dismissGameNotice(gameId: string, id: string): void {
+  dismissNotice(`game:${gameId}:${id}`)
+  dismissTick.value += 1
+}
+
+export function dismissUpdateBanner(): void {
+  updateDismissed.value = true
+  dismissTick.value += 1
+}
+
+/**
+ * Fire-and-forget loader. Safe to call multiple times; only one network attempt.
+ * Failures leave `manifest` null — callers must treat that as “no remote tips”.
+ */
+export function ensureRemoteManifest(): Promise<void> {
+  if (!loadOnce) {
+    loadOnce = (async () => {
+      try {
+        const [remote, version] = await Promise.all([fetchRemoteManifest(), getAppVersion()])
+        currentVersion.value = version
+        if (remote) manifest.value = remote
+      } finally {
+        loaded.value = true
+      }
+    })()
+  }
+  return loadOnce
+}
+
+/** Test helper — reset module state between specs. */
+export function __resetRemoteManifestForTests(): void {
+  manifest.value = null
+  currentVersion.value = ''
+  loaded.value = false
+  updateDismissed.value = false
+  dismissTick.value = 0
+  loadOnce = null
+}

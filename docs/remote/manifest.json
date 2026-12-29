@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "latestVersion": "0.18.11",
+  "releasesUrl": "https://github.com/gundamff/SaveSmith/releases",
+  "announcements": [
+    {
+      "id": "remote-manifest-2026-12",
+      "level": "info",
+      "zh": "存档酱现已支持远程公告与兼容性提醒。基础改档仍可完全离线使用；拉不到清单时会静默跳过。",
+      "en": "SaveSmith now supports remote announcements and compatibility notices. Core save editing stays fully offline; a failed manifest fetch is skipped silently."
+    }
+  ],
+  "games": {
+    "phantom-blade-zero": {
+      "verifiedSteamBuilds": [26266538],
+      "notices": [
+        {
+          "id": "pbz-verified-build",
+          "level": "warn",
+          "zh": "目前仅验证 Steam build 26266538。请先完全退出游戏再改档；Steam Cloud 可能回滚修改。仅限离线单机。",
+          "en": "Only Steam build 26266538 has been verified. Fully quit the game before editing; Steam Cloud may roll back changes. Offline single-player only."
+        },
+        {
+          "id": "pbz-equipment-risk",
+          "level": "danger",
+          "zh": "改主武器 / 影武 / 饰品可能导致炸档或异常。效果未逐条验证。请先完全退出游戏，并保留备份。",
+          "en": "Editing main weapons / phantom weapons / accessories may corrupt the save or cause odd behavior. Effects are not verified item-by-item. Quit the game first and keep a backup."
+        }
+      ]
+    },
+    "wanderburg": {
+      "verifiedSteamBuilds": [],
+      "notices": [
+        {
+          "id": "wanderburg-ea",
+          "level": "warn",
+          "zh": "Wanderburg 仍在抢先体验，存档格式可能随版本变化。请先备份再改。",
+          "en": "Wanderburg is still in Early Access; the save format may change between builds. Back up before editing."
+        }
+      ]
+    },
+    "eslabong": {
+      "verifiedSteamBuilds": [],
+      "notices": [
+        {
+          "id": "eslabong-ea",
+          "level": "warn",
+          "zh": "Eslabong 仍在抢先体验，存档格式可能变。请先备份再改。",
+          "en": "Eslabong is still in Early Access; the save format may change. Back up before editing."
+        }
+      ]
+    },
+    "dragon-sword": {
+      "verifiedSteamBuilds": [],
+      "notices": [
+        {
+          "id": "dragon-sword-cloud",
+          "level": "warn",
+          "zh": "请关闭 Steam Cloud 后再改档，避免云存档覆盖本地修改。仅限单机。",
+          "en": "Turn off Steam Cloud before editing so the cloud copy cannot overwrite your changes. Single-player only."
+        }
+      ]
+    },
+    "lost-castle-2": {
+      "verifiedSteamBuilds": [],
+      "notices": [
+        {
+          "id": "lc2-cloud-cache",
+          "level": "info",
+          "zh": "失落城堡 2 会同步写入 Steam 本地云缓存。若提示未写上缓存，进游戏后云存档仍可能盖回旧数据。",
+          "en": "Lost Castle 2 also writes Steam’s local cloud cache. If that write is skipped, launching the game may restore older stones from the cloud."
+        }
+      ]
+    }
+  }
+}
