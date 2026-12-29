@@ -88,6 +88,17 @@ export const en: MessageTree = {
     disclaimerGeneric:
       'Unofficial tool. Not affiliated with, authorized by, or endorsed by any game publisher. For personal, offline study by owners of a legitimate copy only. Online / multiplayer use is prohibited.'
   },
+  remote: {
+    regionLabel: 'Remote notices and update tips',
+    updateTitle: 'Update available: {0}',
+    updateBody:
+      'Download the portable build from GitHub Releases. Core editing stays offline; this tip never auto-installs.',
+    openReleases: 'Open Releases',
+    dismiss: 'Dismiss',
+    announcementTitle: 'Announcement',
+    compatTitle: 'Compatibility notice',
+    verifiedBuilds: 'Verified Steam build(s): {0}'
+  },
   te: {
     tabs: {
       character: 'Character',

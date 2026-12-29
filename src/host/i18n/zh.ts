@@ -88,6 +88,16 @@ export const zh: MessageTree = {
     disclaimerGeneric:
       '非官方工具。与各游戏官方无任何关联、授权或合作。仅供已购买正版的玩家在本地、单机环境下学习研究。禁止用于联机或破坏多人公平。'
   },
+  remote: {
+    regionLabel: '远程公告与更新提示',
+    updateTitle: '有新版本 {0}',
+    updateBody: '可到 GitHub Releases 下载便携版。基础改档仍可离线使用；本提示不会自动安装。',
+    openReleases: '打开 Releases',
+    dismiss: '知道了',
+    announcementTitle: '公告',
+    compatTitle: '兼容性提醒',
+    verifiedBuilds: '已验证的 Steam build：{0}'
+  },
   te: {
     tabs: {
       character: '角色',

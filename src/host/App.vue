@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import type { GameModule } from '@sdk/types'
 import brandLogo from './assets/brand/cundang-chan.png'
 import AboutDialog from './components/AboutDialog.vue'
@@ -9,12 +9,18 @@ import LibraryPage from './components/LibraryPage.vue'
 import ToastHost from './components/ToastHost.vue'
 import { APP_NAME, brandDisplayName } from './config'
 import { locale, setLocale, t } from './i18n'
+import { ensureRemoteManifest } from './remote/service'
 import { currentSlotLabel, windowTitle } from './sessionContext'
 import { useSessionStore } from './stores/session'
 
 const store = useSessionStore()
 const aboutOpen = ref(false)
 const donateOpen = ref(false)
+
+onMounted(() => {
+  // Silent best-effort; failures must never block the library.
+  void ensureRemoteManifest()
+})
 
 function openDonateFromAbout(): void {
   aboutOpen.value = false

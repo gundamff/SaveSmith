@@ -13,6 +13,7 @@ import { modules } from '../registry'
 import { listSteamLibraries } from '../steamLibraries'
 import { listDirNames, pickFolder } from '../tauri'
 import GameCard from './GameCard.vue'
+import RemoteNotices from './RemoteNotices.vue'
 
 const emit = defineEmits<{
   open: [game: GameModule, dir: string]
@@ -104,6 +105,7 @@ function onOpen(mod: GameModule): void {
       <h1>{{ t('library.title') }}</h1>
       <p class="subtitle">{{ t('library.subtitle') }}</p>
     </header>
+    <RemoteNotices />
     <div class="grid">
       <GameCard
         v-for="mod in sortedModules"
