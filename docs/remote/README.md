@@ -8,19 +8,23 @@
 
 ## 客户端读取地址
 
+客户端会**并发**请求下列公开镜像，采用**第一个解析成功**的结果（不探测地区、不要求代理）：
+
 ```
 https://raw.githubusercontent.com/gundamff/SaveSmith/main/docs/remote/manifest.json
+https://gitee.com/gundamff/SaveSmith/raw/main/docs/remote/manifest.json
 ```
 
-- 走 `raw.githubusercontent.com` 静态文件，**不**调用 GitHub REST API。
-- 超时约 15 秒（照顾国内访问 GitHub 偏慢；拉取在后台进行，不挡游戏库）；失败 / 超时 / JSON 无效时**静默跳过**，离线改档与现在一致。
+- 走静态 raw 文件，**不**调用 GitHub / Gitee REST API，也**不**内置任何 token。
+- Gitee 仓库为公开镜像：https://gitee.com/gundamff/SaveSmith ；匿名 raw 即可。
+- 每个源超时约 15 秒；拉取在后台进行，不挡游戏库。全部失败 / 超时 / JSON 无效时**静默跳过**，离线改档与现在一致。
 
 ## 如何生效
 
-1. 把本目录合并进仓库默认分支 `main`（合并 PR 即可）。
-2. 合并后上述 raw URL 即可被已发布的客户端读到。
+1. 把本目录合并进 GitHub 默认分支 `main`，并保持 Gitee 镜像同步同一文件。
+2. 合并后上述 URL 即可被已发布的客户端读到。
 3. **不需要**开启 GitHub Pages，也**不需要**付费 CDN。
-4. 以后改公告或兼容提醒：只改 `manifest.json` 并推到 `main`；通常不必发新版 exe。
+4. 以后改公告或兼容提醒：改 `manifest.json` 并推到 GitHub `main`，再同步到 Gitee；通常不必发新版 exe。
 5. `latestVersion` 应写成当前（或即将）GitHub Releases 上的最新版本号；下载仍指向 Releases 页。
 
 ## 字段说明
