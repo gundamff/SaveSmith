@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { compareVersions, isNewerVersion } from '../src/host/remote/compareVersions'
 import { parseManifest } from '../src/host/remote/parseManifest'
 import { fetchRemoteManifest } from '../src/host/remote/fetchManifest'
-import { REMOTE_MANIFEST_URL } from '../src/host/remote/urls'
+import { REMOTE_MANIFEST_TIMEOUT_MS, REMOTE_MANIFEST_URL } from '../src/host/remote/urls'
 
 describe('compareVersions', () => {
   it('orders simple semver numbers', () => {
@@ -109,6 +109,13 @@ describe('parseManifest', () => {
   })
 })
 
+describe('REMOTE_MANIFEST_TIMEOUT_MS', () => {
+  it('is long enough for slow domestic GitHub access (~15s)', () => {
+    // First successful hit was ~5.4s in CN; 4s aborted mid-flight. Keep headroom.
+    expect(REMOTE_MANIFEST_TIMEOUT_MS).toBe(15_000)
+  })
+})
+
 describe('fetchRemoteManifest', () => {
   afterEach(() => {
     vi.unstubAllGlobals()
@@ -189,6 +196,32 @@ describe('fetchRemoteManifest', () => {
     )
     const pending = fetchRemoteManifest({ url: REMOTE_MANIFEST_URL, timeoutMs: 50 })
     await vi.advanceTimersByTimeAsync(60)
+    await expect(pending).resolves.toBeNull()
+  })
+
+  it('uses the widened default timeout and still returns null on abort', async () => {
+    vi.useFakeTimers()
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((_url: string, init?: RequestInit) => {
+        return new Promise((_resolve, reject) => {
+          const signal = init?.signal
+          if (!signal) return
+          signal.addEventListener('abort', () => {
+            reject(new DOMException('Aborted', 'AbortError'))
+          })
+        })
+      })
+    )
+    const pending = fetchRemoteManifest({ url: REMOTE_MANIFEST_URL })
+    // Still in-flight before the default budget.
+    await vi.advanceTimersByTimeAsync(REMOTE_MANIFEST_TIMEOUT_MS - 1)
+    let settled = false
+    void pending.then(() => {
+      settled = true
+    })
+    expect(settled).toBe(false)
+    await vi.advanceTimersByTimeAsync(1)
     await expect(pending).resolves.toBeNull()
   })
 })

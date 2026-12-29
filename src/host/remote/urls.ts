@@ -14,5 +14,10 @@ export const GITHUB_RELEASES_URL = `${GITHUB_REPO_URL}/releases`
 export const REMOTE_MANIFEST_URL =
   'https://raw.githubusercontent.com/gundamff/SaveSmith/main/docs/remote/manifest.json'
 
-/** Short network budget so a slow link never blocks the library UI. */
-export const REMOTE_MANIFEST_TIMEOUT_MS = 4000
+/**
+ * Network budget for the silent manifest fetch.
+ * Domestic access to raw.githubusercontent.com is often slow on first hit
+ * (~5s observed); 15s leaves headroom without blocking the UI (fetch is
+ * fire-and-forget in App.vue).
+ */
+export const REMOTE_MANIFEST_TIMEOUT_MS = 15_000
