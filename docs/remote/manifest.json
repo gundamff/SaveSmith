@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "latestVersion": "0.18.11",
+  "latestVersion": "1.0.0",
   "releasesUrl": "https://github.com/gundamff/SaveSmith/releases",
   "announcements": [
     {
-      "id": "remote-manifest-2026-12",
+      "id": "savesmith-1.0-release",
       "level": "info",
-      "zh": "存档酱现已支持远程公告与兼容性提醒。基础改档仍可完全离线使用；拉不到清单时会静默跳过。",
-      "en": "SaveSmith now supports remote announcements and compatibility notices. Core save editing stays fully offline; a failed manifest fetch is skipped silently."
+      "zh": "存档酱 1.0 正式发布。感谢大家一直以来的使用、反馈与支持。游戏库会显示公告和兼容性提醒；基础改档仍可离线使用。修改前请完全退出游戏，并保留备份。",
+      "en": "SaveSmith 1.0 is officially released. Thank you for using it, and for your feedback and support. The game library shows announcements and compatibility notices, while core save editing remains available offline. Fully quit the game and keep a backup before making changes."
     }
   ],
   "games": {

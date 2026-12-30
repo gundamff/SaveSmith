@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-30
+
+### Added
+
+- **Remote announcements and compatibility notices**: the game library can show global announcements, per-game compatibility/risk notices, and an update tip (opens GitHub Releases; no auto-install). The manifest is fetched concurrently from GitHub and Gitee mirrors; the first successful response wins. Fetch timeout is longer; a failed or invalid fetch is skipped silently so core offline save editing is unchanged. Startup diagnostics log only in debug builds or when `SAVESMITH_DEBUG` is set.
+
+### Fixed
+
+- **Library remote announcements**: announcements are no longer hidden when display props are omitted.
+
 ## [0.18.11] - 2026-12-23
 
 ### Added
