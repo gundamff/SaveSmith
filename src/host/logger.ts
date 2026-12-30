@@ -1,4 +1,4 @@
-import { logAppend } from './tauri'
+import { debugLogAppend, logAppend } from './tauri'
 
 export type LogLevel = 'info' | 'warn' | 'error'
 
@@ -8,6 +8,22 @@ export function logEvent(level: LogLevel, message: string): void {
     const pending = logAppend(level, message)
     void pending.catch(() => {
       /* logging failures are intentionally silent */
+    })
+  } catch {
+    /* ignore environments without Tauri (unit tests, browser preview) */
+  }
+}
+
+/**
+ * Startup / diagnostic lines for debug mode only.
+ * Rust writes to `{cwd}/savesmith-debug-YYYYMMDD.log` when enabled; otherwise no-op.
+ * Never throws; must not affect offline editing.
+ */
+export function debugLogEvent(level: LogLevel, message: string): void {
+  try {
+    const pending = debugLogAppend(level, message)
+    void pending.catch(() => {
+      /* debug logging failures are intentionally silent */
     })
   } catch {
     /* ignore environments without Tauri (unit tests, browser preview) */

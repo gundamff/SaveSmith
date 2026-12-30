@@ -69,6 +69,16 @@ description = "Enables the log_append command."
 commands.allow = ["log_append"]
 
 [[permission]]
+identifier = "allow-debug-log-append"
+description = "Enables the debug_log_append command (cwd debug log; no-op when debug is off)."
+commands.allow = ["debug_log_append"]
+
+[[permission]]
+identifier = "allow-debug-logging-enabled"
+description = "Enables the debug_logging_enabled command."
+commands.allow = ["debug_logging_enabled"]
+
+[[permission]]
 identifier = "allow-log-tail"
 description = "Enables the log_tail command."
 commands.allow = ["log_tail"]

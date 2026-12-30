@@ -20,6 +20,16 @@ https://gitee.com/gundamff/SaveSmith/raw/main/docs/remote/manifest.json
 - Gitee raw 不返回 `Access-Control-Allow-Origin`，网页 `fetch` 会被跨域拦截。桌面端因此通过 Rust 命令 `fetch_remote_manifest` 请求（`src-tauri/src/remote_manifest.rs`），只允许上面两个地址。改地址时要同时改 `src/host/remote/urls.ts` 和该 Rust 文件。
 - 每个源超时约 15 秒；拉取在后台进行，不挡游戏库。全部失败 / 超时 / JSON 无效时**静默跳过**，离线改档与现在一致。
 
+## 启动诊断日志（仅 debug）
+
+排查「公告没显示」时，可打开 debug 诊断日志（**不会**写入 `%AppData%\SaveSmith\logs`）：
+
+1. **打开方式（二选一）**
+   - 开发：`npm run tauri dev`（debug 编译自动开启）
+   - 发版/自编译 exe：先设环境变量 `SAVESMITH_DEBUG=1`（也接受 `true` / `yes` / `on`），再从**你想落日志的目录**启动 exe
+2. **日志位置**：进程当前工作目录下的 `savesmith-debug-YYYYMMDD.log`（例如在 `D:\work\SaveSmith` 启动，文件就在该目录）
+3. **关键行前缀**：`remote-manifest:`（拉取开始、每源成功/失败与耗时、竞速胜出源、是否写入前端状态、公告条数与是否已关闭、库页显示条件）
+
 ## 如何生效
 
 1. 把本目录合并进 GitHub 默认分支 `main`，并保持 Gitee 镜像同步同一文件。

@@ -100,6 +100,15 @@ export function logAppend(level: string, message: string): Promise<void> {
   return invoke('log_append', { level, message })
 }
 
+/** Writes only when Rust debug logging is on (`SAVESMITH_DEBUG` or debug build). */
+export function debugLogAppend(level: string, message: string): Promise<void> {
+  return invoke('debug_log_append', { level, message })
+}
+
+export function debugLoggingEnabled(): Promise<boolean> {
+  return invoke<boolean>('debug_logging_enabled')
+}
+
 export function logDir(): Promise<string> {
   return invoke<string>('log_dir')
 }

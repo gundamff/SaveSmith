@@ -50,6 +50,53 @@ pub fn append_entry(level: &str, message: &str) -> Result<(), String> {
     append_line_at(&path, &stamp, level, message)
 }
 
+/// Truthy values for `SAVESMITH_DEBUG` (and similar flags).
+pub fn env_flag_truthy(raw: &str) -> bool {
+    matches!(
+        raw.trim().to_ascii_lowercase().as_str(),
+        "1" | "true" | "yes" | "on"
+    )
+}
+
+fn env_debug_flag() -> bool {
+    std::env::var("SAVESMITH_DEBUG")
+        .ok()
+        .is_some_and(|v| env_flag_truthy(&v))
+}
+
+/// Debug diagnostic logging: debug builds, or release with `SAVESMITH_DEBUG=1`.
+pub fn debug_logging_enabled() -> bool {
+    cfg!(debug_assertions) || env_debug_flag()
+}
+
+/// `{cwd}/savesmith-debug-YYYYMMDD.log` — never under AppData.
+pub fn debug_log_file_for_stamp(cwd: &Path, date_stamp: &str) -> PathBuf {
+    cwd.join(format!("savesmith-debug-{date_stamp}.log"))
+}
+
+/// Best-effort debug log to the process current directory. No-op when disabled.
+pub fn append_debug_entry(level: &str, message: &str) -> Result<(), String> {
+    if !debug_logging_enabled() {
+        return Ok(());
+    }
+    let cwd = std::env::current_dir().map_err(|e| e.to_string())?;
+    append_debug_at(&cwd, true, level, message)
+}
+
+pub fn append_debug_at(
+    cwd: &Path,
+    enabled: bool,
+    level: &str,
+    message: &str,
+) -> Result<(), String> {
+    if !enabled {
+        return Ok(());
+    }
+    let (date, stamp) = now_stamp();
+    let path = debug_log_file_for_stamp(cwd, &date);
+    append_line_at(&path, &stamp, level, message)
+}
+
 pub fn append_line_at(path: &Path, stamp: &str, level: &str, message: &str) -> Result<(), String> {
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).map_err(|e| e.to_string())?;
@@ -185,5 +232,47 @@ mod tests {
         fs::write(&newer, b"new\n").unwrap();
 
         assert_eq!(latest_log_file(dir.path()).unwrap(), newer);
+    }
+
+    #[test]
+    fn debug_log_file_lives_under_cwd_not_appdata() {
+        let cwd = Path::new("D:\\work\\SaveSmith");
+        assert_eq!(
+            debug_log_file_for_stamp(cwd, "20261229"),
+            cwd.join("savesmith-debug-20261229.log")
+        );
+        assert!(!debug_log_file_for_stamp(cwd, "20261229")
+            .to_string_lossy()
+            .contains("AppData"));
+    }
+
+    #[test]
+    fn env_debug_flag_accepts_common_truthy_values() {
+        assert!(env_flag_truthy("1"));
+        assert!(env_flag_truthy("true"));
+        assert!(env_flag_truthy("YES"));
+        assert!(env_flag_truthy(" on "));
+        assert!(!env_flag_truthy("0"));
+        assert!(!env_flag_truthy("false"));
+        assert!(!env_flag_truthy(""));
+        assert!(!env_flag_truthy("no"));
+    }
+
+    #[test]
+    fn append_debug_at_skips_when_disabled() {
+        let dir = tempdir().unwrap();
+        append_debug_at(dir.path(), false, "info", "should not write").unwrap();
+        assert!(fs::read_dir(dir.path()).unwrap().next().is_none());
+    }
+
+    #[test]
+    fn append_debug_at_writes_when_enabled() {
+        let dir = tempdir().unwrap();
+        append_debug_at(dir.path(), true, "info", "remote-manifest: fetch start").unwrap();
+
+        let (date, _) = now_stamp();
+        let path = debug_log_file_for_stamp(dir.path(), &date);
+        let text = fs::read_to_string(&path).unwrap();
+        assert!(text.contains("[info] remote-manifest: fetch start"));
     }
 }

@@ -2,6 +2,7 @@ import { computed, ref } from 'vue'
 import type { AppLocale } from '../i18n'
 import { getAppVersion } from '../version'
 import { isNewerVersion } from './compareVersions'
+import { remoteDebug } from './debugLog'
 import { dismissNotice, isNoticeDismissed } from './dismiss'
 import { fetchRemoteManifest } from './fetchManifest'
 import type { LocaleNotice, RemoteManifest } from './types'
@@ -82,17 +83,50 @@ export function dismissUpdateBanner(): void {
  * Fire-and-forget loader. Safe to call multiple times; only one network attempt.
  * Failures leave `manifest` null — callers must treat that as “no remote tips”.
  */
+function logManifestState(remote: RemoteManifest | null, version: string): void {
+  if (!remote) {
+    remoteDebug(
+      `state written=false loaded=true appVersion=${version || '(empty)'} announcements=0 active=0`
+    )
+    remoteDebug(
+      'library display showAnnouncements=true showUpdate=true hasAnnouncements=false (RemoteNotices default props)'
+    )
+    return
+  }
+
+  const total = remote.announcements.length
+  const activeIds: string[] = []
+  for (const notice of remote.announcements) {
+    const key = `announcement:${notice.id}`
+    const dismissed = isNoticeDismissed(key)
+    remoteDebug(`announcement id=${notice.id} dismissed=${dismissed}`)
+    if (!dismissed) activeIds.push(notice.id)
+  }
+
+  remoteDebug(
+    `state written=true loaded=true appVersion=${version || '(empty)'} announcements=${total} active=${activeIds.length} ids=${activeIds.join(',') || '(none)'}`
+  )
+  remoteDebug(
+    `library display showAnnouncements=true showUpdate=true hasAnnouncements=${activeIds.length > 0} (RemoteNotices default props)`
+  )
+}
+
 export function ensureRemoteManifest(): Promise<void> {
   if (!loadOnce) {
     loadOnce = (async () => {
       try {
+        remoteDebug('ensure start')
         const [remote, version] = await Promise.all([fetchRemoteManifest(), getAppVersion()])
         currentVersion.value = version
         if (remote) manifest.value = remote
-      } catch {
+        logManifestState(remote, version)
+      } catch (error) {
         /* Remote notices are optional; never surface load failures. */
+        const detail = error instanceof Error ? error.message : String(error)
+        remoteDebug(`ensure failed detail=${detail}`)
       } finally {
         loaded.value = true
+        remoteDebug(`ensure done loaded=${loaded.value} hasManifest=${manifest.value !== null}`)
       }
     })()
   }
