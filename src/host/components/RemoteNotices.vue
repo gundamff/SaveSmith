@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { locale, t } from '../i18n'
+import { remoteDebug } from '../remote/debugLog'
 import {
   activeAnnouncements,
   dismissAnnouncement,
@@ -11,30 +12,48 @@ import {
   latestRemoteVersion,
   noticeText,
   releasesUrl,
+  remoteManifestLoaded,
   updateAvailable
 } from '../remote/service'
 import { openExternal } from '../tauri'
 
-const props = defineProps<{
-  /** When set, also show that game's compatibility notices. */
-  gameId?: string | null
-  /** Library page shows update + global announcements; editor can hide update. */
-  showUpdate?: boolean
-  showAnnouncements?: boolean
-}>()
-
-const showUpdate = computed(() => props.showUpdate !== false)
-const showAnnouncements = computed(() => props.showAnnouncements !== false)
+const props = withDefaults(
+  defineProps<{
+    /** When set, also show that game's compatibility notices. */
+    gameId?: string | null
+    /**
+     * Library omits these (default true). Editor passes false to hide global banners.
+     * Vue Boolean props without a default cast omitted values to false — always set defaults.
+     */
+    showUpdate?: boolean
+    showAnnouncements?: boolean
+  }>(),
+  {
+    showUpdate: true,
+    showAnnouncements: true
+  }
+)
 
 const gameNoticeList = computed(() => gameNotices(props.gameId))
 const verifiedBuilds = computed(() => gameVerifiedBuilds(props.gameId))
 
 const hasContent = computed(() => {
-  const update = showUpdate.value && updateAvailable.value
-  const ann = showAnnouncements.value && activeAnnouncements.value.length > 0
+  const update = props.showUpdate && updateAvailable.value
+  const ann = props.showAnnouncements && activeAnnouncements.value.length > 0
   const game = gameNoticeList.value.length > 0 || verifiedBuilds.value.length > 0
   return update || ann || game
 })
+
+watch(
+  remoteManifestLoaded,
+  (loaded) => {
+    if (!loaded) return
+    remoteDebug(
+      `display gameId=${props.gameId || '(none)'} showAnnouncements=${props.showAnnouncements} showUpdate=${props.showUpdate} hasAnnouncements=${activeAnnouncements.value.length > 0} updateAvailable=${updateAvailable.value}`
+    )
+  },
+  { immediate: true }
+)
 
 function openReleases(): void {
   void openExternal(releasesUrl())
