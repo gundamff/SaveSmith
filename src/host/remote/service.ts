@@ -88,9 +88,6 @@ function logManifestState(remote: RemoteManifest | null, version: string): void 
     remoteDebug(
       `state written=false loaded=true appVersion=${version || '(empty)'} announcements=0 active=0`
     )
-    remoteDebug(
-      'library display effectiveShowAnnouncements=true effectiveShowUpdate=true hasAnnouncements=false (RemoteNotices withDefaults)'
-    )
     return
   }
 
@@ -105,9 +102,6 @@ function logManifestState(remote: RemoteManifest | null, version: string): void 
 
   remoteDebug(
     `state written=true loaded=true appVersion=${version || '(empty)'} announcements=${total} active=${activeIds.length} ids=${activeIds.join(',') || '(none)'}`
-  )
-  remoteDebug(
-    `library display effectiveShowAnnouncements=true effectiveShowUpdate=true hasAnnouncements=${activeIds.length > 0} (RemoteNotices withDefaults)`
   )
 }
 

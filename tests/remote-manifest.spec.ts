@@ -430,7 +430,7 @@ describe('ensureRemoteManifest debug state lines', () => {
     __resetRemoteManifestForTests()
   })
 
-  it('logs state write and library display conditions after a successful fetch', async () => {
+  it('logs state write and announcement dismissal after a successful fetch', async () => {
     vi.spyOn(fetchManifestModule, 'fetchRemoteManifest').mockResolvedValue({
       schema: 1,
       latestVersion: '0.19.0',
@@ -458,12 +458,6 @@ describe('ensureRemoteManifest debug state lines', () => {
           line.includes('dismissed=false')
       )
     ).toBe(true)
-    expect(
-      lines.some(
-        (line) =>
-          line.includes('library display') &&
-          line.includes('hasAnnouncements=true')
-      )
-    ).toBe(true)
+    expect(lines.some((line) => line.includes('active=1 ids=remote-manifest-2026-12'))).toBe(true)
   })
 })

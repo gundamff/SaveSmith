@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { locale, t } from '../i18n'
+import { remoteDebug } from '../remote/debugLog'
 import {
   activeAnnouncements,
   dismissAnnouncement,
@@ -11,6 +12,7 @@ import {
   latestRemoteVersion,
   noticeText,
   releasesUrl,
+  remoteManifestLoaded,
   updateAvailable
 } from '../remote/service'
 import { openExternal } from '../tauri'
@@ -32,18 +34,26 @@ const props = withDefaults(
   }
 )
 
-const showUpdate = computed(() => props.showUpdate)
-const showAnnouncements = computed(() => props.showAnnouncements)
-
 const gameNoticeList = computed(() => gameNotices(props.gameId))
 const verifiedBuilds = computed(() => gameVerifiedBuilds(props.gameId))
 
 const hasContent = computed(() => {
-  const update = showUpdate.value && updateAvailable.value
-  const ann = showAnnouncements.value && activeAnnouncements.value.length > 0
+  const update = props.showUpdate && updateAvailable.value
+  const ann = props.showAnnouncements && activeAnnouncements.value.length > 0
   const game = gameNoticeList.value.length > 0 || verifiedBuilds.value.length > 0
   return update || ann || game
 })
+
+watch(
+  remoteManifestLoaded,
+  (loaded) => {
+    if (!loaded) return
+    remoteDebug(
+      `display gameId=${props.gameId || '(none)'} showAnnouncements=${props.showAnnouncements} showUpdate=${props.showUpdate} hasAnnouncements=${activeAnnouncements.value.length > 0} updateAvailable=${updateAvailable.value}`
+    )
+  },
+  { immediate: true }
+)
 
 function openReleases(): void {
   void openExternal(releasesUrl())
