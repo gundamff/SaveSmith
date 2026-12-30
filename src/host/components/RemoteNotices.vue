@@ -15,16 +15,25 @@ import {
 } from '../remote/service'
 import { openExternal } from '../tauri'
 
-const props = defineProps<{
-  /** When set, also show that game's compatibility notices. */
-  gameId?: string | null
-  /** Library page shows update + global announcements; editor can hide update. */
-  showUpdate?: boolean
-  showAnnouncements?: boolean
-}>()
+const props = withDefaults(
+  defineProps<{
+    /** When set, also show that game's compatibility notices. */
+    gameId?: string | null
+    /**
+     * Library omits these (default true). Editor passes false to hide global banners.
+     * Vue Boolean props without a default cast omitted values to false — always set defaults.
+     */
+    showUpdate?: boolean
+    showAnnouncements?: boolean
+  }>(),
+  {
+    showUpdate: true,
+    showAnnouncements: true
+  }
+)
 
-const showUpdate = computed(() => props.showUpdate !== false)
-const showAnnouncements = computed(() => props.showAnnouncements !== false)
+const showUpdate = computed(() => props.showUpdate)
+const showAnnouncements = computed(() => props.showAnnouncements)
 
 const gameNoticeList = computed(() => gameNotices(props.gameId))
 const verifiedBuilds = computed(() => gameVerifiedBuilds(props.gameId))
