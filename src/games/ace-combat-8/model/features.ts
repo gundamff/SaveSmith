@@ -38,6 +38,8 @@ const FEATURE_BIT: Record<ELiveFeatureName, number> = {
 }
 
 export const ACE_DIFFICULTY_BIT = FEATURE_BIT.AceDifficulty
+export const AIRCRAFT_TREE_BIT = FEATURE_BIT.AircraftTree
+export const PART_FEATURE_BIT = FEATURE_BIT.Part
 
 /** Bits that flip when finishing the campaign (mid-game vs cleared save delta). */
 export const POST_CAMPAIGN_CLEAR_MASK =

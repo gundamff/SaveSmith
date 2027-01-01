@@ -2,6 +2,8 @@
 import { computed, ref } from 'vue'
 import { t } from '@host/i18n'
 import {
+  assaultLabel,
+  CATALOG_ASSAULT,
   CATALOG_EMBLEMS,
   CATALOG_SKINS,
   emblemLabel,
@@ -14,20 +16,28 @@ import { refreshView } from '../parse'
 import { useAc8Editor } from './inject'
 
 const props = defineProps<{
-  kind: 'skins' | 'emblems'
+  kind: 'skins' | 'emblems' | 'assault'
 }>()
 
 const editor = useAc8Editor()
 const search = ref('')
 const onlyLocked = ref(false)
 
-const catalogItems = computed(() => (props.kind === 'skins' ? CATALOG_SKINS : CATALOG_EMBLEMS))
-const listName = computed(() =>
-  props.kind === 'skins' ? 'UnlockedSkinIdList' : 'UnlockedEmblemIdList'
-)
-const newlyName = computed(() =>
-  props.kind === 'skins' ? 'NewlyUnlockedSkinIdList' : 'NewlyUnlockedEmblemIdList'
-)
+const catalogItems = computed(() => {
+  if (props.kind === 'skins') return CATALOG_SKINS
+  if (props.kind === 'emblems') return CATALOG_EMBLEMS
+  return CATALOG_ASSAULT
+})
+const listName = computed(() => {
+  if (props.kind === 'skins') return 'UnlockedSkinIdList'
+  if (props.kind === 'emblems') return 'UnlockedEmblemIdList'
+  return 'OwnedAssaultRecords'
+})
+const newlyName = computed(() => {
+  if (props.kind === 'skins') return 'NewlyUnlockedSkinIdList'
+  if (props.kind === 'emblems') return 'NewlyUnlockedEmblemIdList'
+  return 'NewAssaultRecords'
+})
 
 const unlocked = computed(() => {
   void editor.rev
@@ -39,7 +49,7 @@ const rows = computed(() => {
   void editor.rev
   const q = search.value
   const set = unlocked.value
-  const label = props.kind === 'skins' ? skinLabel : emblemLabel
+  const label = props.kind === 'skins' ? skinLabel : props.kind === 'emblems' ? emblemLabel : assaultLabel
   const ids = new Set<number>([...catalogItems.value.map((x) => x.id), ...set])
   return [...ids]
     .sort((a, b) => a - b)
@@ -71,7 +81,7 @@ function setVisible(on: boolean): void {
 
 <template>
   <div :data-ss-rev="editor.rev">
-    <p class="hint">{{ t(kind === 'skins' ? 'ac8.lists.skinsHint' : 'ac8.lists.emblemsHint') }}</p>
+    <p class="hint">{{ t(kind === 'skins' ? 'ac8.lists.skinsHint' : kind === 'emblems' ? 'ac8.lists.emblemsHint' : 'ac8.lists.assaultHint') }}</p>
     <div class="toolbar">
       <el-input v-model="search" :placeholder="t('ac8.lists.searchName')" clearable style="max-width: 260px" />
       <el-checkbox v-model="onlyLocked">{{ t('ac8.lists.onlyLocked') }}</el-checkbox>

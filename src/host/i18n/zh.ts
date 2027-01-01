@@ -284,6 +284,7 @@ export const zh: MessageTree = {
       aircraft: '机体',
       skins: '涂装',
       emblems: '徽章',
+      assault: '突击记录',
       missions: '任务评级'
     },
     hint: {
@@ -328,7 +329,9 @@ export const zh: MessageTree = {
       skinsHint: '按名称搜索，开关控制是否解锁。当前列表「解锁」一次整树写入（对齐参考编辑器 Check All）。',
       emblemsHint: '按名称搜索，开关控制是否解锁。当前列表「解锁」一次整树写入（对齐参考编辑器 Check All）。',
       aircraftHint:
-        '勾选拥有时同步科技树节点，并自动解锁 SP1（机库购买行为）。SP2/SP3 可单独勾选；「解锁当前列表」会跳过任务租借机并打开全部特殊武器。',
+        '勾选拥有时同步该机体的科技树节点和前置零件，并自动解锁 SP1（机库购买行为）。SP2/SP3 可单独勾选；「解锁当前列表」会跳过任务租借机、打开全部特殊武器，并解锁整棵科技树（含零件节点）。',
+      assaultHint:
+        '突击记录对应战役王牌。开关写入 OwnedAssaultRecords；「解锁当前列表」一次整树写入。Acrobates 为 ID 49。',
       spWeapons: '特殊武器',
       missionOnly: '任务租借机（科技树不卖）'
     },

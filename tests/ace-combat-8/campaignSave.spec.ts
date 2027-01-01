@@ -25,10 +25,13 @@ import {
   setContainsManyU32,
   setContainsU32,
   setOwnedAircraft,
+  setOwnedAssaultRecord,
   setOwnedWeapon,
+  unlockAircraftTree,
   readOwnedAircraftIds,
   readOwnedWeapons
 } from '../../src/games/ace-combat-8/model/ownedLists'
+import { TREE_PART_IDS, TREE_REFERENCE_IDS, ancestorTreeNodes } from '../../src/games/ace-combat-8/model/tree'
 import { loadCampaignSave } from '../../src/games/ace-combat-8/model/ue54'
 import { readMissionRecords, setMissionDifficultyRank } from '../../src/games/ace-combat-8/model/missionRecords'
 import {
@@ -172,9 +175,58 @@ describe('ace-combat-8 campaign save', () => {
     expect(readOwnedAircraftIds(patch.bytes)).toContain(extra)
     const tree = findUInt32ArrayProperty(patch.bytes, 'UnlockedAircraftTreeNodeIDs')
     expect(readUInt32Array(patch.bytes, tree!)).toContain(extra)
+    expect(readUInt32Array(patch.bytes, tree!)).not.toContain(0)
     const info = aircraftInfo(extra!)
     expect(info?.spWeapons?.length).toBeGreaterThan(0)
     expect(readOwnedWeapons(patch.bytes, extra!)).toEqual([info!.spWeapons![0]])
+    assertChecksumValid(patch.bytes)
+  })
+
+  it('unlocks ancestor tree parts when owning a late aircraft', () => {
+    const patch = loadCampaignPatch(load('campaign-midgame.sav'))
+    const planeId = 16010
+    const ancestors = ancestorTreeNodes(planeId)
+    const missingPart = ancestors.find((n) => n.kind === 'parts' && n.referenceId === 2043802)
+    expect(missingPart).toBeTruthy()
+    const treeBefore = readUInt32Array(patch.bytes, findUInt32ArrayProperty(patch.bytes, 'UnlockedAircraftTreeNodeIDs')!)
+    expect(treeBefore).not.toContain(planeId)
+    expect(treeBefore).not.toContain(2043802)
+
+    setOwnedAircraft(patch, planeId, true)
+    const tree = readUInt32Array(patch.bytes, findUInt32ArrayProperty(patch.bytes, 'UnlockedAircraftTreeNodeIDs')!)
+    const parts = readUInt32Array(patch.bytes, findUInt32ArrayProperty(patch.bytes, 'OwnedParts')!)
+    expect(tree).toContain(planeId)
+    expect(tree).toContain(2043802)
+    expect(parts).toContain(2043802)
+    for (const node of ancestors) {
+      expect(tree).toContain(node.referenceId)
+      if (node.kind === 'parts') expect(parts).toContain(node.referenceId)
+    }
+    assertChecksumValid(patch.bytes)
+  })
+
+  it('unlocks every hangar tree node and tree part, including the leaf part', () => {
+    const patch = loadCampaignPatch(load('campaign-midgame.sav'))
+    unlockAircraftTree(patch)
+    const tree = new Set(readUInt32Array(patch.bytes, findUInt32ArrayProperty(patch.bytes, 'UnlockedAircraftTreeNodeIDs')!))
+    const parts = new Set(readUInt32Array(patch.bytes, findUInt32ArrayProperty(patch.bytes, 'OwnedParts')!))
+    expect(TREE_REFERENCE_IDS).toHaveLength(90)
+    for (const id of TREE_REFERENCE_IDS) expect(tree.has(id)).toBe(true)
+    for (const id of TREE_PART_IDS) expect(parts.has(id)).toBe(true)
+    expect(tree.has(2060802)).toBe(true)
+    expect(parts.has(2060802)).toBe(true)
+    assertChecksumValid(patch.bytes)
+  })
+
+  it('force-unlocks assault record Acrobates', () => {
+    const patch = loadCampaignPatch(load('campaign-cleared.sav'))
+    const before = readUInt32Array(patch.bytes, findUInt32ArrayProperty(patch.bytes, 'OwnedAssaultRecords')!)
+    expect(before).not.toContain(49)
+    setOwnedAssaultRecord(patch, 49, true)
+    expect(readUInt32Array(patch.bytes, findUInt32ArrayProperty(patch.bytes, 'OwnedAssaultRecords')!)).toContain(49)
+    expect(readUInt32Array(patch.bytes, findUInt32ArrayProperty(patch.bytes, 'NewAssaultRecords')!)).toContain(49)
+    setOwnedAssaultRecord(patch, 49, false)
+    expect(readUInt32Array(patch.bytes, findUInt32ArrayProperty(patch.bytes, 'OwnedAssaultRecords')!)).not.toContain(49)
     assertChecksumValid(patch.bytes)
   })
 

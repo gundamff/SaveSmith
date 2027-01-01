@@ -3,9 +3,11 @@ import {
   aircraftInfo,
   aircraftLabel,
   CATALOG_AIRCRAFT,
+  CATALOG_ASSAULT,
   CATALOG_EMBLEMS,
   CATALOG_MISSIONS,
   CATALOG_SKINS,
+  assaultLabel,
   missionLabel,
   WEAPON_ORDER
 } from '../../src/games/ace-combat-8/model/catalog'
@@ -26,6 +28,8 @@ describe('ace-combat-8 catalog names', () => {
     expect(CATALOG_EMBLEMS.length).toBe(342)
     expect(CATALOG_MISSIONS).toHaveLength(31)
     expect(missionLabel(1)).toContain('Wings of Theve')
+    expect(CATALOG_ASSAULT).toHaveLength(83)
+    expect(assaultLabel(49)).toBe('Acrobates')
   })
 
   it('includes SP weapon slots and loaner flags aligned with ac8-save-editor', () => {

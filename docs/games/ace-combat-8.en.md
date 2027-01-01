@@ -67,9 +67,10 @@ Flipping Feature bit 1 alone is often not enough. Reference editors also:
 |-----|----------|
 | Resources | Current MRP and cumulative TotalMRP; sync total to current |
 | Progress / Playthrough | Completion count, last completed / played mission IDs, FeatureFlag / Free Mission / hangar / tree summaries; post-clear unlocks or pseudo NG+ |
-| Aircraft | Toggle `OwnedAircrafts`; names from the reference editor DataTable (no icons) |
+| Aircraft | Toggle `OwnedAircrafts`; names from the reference editor DataTable (no icons). Owning writes the plane ReferenceId (PlaneID) and unlocks prerequisite part nodes plus `OwnedParts`. “Unlock visible” unlocks all 90 tree nodes |
 | Skins | `UnlockedSkinIdList` with English names |
 | Emblems | `UnlockedEmblemIdList` with English names |
+| Assault records | `OwnedAssaultRecords` / `NewAssaultRecords`; force-unlock campaign aces (Acrobates is ID 49) |
 | Mission ranks | 31 English titles; edit HighestRank on existing records only; set-all-S |
 
 Do not manually set last completed / played mission IDs to 30/31. “Enable post-clear unlocks” writes clear flags / Ace / Free Mission·hangar 1–31 and stubs mission records. It **no longer dumps 100% skin/emblem/medal lists** (that bricks mid-campaign saves in-game); use the dedicated tabs instead.
@@ -109,7 +110,8 @@ Compared with [RivaTesu/ac8-save-editor](https://github.com/RivaTesu/ac8-save-ed
 | FeatureFlag / FreeMission / Hangar / Tree merge | yes (100% lists) | yes | **A** done |
 | Ace difficulty (Feature + UnlockData) | yes (A) | yes (also MenuMiscFlag) | 100% refs often omit NewAceDifficulty; SaveSmith matches that |
 | OwnedAircrafts / Skins / Emblems | yes (by ID; no icons/names) | yes (named cards) | **B** tabs shipped |
-| Medals / Parts | no dedicated tabs | yes | medals merged on post-clear; parts still out |
+| Medals / Parts | no dedicated tabs | yes | medals merged on post-clear; parts written with aircraft-tree sync |
+| Assault records | yes | yes | shipped |
 | CompletedMissionList ranks | yes (existing records; set-all-S) | yes | **B** |
 | System.sav | no | yes | B optional |
 | Full UnlockData | no | yes | A minimal (Ace) + B |

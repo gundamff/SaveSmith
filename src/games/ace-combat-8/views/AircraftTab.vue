@@ -12,7 +12,8 @@ import {
   readOwnedAircraftIds,
   readOwnedWeapons,
   setOwnedAircraft,
-  setOwnedWeapon
+  setOwnedWeapon,
+  unlockAircraftTree
 } from '../model/ownedLists'
 import { refreshView } from '../parse'
 import { useAc8Editor } from './inject'
@@ -79,6 +80,7 @@ function setVisible(on: boolean): void {
       if (on && r.missionOnly) continue
       setOwnedAircraft(editor.save.patch, r.id, on, on)
     }
+    if (on) unlockAircraftTree(editor.save.patch)
     refreshView(editor.save)
   })
 }
