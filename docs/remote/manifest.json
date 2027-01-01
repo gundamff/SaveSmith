@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "latestVersion": "1.0.0",
+  "latestVersion": "1.0.1",
   "releasesUrl": "https://github.com/gundamff/SaveSmith/releases",
   "announcements": [
     {
-      "id": "savesmith-1.0-release",
+      "id": "savesmith-1.0.1-release",
       "level": "info",
-      "zh": "存档酱 1.0 正式发布。感谢大家一直以来的使用、反馈与支持。游戏库会显示公告和兼容性提醒；基础改档仍可离线使用。修改前请完全退出游戏，并保留备份。",
-      "en": "SaveSmith 1.0 is officially released. Thank you for using it, and for your feedback and support. The game library shows announcements and compatibility notices, while core save editing remains available offline. Fully quit the game and keep a backup before making changes."
+      "zh": "存档酱 1.0.1 已发布。影之刃零可分别修改总游戏时间和本周目游戏时间，并可删除单个 66 天存档槽；恶魔城：贝尔蒙特的诅咒新增游戏时长编辑；皇牌空战 8 新增突击记录解锁，并修复科技树同步问题；同时修复失落城堡 2 灵魂石副词条和 Eslabong 英文显示问题。修改前请完全退出游戏，并保留备份。",
+      "en": "SaveSmith 1.0.1 is now available. Phantom Blade Zero now lets you edit total and current-cycle game time separately and delete individual 66-Day slots. Castlevania: Belmont's Curse adds play-time editing, and ACE COMBAT 8 adds assault record unlocking and fixes hangar-tree syncing. This release also fixes Lost Castle 2 soul-stone sub affixes and Eslabong English labels. Fully quit the game and keep a backup before making changes."
     }
   ],
   "games": {
