@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { t } from '@host/i18n'
+import { setPlayTimeInSeconds } from '../model/saveModel'
 import { useBcEditor } from './inject'
 
 const editor = useBcEditor()
@@ -17,6 +18,13 @@ const playTimeInSeconds = computed(() => {
   void editor.rev
   return editor.save.player.playTimeInSeconds
 })
+
+function changePlayTime(value: number | undefined): void {
+  if (value === undefined || Number.isNaN(value)) return
+  editor.markDirty(() => {
+    setPlayTimeInSeconds(editor.save, value)
+  })
+}
 </script>
 
 <template>
@@ -25,7 +33,12 @@ const playTimeInSeconds = computed(() => {
       <el-descriptions-item :label="t('bc.overview.version')">{{ version }}</el-descriptions-item>
       <el-descriptions-item :label="t('bc.overview.saveDate')">{{ saveDate }}</el-descriptions-item>
       <el-descriptions-item :label="t('bc.overview.playTime')">
-        {{ playTimeInSeconds }}
+        <el-input-number
+          :model-value="playTimeInSeconds"
+          :min="0"
+          :step="1"
+          @update:model-value="(v) => changePlayTime(v ?? undefined)"
+        />
       </el-descriptions-item>
     </el-descriptions>
   </div>

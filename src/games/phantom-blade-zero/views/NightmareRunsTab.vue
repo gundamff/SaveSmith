@@ -16,25 +16,24 @@ const nightmareRunNames = computed(() => {
     .filter(isNightmareRunSlotName)
 })
 
-async function onDelete(): Promise<void> {
-  if (nightmareRunNames.value.length === 0 || deleting.value) return
+async function confirmDelete(message: string): Promise<boolean> {
   try {
-    await ElMessageBox.confirm(
-      t('pbz.resources.deleteNightmareConfirm'),
-      t('pbz.resources.deleteNightmareTitle'),
-      {
-        type: 'warning',
-        confirmButtonText: t('pbz.resources.deleteNightmareConfirmButton'),
-        cancelButtonText: t('pbz.resources.cancel')
-      }
-    )
+    await ElMessageBox.confirm(message, t('pbz.resources.deleteNightmareTitle'), {
+      type: 'warning',
+      confirmButtonText: t('pbz.resources.deleteNightmareConfirmButton'),
+      cancelButtonText: t('pbz.resources.cancel')
+    })
+    return true
   } catch {
-    return
+    return false
   }
+}
 
+async function runDelete(options?: { names: readonly string[] }): Promise<void> {
+  if (nightmareRunNames.value.length === 0 || deleting.value) return
   deleting.value = true
   try {
-    const result = await deleteNightmareRunSlots(editor.save)
+    const result = await deleteNightmareRunSlots(editor.save, options)
     editor.markDirty()
     ElMessage.success(
       t('pbz.resources.deleteNightmareDone', String(result.deletedRunNames.length))
@@ -44,6 +43,16 @@ async function onDelete(): Promise<void> {
   } finally {
     deleting.value = false
   }
+}
+
+async function onDeleteAll(): Promise<void> {
+  if (!(await confirmDelete(t('pbz.resources.deleteNightmareConfirm')))) return
+  await runDelete()
+}
+
+async function onDeleteOne(name: string): Promise<void> {
+  if (!(await confirmDelete(t('pbz.resources.deleteNightmareOneConfirm', name)))) return
+  await runDelete({ names: [name] })
 }
 </script>
 
@@ -64,7 +73,15 @@ async function onDelete(): Promise<void> {
       <p class="pbz-nightmare__list">
         {{ t('pbz.resources.deleteNightmareSlots', nightmareRunNames.join(', ')) }}
       </p>
-      <el-button type="danger" :loading="deleting" @click="onDelete">
+      <div class="pbz-nightmare__rows">
+        <div v-for="name in nightmareRunNames" :key="name" class="pbz-nightmare__row">
+          <span>{{ name }}</span>
+          <el-button type="danger" plain :loading="deleting" @click="onDeleteOne(name)">
+            {{ t('pbz.resources.deleteNightmareOne') }}
+          </el-button>
+        </div>
+      </div>
+      <el-button type="danger" :loading="deleting" @click="onDeleteAll">
         {{ t('pbz.resources.deleteNightmareButton') }}
       </el-button>
     </template>
@@ -83,5 +100,17 @@ async function onDelete(): Promise<void> {
   color: var(--el-text-color-regular);
   font-size: 13px;
   word-break: break-all;
+}
+
+.pbz-nightmare__rows {
+  display: grid;
+  gap: 8px;
+}
+
+.pbz-nightmare__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 </style>

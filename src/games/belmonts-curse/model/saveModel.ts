@@ -118,3 +118,12 @@ export function setPlayerScalar(
   }
   playerSave[key] = value
 }
+
+export function setPlayTimeInSeconds(state: BelmontsCurseState, value: number): void {
+  state.player.playTimeInSeconds = value
+  const playerSave = state.raw.playerSave
+  if (!isRecord(playerSave)) {
+    throw new ModuleError('MISSING_FIELD', ['playerSave'])
+  }
+  playerSave.playTimeInSeconds = value
+}

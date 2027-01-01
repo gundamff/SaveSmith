@@ -26,6 +26,8 @@ export interface ProgressView {
   cycleRecordCount: number
   cycleEditable: boolean
   gameTimeEditable: boolean
+  hasGameTimeEditable: boolean
+  currentCycleGameTimeEditable: boolean
   hasGameSystem: boolean
 }
 
@@ -56,11 +58,13 @@ export function projectProgress(slot: PbzProgressEditableSlot): ProgressView {
 
   const hasGameTime = readOptionalNumber(system?.HasGameTime)
   const currentCycleGameTime = readOptionalNumber(system?.CurrentCycleGameTime)
-  const gameTimeEditable =
-    system !== null &&
-    isValidDurationSeconds(system.HasGameTime) &&
-    isValidDurationSeconds(system.CurrentCycleGameTime)
-  const gameTimeSeconds = gameTimeEditable ? (system!.CurrentCycleGameTime as number) : Number.NaN
+  const hasGameTimeEditable = system !== null && isValidDurationSeconds(system.HasGameTime)
+  const currentCycleGameTimeEditable =
+    system !== null && isValidDurationSeconds(system.CurrentCycleGameTime)
+  const gameTimeEditable = hasGameTimeEditable || currentCycleGameTimeEditable
+  const gameTimeSeconds = currentCycleGameTimeEditable
+    ? (system!.CurrentCycleGameTime as number)
+    : Number.NaN
   const timesMismatch =
     typeof system?.HasGameTime === 'number' &&
     typeof system?.CurrentCycleGameTime === 'number' &&
@@ -76,6 +80,8 @@ export function projectProgress(slot: PbzProgressEditableSlot): ProgressView {
     cycleRecordCount,
     cycleEditable,
     gameTimeEditable,
+    hasGameTimeEditable,
+    currentCycleGameTimeEditable,
     hasGameSystem
   }
 }
@@ -107,34 +113,25 @@ export function setCycleDisplay(
   slot.dirty = true
 }
 
+export type GameTimeField = 'HasGameTime' | 'CurrentCycleGameTime'
+
 export function setGameTimeSeconds(
   model: PbzProgressSaveModel,
   slotName: string,
+  field: GameTimeField,
   seconds: number
 ): void {
   const slot = requireSlot(model, slotName)
   const system = getRecord(slot.document, 'PBZGameSystem')
-  if (
-    !system ||
-    !isValidDurationSeconds(system.HasGameTime) ||
-    !isValidDurationSeconds(system.CurrentCycleGameTime) ||
-    !isValidDurationSeconds(seconds)
-  ) {
+  if (!system || !isValidDurationSeconds(system[field]) || !isValidDurationSeconds(seconds)) {
     throw new ModuleError('PBZ_INVALID_EDIT', [slotName])
   }
 
   applyToIdenticalSlots(model.slots, slotName, (document) => {
     const target = getRecord(document, 'PBZGameSystem')
-    if (
-      !target ||
-      !isValidDurationSeconds(target.HasGameTime) ||
-      !isValidDurationSeconds(target.CurrentCycleGameTime)
-    ) {
-      return false
-    }
-    if (target.HasGameTime === seconds && target.CurrentCycleGameTime === seconds) return false
-    target.HasGameTime = seconds
-    target.CurrentCycleGameTime = seconds
+    if (!target || !isValidDurationSeconds(target[field])) return false
+    if (target[field] === seconds) return false
+    target[field] = seconds
     return true
   })
 }

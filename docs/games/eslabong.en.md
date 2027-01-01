@@ -26,6 +26,8 @@ Progress lives in `.res` (Godot RSCC-compressed resource). The sidecar `.json` i
 
 Editable scalars use static hard bounds; the UI clamps inputs and validation rejects out-of-range values on save.
 
+Fighter and item labels follow the UI language. Chinese uses the built-in Chinese maps. English uses the save's English names or readable ids, and does not fall back to Chinese.
+
 Auto-backup before write (last 10 per file); restore from the backup panel. Challenge Tower / PVP fields are opaque passthrough and not shown in the editor.
 
 ## Notes

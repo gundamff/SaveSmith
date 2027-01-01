@@ -699,15 +699,15 @@ export const en: MessageTree = {
       cycleDisplay: 'Cycle (week N)',
       cycleHint:
         'Read-only. UI estimates week as max(CycleCount, CycleRecords count)+1 (after a clear, CycleCount often stays 0). In-game “week N” is not driven by editing CycleCount; writing it does not change the week. CycleRecords are never edited.',
-      gameTime: 'Game time',
+      hasGameTime: 'Total game time',
+      currentCycleGameTime: 'Current cycle game time',
+      gameTimeHint: 'Total game time and current-cycle game time are saved separately. After NG+, the two values can differ.',
       hours: 'h',
       minutes: 'm',
       seconds: 's',
       cycleRecordsReadonly: '{0} historical cycle record(s) (read-only)',
-      timesMismatch:
-        'HasGameTime and CurrentCycleGameTime differ; saving game time will write the same value to both.',
       empty: 'This slot has no PBZGameSystem progress block',
-      gameTimeDisabled: 'Paired game-time fields are missing; cannot edit'
+      gameTimeDisabled: 'Game-time fields are missing; cannot edit'
     },
     records: {
       diedTimes: 'Total deaths',
@@ -736,8 +736,11 @@ export const en: MessageTree = {
       deleteNightmareHint:
         'Remove in-game 66-days (NightmareRun) slots from the PBZSaveGame.sav container. AutoSave / ManualSave are kept. Saving still uses the host auto-backup flow.',
       deleteNightmareSlots: 'Will delete: {0}',
+      deleteNightmareOne: 'Delete this slot',
       deleteNightmareButton: 'Delete all 66-days slots',
       deleteNightmareConfirmButton: 'Delete',
+      deleteNightmareOneConfirm:
+        'This removes {0} from the save container and deletes that slot’s NightmareCycleStart_* / NightmareLineStart_* snapshots. If Continue Game still points at this slot, it is rewritten to a remaining slot. Other 66-days slots, AutoSave, and ManualSave are kept. This cannot be undone except from a backup. Continue?',
       deleteNightmareConfirm:
         'This removes every 66-days / NightmareRun slot from the save container and deletes matching NightmareCycleStart_* / NightmareLineStart_* snapshots. If Continue Game still points at a deleted slot, it is rewritten to a remaining Auto/Manual slot. AutoSave and ManualSave are not deleted. This cannot be undone except from a backup. Continue?',
       deleteNightmareDone: 'Removed {0} 66-days slot(s) (click Save to write to disk)',
@@ -863,7 +866,7 @@ export const en: MessageTree = {
       gems: 'Soul stones'
     },
     gems: {
-      hint: 'Soul stones only. Affix lists come from the game table: each affix belongs to one shape, and main and sub share that table. Hexagons have no sub affix; the game removes one. … in a description is the number the game fills in from the stone level. Changing shape swaps the affix when the current one does not belong there. The game keeps hexagons at 1 and every other stone at 5; sheet values of 10, 15, and 20 are rewritten back down. A value already above the cap is kept until you change it. Max all levels writes that cap onto every stone. Changing shape or deleting unequips the stone and does not rewrite the weapon socket. Hexagon and Ancient stones can be granted again by tasks. Quit the game first; Steam Cloud may roll back.',
+      hint: 'Soul stones only. Main affix lists come from the game table: each main affix belongs to one shape. Sub affixes ignore shape, so triangle, square, and circle stones can take any of those affixes. Hexagons have no sub affix; the game removes one. … in a description is the number the game fills in from the stone level. Changing shape swaps the main affix when the current one does not belong there, and keeps the sub affix. The game keeps hexagons at 1 and every other stone at 5; sheet values of 10, 15, and 20 are rewritten back down. A value already above the cap is kept until you change it. Max all levels writes that cap onto every stone. Changing shape or deleting unequips the stone and does not rewrite the weapon socket. Hexagon and Ancient stones can be granted again by tasks. Quit the game first; Steam Cloud may roll back.',
       search: 'Search affixes',
       allShapes: 'All shapes',
       shape: 'Shape',

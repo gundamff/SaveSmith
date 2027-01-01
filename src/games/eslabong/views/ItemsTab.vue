@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue'
-import { t } from '@host/i18n'
+import { locale, t } from '@host/i18n'
 import { collectCatalog } from '../catalog/fromSave'
 import {
   definitionLabel,
@@ -32,19 +32,21 @@ const selectedIndex = ref(0)
 
 const catalog = computed(() => {
   void editor.rev
-  return collectCatalog(editor.save.resPlain)
+  void locale.value
+  return collectCatalog(editor.save.resPlain, locale.value)
 })
 
 const rows = computed((): ItemSnapshot[] => {
   void editor.rev
+  void locale.value
   const labels = catalog.value.labels
   return editor.save.items.map((item, index) => ({
     index,
     definitionId: item.definitionId,
-    definitionLabel: definitionLabel(item.definitionId, labels),
+    definitionLabel: definitionLabel(item.definitionId, labels, locale.value),
     quality: item.quality,
     exceptionalRoll: item.exceptionalRoll === true,
-    statsSummary: formatStatsSummary(item.stats)
+    statsSummary: formatStatsSummary(item.stats, locale.value)
   }))
 })
 
@@ -183,11 +185,11 @@ function statAmountStep(statId: string): number {
 }
 
 function defOptionLabel(id: string): string {
-  return definitionLabel(id, catalog.value.labels)
+  return definitionLabel(id, catalog.value.labels, locale.value)
 }
 
 function statOptionLabel(id: string): string {
-  return fieldLabel(id)
+  return fieldLabel(id, locale.value)
 }
 </script>
 

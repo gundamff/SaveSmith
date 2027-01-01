@@ -16,7 +16,7 @@
 - `__Achievements__` 只读透传；`__Advanced__` 默认同样透传，但图鉴会写 `Codex`，删除 66 天槽时可能改写 `LastContinueSlot`。
 - 设置档不受支持。
 - **`NightmareRun*` 尚未用玩家二周目真档对拍**（按与 Auto/Manual 同构假设开放）。修改前务必完全退出游戏并备份整个 SteamID64 存档目录。
-- **删除 66 天 / NightmareRun：** 顶层 **「66天」** Tab。有 `NightmareRun` / `NightmareRunN` 时可确认删除（从目录移除这些槽，并清理配对快照与继续指针）。不删除 Auto/Manual。保存仍走宿主自动备份。
+- **删除 66 天 / NightmareRun：** 顶层 **「66天」** Tab。有 `NightmareRun` / `NightmareRunN` 时可单独删除某一槽，或一次删除全部。删除会从目录移除对应槽，并清理该槽的配对快照与继续指针。不删除 Auto/Manual。保存仍走宿主自动备份。
 
 格式为 PBZS v3：AES-256-GCM 认证加密；可读 raw / zlib / Oodle 槽；脏槽写回为 Oodle stored（`compression=2`，`0xCC06` 分块，无真实压缩）。认证或解析失败会停止写入。
 
@@ -28,7 +28,7 @@
 
 - **图鉴**：三类切换——**敌人**（账号 `__Advanced__.Codex` 发现/揭示，177）、**书籍**（周目槽 `Book_*`/`Page_*`）、**记忆**（周目槽记忆之花/`FA_*`/`F_*` 残片）。支持搜索、地图/类型筛选、单条开关、一键收集。点亮书/花会连带书页/残片。不改 `EnemyKillMapIDs`、特典画册/音乐、成就。写前自动备份；点亮不保证奖励/血量副作用。
 - `Player.Dust` 中文显示为游戏正式名称「意识尘埃」；内部字段仍是 `Dust`
-- 进度：周目只读展示（`max(CycleCount, CycleRecords 条数)+1`）；游戏内周目不靠改 `CycleCount` 生效，故不提供编辑。可编辑 `HasGameTime` / `CurrentCycleGameTime`（HMS，双写）；修改游戏时间会同时写入修改前文档完全相同的内部槽。不改 `CycleRecords`
+- 进度：周目只读展示（`max(CycleCount, CycleRecords 条数)+1`）；游戏内周目不靠改 `CycleCount` 生效，故不提供编辑。`HasGameTime`（总游戏时间）与 `CurrentCycleGameTime`（本周目游戏时间）分开编辑（HMS）；改其中一个不会改另一个。修改会同时写入修改前文档完全相同的内部槽。不改 `CycleRecords`
 - 战绩：`PBZDeathMeta.DiedTimes`；`BossRecord.*.Records.*.AttemptCount`（按小黑盒头骨语义 `AttemptCount − KillCount` 编辑被击杀次数；不改 `KillCount` / 通关态）；已有合法 `BestTimeMs` 的行可按整秒改最快用时（存盘为毫秒，SaveSmith 只接受整秒，亚秒会丢失）；已有战绩可按白名单下拉将整条记录挂到另一难度键（目标难度已有记录则拒绝；不伪造未遭遇的通关）
 - 未遭遇 BOSS 或无有效 `BestTimeMs` 的行不能伪造用时
 - 27 种武器强化材料：可改已有数量，也可按正式中文名或内部 ID 搜索后添加，或从背包删除记录

@@ -1,5 +1,5 @@
 import type { ResourceDoc } from '../resource/binary'
-import { buildLabelMaps, type LabelMaps } from './labels'
+import { buildLabelMaps, type LabelLang, type LabelMaps } from './labels'
 import { listFighters } from '../model/fighters'
 import { listOwnedItems } from '../model/items'
 
@@ -21,7 +21,7 @@ function sortedUnique(values: Iterable<string>): string[] {
  * Enumerate skills / item definitions / qualities / stat ids already present
  * in this save (edit-existing only — no external pck catalog).
  */
-export function collectCatalog(doc: ResourceDoc): SaveCatalog {
+export function collectCatalog(doc: ResourceDoc, lang: LabelLang = 'zh'): SaveCatalog {
   const skills = new Set<string>()
   const definitions = new Set<string>()
   const qualities = new Set<string>()
@@ -46,6 +46,6 @@ export function collectCatalog(doc: ResourceDoc): SaveCatalog {
     definitions: sortedUnique(definitions),
     qualities: sortedUnique(qualities),
     statIds: sortedUnique(statIds),
-    labels: buildLabelMaps(doc)
+    labels: buildLabelMaps(doc, lang)
   }
 }

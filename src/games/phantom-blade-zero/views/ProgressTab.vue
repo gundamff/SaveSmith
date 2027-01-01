@@ -9,7 +9,8 @@ import {
 import {
   isEditableSlotName,
   projectProgress,
-  setGameTimeSeconds
+  setGameTimeSeconds,
+  type GameTimeField
 } from '../model/saveModel'
 import { usePbzEditor } from './inject'
 import {
@@ -46,13 +47,21 @@ const progress = computed(() => {
   return selectedSlot.value ? projectProgress(selectedSlot.value) : null
 })
 
-const gameTimeHms = computed(() => {
-  void editor.rev
-  const seconds = progress.value?.gameTimeSeconds
-  if (seconds === undefined || !isValidDurationSeconds(seconds)) {
+function hmsOf(seconds: number | null | undefined): { hours: number; minutes: number; seconds: number } {
+  if (seconds === undefined || seconds === null || !isValidDurationSeconds(seconds)) {
     return { hours: 0, minutes: 0, seconds: 0 }
   }
   return totalSecondsToHms(seconds)
+}
+
+const hasGameTimeHms = computed(() => {
+  void editor.rev
+  return hmsOf(progress.value?.hasGameTime)
+})
+
+const currentCycleGameTimeHms = computed(() => {
+  void editor.rev
+  return hmsOf(progress.value?.currentCycleGameTime)
 })
 
 function changeSlot(targetSlotName: string): void {
@@ -68,14 +77,18 @@ function changeSlot(targetSlotName: string): void {
   }
 }
 
-function changeGameTimePart(part: 'hours' | 'minutes' | 'seconds', value: number | undefined): void {
+function changeGameTimePart(
+  field: GameTimeField,
+  part: 'hours' | 'minutes' | 'seconds',
+  value: number | undefined
+): void {
   if (value === undefined || Number.isNaN(value)) return
-  const current = gameTimeHms.value
+  const current = field === 'HasGameTime' ? hasGameTimeHms.value : currentCycleGameTimeHms.value
   const next = { ...current, [part]: value }
   try {
     const total = hmsToTotalSeconds(next)
     editor.markDirty(() =>
-      setGameTimeSeconds(editor.save.model, selectedSlotName.value, total)
+      setGameTimeSeconds(editor.save.model, selectedSlotName.value, field, total)
     )
   } catch {
     // ignore invalid partial HMS until complete
@@ -93,7 +106,7 @@ function changeGameTimePart(part: 'hours' | 'minutes' | 'seconds', value: number
       :title="t('pbz.resources.warning')"
     />
 
-    <el-form label-width="140px" class="pbz-form">
+    <el-form label-width="160px" class="pbz-form">
       <el-form-item :label="t('pbz.resources.slot')">
         <el-select
           :model-value="selectedSlotName"
@@ -120,46 +133,70 @@ function changeGameTimePart(part: 'hours' | 'minutes' | 'seconds', value: number
         </el-form-item>
         <p class="pbz-hint">{{ t('pbz.progress.cycleHint') }}</p>
 
-        <el-alert
-          v-if="progress.timesMismatch"
-          class="pbz-warning"
-          type="warning"
-          :closable="false"
-          show-icon
-          :title="t('pbz.progress.timesMismatch')"
-        />
-
-        <el-form-item :label="t('pbz.progress.gameTime')">
+        <el-form-item :label="t('pbz.progress.hasGameTime')">
           <div class="pbz-hms">
             <el-input-number
-              :model-value="gameTimeHms.hours"
+              :model-value="hasGameTimeHms.hours"
               :min="0"
               :max="999"
               :step="1"
-              :disabled="!progress.gameTimeEditable"
-              @update:model-value="(value) => changeGameTimePart('hours', value ?? undefined)"
+              :disabled="!progress.hasGameTimeEditable"
+              @update:model-value="(value) => changeGameTimePart('HasGameTime', 'hours', value ?? undefined)"
             />
             <span class="pbz-hms__label">{{ t('pbz.progress.hours') }}</span>
             <el-input-number
-              :model-value="gameTimeHms.minutes"
+              :model-value="hasGameTimeHms.minutes"
               :min="0"
               :max="59"
               :step="1"
-              :disabled="!progress.gameTimeEditable"
-              @update:model-value="(value) => changeGameTimePart('minutes', value ?? undefined)"
+              :disabled="!progress.hasGameTimeEditable"
+              @update:model-value="(value) => changeGameTimePart('HasGameTime', 'minutes', value ?? undefined)"
             />
             <span class="pbz-hms__label">{{ t('pbz.progress.minutes') }}</span>
             <el-input-number
-              :model-value="gameTimeHms.seconds"
+              :model-value="hasGameTimeHms.seconds"
               :min="0"
               :max="59"
               :step="1"
-              :disabled="!progress.gameTimeEditable"
-              @update:model-value="(value) => changeGameTimePart('seconds', value ?? undefined)"
+              :disabled="!progress.hasGameTimeEditable"
+              @update:model-value="(value) => changeGameTimePart('HasGameTime', 'seconds', value ?? undefined)"
             />
             <span class="pbz-hms__label">{{ t('pbz.progress.seconds') }}</span>
           </div>
         </el-form-item>
+
+        <el-form-item :label="t('pbz.progress.currentCycleGameTime')">
+          <div class="pbz-hms">
+            <el-input-number
+              :model-value="currentCycleGameTimeHms.hours"
+              :min="0"
+              :max="999"
+              :step="1"
+              :disabled="!progress.currentCycleGameTimeEditable"
+              @update:model-value="(value) => changeGameTimePart('CurrentCycleGameTime', 'hours', value ?? undefined)"
+            />
+            <span class="pbz-hms__label">{{ t('pbz.progress.hours') }}</span>
+            <el-input-number
+              :model-value="currentCycleGameTimeHms.minutes"
+              :min="0"
+              :max="59"
+              :step="1"
+              :disabled="!progress.currentCycleGameTimeEditable"
+              @update:model-value="(value) => changeGameTimePart('CurrentCycleGameTime', 'minutes', value ?? undefined)"
+            />
+            <span class="pbz-hms__label">{{ t('pbz.progress.minutes') }}</span>
+            <el-input-number
+              :model-value="currentCycleGameTimeHms.seconds"
+              :min="0"
+              :max="59"
+              :step="1"
+              :disabled="!progress.currentCycleGameTimeEditable"
+              @update:model-value="(value) => changeGameTimePart('CurrentCycleGameTime', 'seconds', value ?? undefined)"
+            />
+            <span class="pbz-hms__label">{{ t('pbz.progress.seconds') }}</span>
+          </div>
+        </el-form-item>
+        <p class="pbz-hint">{{ t('pbz.progress.gameTimeHint') }}</p>
         <p v-if="!progress.gameTimeEditable" class="pbz-hint">
           {{ t('pbz.progress.gameTimeDisabled') }}
         </p>
@@ -187,7 +224,7 @@ function changeGameTimePart(part: 'hours' | 'minutes' | 'seconds', value: number
 }
 
 .pbz-form {
-  max-width: 640px;
+  max-width: 680px;
 }
 
 .pbz-hint {

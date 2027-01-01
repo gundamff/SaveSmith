@@ -1,13 +1,16 @@
 /**
- * Human-readable labels for Eslabong editor (zh-first).
- * Item/relic display names: static zh map first, then English from save Resources.
- * Field / stat / class keys use a static zh map with English fallback.
+ * Human-readable labels for Eslabong editor.
+ * Chinese UI uses static zh maps. English UI uses the save's English names
+ * and title-cased ids, and does not fall back to Chinese.
  */
+
 import { DEFINITION_ZH } from './definitionZh'
 import { GROWTH_STYLE_ZH, SKILL_ZH } from './skillZh'
 import { listFighters } from '../model/fighters'
 import type { ResourceDoc } from '../resource/binary'
 import { variantToResValue } from '../resource/variant'
+
+export type LabelLang = 'zh' | 'en'
 
 export { GROWTH_STYLE_OPTIONS, GROWTH_STYLE_ZH, SKILL_ZH } from './skillZh'
 
@@ -145,11 +148,13 @@ function titleCaseStem(stem: string): string {
     .replace(/\b\w/g, (c) => c.toUpperCase())
 }
 
-export function fieldLabel(key: string): string {
+export function fieldLabel(key: string, lang: LabelLang = 'zh'): string {
+  if (lang === 'en') return titleCaseStem(key)
   return FIELD_ZH[key] ?? key
 }
 
-export function growthStyleLabel(style: string): string {
+export function growthStyleLabel(style: string, lang: LabelLang = 'zh'): string {
+  if (lang === 'en') return titleCaseStem(style)
   return GROWTH_STYLE_ZH[style] ?? style
 }
 
@@ -158,21 +163,26 @@ export function skillStem(path: string): string {
   return base.replace(/\.tres$/i, '')
 }
 
-export function skillLabel(path: string, maps?: LabelMaps): string {
+export function skillLabel(path: string, maps?: LabelMaps, lang: LabelLang = 'zh'): string {
   if (maps?.skills[path]) return maps.skills[path]!
   const stem = skillStem(path)
+  if (lang === 'en') return titleCaseStem(stem)
   return SKILL_ZH[stem] ?? titleCaseStem(stem)
 }
 
-export function definitionLabel(id: string, maps?: LabelMaps): string {
+export function definitionLabel(id: string, maps?: LabelMaps, lang: LabelLang = 'zh'): string {
+  if (lang === 'en') {
+    if (maps?.definitions[id]) return maps.definitions[id]!
+    return id
+  }
   if (DEFINITION_ZH[id]) return DEFINITION_ZH[id]!
   if (maps?.definitions[id]) return maps.definitions[id]!
   return id
 }
 
 /** e.g. 生命(固定)+47 */
-export function formatStatAmount(statId: string, amount: number): string {
-  const label = fieldLabel(statId)
+export function formatStatAmount(statId: string, amount: number, lang: LabelLang = 'zh'): string {
+  const label = fieldLabel(statId, lang)
   if (!Number.isFinite(amount)) return label
   if (amount > 0) return `${label}+${amount}`
   return `${label}${amount}`
@@ -180,15 +190,17 @@ export function formatStatAmount(statId: string, amount: number): string {
 
 /** List-cell summary: 生命(固定)+47 · 近战普攻受伤(%)-16 */
 export function formatStatsSummary(
-  stats: ReadonlyArray<{ statId: string; amount: number }>
+  stats: ReadonlyArray<{ statId: string; amount: number }>,
+  lang: LabelLang = 'zh'
 ): string {
   if (stats.length === 0) return ''
-  return stats.map((s) => formatStatAmount(s.statId, s.amount)).join(' · ')
+  return stats.map((s) => formatStatAmount(s.statId, s.amount, lang)).join(' · ')
 }
 
-export function classLabel(configId: string, maps?: LabelMaps): string {
+export function classLabel(configId: string, maps?: LabelMaps, lang: LabelLang = 'zh'): string {
   if (maps?.classes[configId]) return maps.classes[configId]!
   const base = configId.replace(/\\/g, '/').split('/').pop()?.replace(/\.tres$/i, '') ?? configId
+  if (lang === 'en') return titleCaseStem(base)
   if (CLASS_ZH[base]) return CLASS_ZH[base]!
   if (base.startsWith('Named_Champion')) return '冠军'
   const folder = configId.replace(/\\/g, '/').split('/')
@@ -204,11 +216,14 @@ export function classLabel(configId: string, maps?: LabelMaps): string {
 }
 
 /** Walk save Resources to collect relic display names + merc class hints. */
-export function buildLabelMaps(doc: ResourceDoc): LabelMaps {
+export function buildLabelMaps(doc: ResourceDoc, lang: LabelLang = 'zh'): LabelMaps {
   const definitions: Record<string, string> = {}
-  const skills: Record<string, string> = { ...Object.fromEntries(
-    Object.entries(SKILL_ZH).map(([stem, zh]) => [stem, zh])
-  )}
+  const skills: Record<string, string> =
+    lang === 'zh'
+      ? {
+          ...Object.fromEntries(Object.entries(SKILL_ZH).map(([stem, zh]) => [stem, zh]))
+        }
+      : {}
   const classes: Record<string, string> = {}
 
   for (const res of doc.wire.resources) {
@@ -225,7 +240,7 @@ export function buildLabelMaps(doc: ResourceDoc): LabelMaps {
     for (const p of Object.values(f.skills)) {
       if (typeof p !== 'string' || !p) continue
       const stem = skillStem(p)
-      if (SKILL_ZH[stem]) skills[p] = SKILL_ZH[stem]!
+      if (lang === 'zh' && SKILL_ZH[stem]) skills[p] = SKILL_ZH[stem]!
       else if (!skills[p]) skills[p] = titleCaseStem(stem)
     }
     // class from config if we can read it via resource
@@ -235,7 +250,7 @@ export function buildLabelMaps(doc: ResourceDoc): LabelMaps {
       const cfg = res?.properties.find((p) => p.name === 'config_id')
       const configId = cfg ? variantToResValue(cfg.value) : undefined
       if (typeof configId === 'string' && configId) {
-        classes[configId] = classLabel(configId)
+        classes[configId] = classLabel(configId, undefined, lang)
       }
     }
   }

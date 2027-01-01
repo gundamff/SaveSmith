@@ -1,6 +1,6 @@
 import type { ValidationIssue } from '@sdk/types'
 import { ModuleError } from '@sdk/error'
-import { catalogBySlot, gemRule } from '../catalog/rules'
+import { catalogBySlot, catalogSubs, gemRule } from '../catalog/rules'
 
 /** Shapes the editor offers. Enum values match GemSlotType in this build. */
 export const SHAPES = [
@@ -159,6 +159,11 @@ function copyCatalog(): Record<number, string[]> {
   return copy
 }
 
+function copySubCatalog(): Record<number, string[]> {
+  const ids = catalogSubs()
+  return { 1: [...ids], 2: [...ids], 3: [...ids] }
+}
+
 function readGem(raw: string): GemStone {
   const obj = JSON.parse(raw) as GemJson
   const subId = obj.SubPowerData?.mPowerType ? obj.SubPowerData.mPowerType : null
@@ -213,8 +218,7 @@ export function readDocument(plaintext: string): Pick<
   }
   const span = findGemList(plaintext)
   const legalMain = copyCatalog()
-  const legalSub = copyCatalog()
-  delete legalSub[4]
+  const legalSub = copySubCatalog()
   let gems: GemStone[] = []
   let arrayPrefix = ''
   let arraySuffix = ''
@@ -237,7 +241,9 @@ export function readDocument(plaintext: string): Pick<
     for (const gem of gems) {
       if (!gemRule(gem.mainId)) pushId(legalMain, gem.slotType, gem.mainId)
       if (gem.subId && allowsSub(gem.slotType) && !gemRule(gem.subId)) {
-        pushId(legalSub, gem.slotType, gem.subId)
+        pushId(legalSub, 1, gem.subId)
+        pushId(legalSub, 2, gem.subId)
+        pushId(legalSub, 3, gem.subId)
       }
     }
   }

@@ -342,5 +342,35 @@ describe.skipIf(!realRes || !realJson || !existsSync(realRes!) || !existsSync(re
         })
       )
     })
+
+    it('editing one fighter AI profile leaves every fighter speed and defense unchanged', async () => {
+      const resPath = realRes!.replace(/\\/g, '/').split('/').pop()!
+      const jsonPath = realJson!.replace(/\\/g, '/').split('/').pop()!
+      const state = await eslabongModule.parse([
+        { relativePath: jsonPath, bytes: new Uint8Array(readFileSync(realJson!)) },
+        { relativePath: resPath, bytes: new Uint8Array(readFileSync(realRes!)) }
+      ])
+      expect(state.fighters.length).toBeGreaterThan(1)
+      const before = state.fighters.map((row) => ({
+        id: row.id,
+        speed: row.career.career_move_speed,
+        defense: row.career.career_defense
+      }))
+      expect(before.every((row) => row.defense !== 0)).toBe(true)
+      const target = state.fighters[0]!
+      const nextMistake = (target.aiProfile.mistake_chance ?? 0) + 0.01
+      target.aiProfile.mistake_chance = nextMistake
+      target.aiProfile.dodge_chance = (target.aiProfile.dodge_chance ?? 0) + 0.01
+      const out = await eslabongModule.serialize(state)
+      const again = await eslabongModule.parse(out)
+      expect(again.fighters[0]!.aiProfile.mistake_chance).toBeCloseTo(nextMistake)
+      expect(
+        again.fighters.map((row) => ({
+          id: row.id,
+          speed: row.career.career_move_speed,
+          defense: row.career.career_defense
+        }))
+      ).toEqual(before)
+    })
   }
 )

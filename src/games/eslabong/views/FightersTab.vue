@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue'
-import { t } from '@host/i18n'
+import { locale, t } from '@host/i18n'
 import { collectCatalog } from '../catalog/fromSave'
 import {
   classLabel,
@@ -65,17 +65,19 @@ const selectedIndex = ref(0)
 
 const catalog = computed(() => {
   void editor.rev
-  return collectCatalog(editor.save.resPlain)
+  void locale.value
+  return collectCatalog(editor.save.resPlain, locale.value)
 })
 
 const rows = computed((): FighterSnapshot[] => {
   void editor.rev
+  void locale.value
   const labels = catalog.value.labels
   return editor.save.fighters.map((f, index) => ({
     index,
     id: f.id,
     displayName: f.displayName || f.id || `#${index}`,
-    profession: classLabel(f.configId || '', labels),
+    profession: classLabel(f.configId || '', labels, locale.value),
     level: f.level,
     experience: f.experience,
     injured: f.injured
@@ -109,7 +111,7 @@ const growthStyleOptions = computed(() => {
 function mapEntries(map: Record<string, number>): MapEntry[] {
   return Object.entries(map).map(([key, value]) => ({
     key,
-    label: fieldLabel(key),
+    label: fieldLabel(key, locale.value),
     value
   }))
 }
@@ -118,7 +120,7 @@ function syncDraftFromSave(): void {
   const f = editor.save.fighters[selectedIndex.value]
   if (!f) return
   const labels = catalog.value.labels
-  draft.profession = classLabel(f.configId || '', labels)
+  draft.profession = classLabel(f.configId || '', labels, locale.value)
   draft.level = f.level
   draft.experience = f.experience
   draft.injuryBattlesRemaining = f.injuryBattlesRemaining
@@ -128,7 +130,7 @@ function syncDraftFromSave(): void {
     .sort()
     .map((key) => {
       const path = f.skills[key] ?? ''
-      return { key, path, label: skillLabel(path, labels) }
+      return { key, path, label: skillLabel(path, labels, locale.value) }
     })
   draft.birth = mapEntries(f.birth)
   draft.growthBase = mapEntries(f.growthBase)
@@ -171,12 +173,12 @@ function buildEquippedDraft(
       slot,
       itemIndex,
       instanceId,
-      definitionLabel: definitionLabel(item.definitionId, labels),
+      definitionLabel: definitionLabel(item.definitionId, labels, locale.value),
       exceptionalRoll: item.exceptionalRoll === true,
       stats: item.stats.map((line, index) => ({
         index,
         statId: line.statId,
-        label: fieldLabel(line.statId),
+        label: fieldLabel(line.statId, locale.value),
         amount: line.amount
       }))
     }
@@ -184,7 +186,7 @@ function buildEquippedDraft(
 }
 
 watch(
-  () => [editor.rev, selectedIndex.value] as const,
+  () => [editor.rev, selectedIndex.value, locale.value] as const,
   () => syncDraftFromSave(),
   { immediate: true }
 )
@@ -303,7 +305,7 @@ function setSkill(skillKey: string, path: string): void {
   const sk = draft.skills.find((s) => s.key === skillKey)
   if (sk) {
     sk.path = path
-    sk.label = skillLabel(path, catalog.value.labels)
+    sk.label = skillLabel(path, catalog.value.labels, locale.value)
   }
   withFighter(selectedIndex.value, (row) => {
     row.skills[skillKey] = path
@@ -329,7 +331,7 @@ function onMaxProgress(): void {
 }
 
 function skillOptionLabel(path: string): string {
-  return skillLabel(path, catalog.value.labels)
+  return skillLabel(path, catalog.value.labels, locale.value)
 }
 </script>
 
@@ -406,7 +408,7 @@ function skillOptionLabel(path: string): string {
               v-for="style in growthStyleOptions"
               :key="style"
               :value="style"
-              :label="growthStyleLabel(style)"
+              :label="growthStyleLabel(style, locale)"
             />
           </el-select>
         </el-form-item>

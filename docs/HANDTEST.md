@@ -200,6 +200,7 @@ WebView2 说明写在 [README.md](../README.md) / [README.en.md](../README.en.md
 - [ ] **未改任何字段**直接保存（若宿主已标「无变更」可跳过保存）→ 再导出 / 重载同一槽 → **游戏能正常开档**
 - [ ] 在「角色」页将 `experienceCurrent` **+1** 并保存 → 启动游戏，**经验条 / 数值与修改一致**
 - [ ] 「背包」页与游戏内**抽样**对照（物品 ID 或中/英名称一致）
+- [ ] 「概览」页改 `playTimeInSeconds` 并保存 → 再打开同一槽，秒数与修改一致
 - [ ] 左侧槽位列表**仅** `BuildSave_*.sav`，**确认没有** `PLAYERPREFS` 或 `PLAYERPREFS.sav` 条目
 
 ### BC2. 背包增删与装备（副本）
@@ -270,8 +271,9 @@ WebView2 说明写在 [README.md](../README.md) / [README.en.md](../README.en.md
 
 ### PBZ1c. 删除 66 天 / NightmareRun（副本；有档才测）
 
-- [ ] 顶层「66天」Tab 出现「删除全部 66 天槽位」；确认文案说明保留 Auto/Manual、清理快照与继续指针、不可撤销（靠备份）
-- [ ] 确认后 Auto/Manual 仍在；`NightmareRun*` 与配对 `NightmareCycleStart_*` / `NightmareLineStart_*` 消失；若原 `LastContinueSlot` 指向 Nightmare，保存后指向剩余 Auto/Manual
+- [ ] 顶层「66天」Tab 每个 Nightmare 槽有「删除这一槽」，并保留「删除全部 66 天槽位」；确认文案说明保留 Auto/Manual、清理快照与继续指针、不可撤销（靠备份）
+- [ ] 只删其中一个 Nightmare 槽后，其它 Nightmare 槽仍在；被删槽及其配对快照消失
+- [ ] 删除全部后 Auto/Manual 仍在；`NightmareRun*` 与配对 `NightmareCycleStart_*` / `NightmareLineStart_*` 消失；若原 `LastContinueSlot` 指向 Nightmare，保存后指向剩余 Auto/Manual
 - [ ] 游戏内「继续」不再指向已删 66 天槽；Auto/Manual 可正常载入
 
 ### PBZ2. Clean 往返
@@ -323,7 +325,7 @@ WebView2 说明写在 [README.md](../README.md) / [README.en.md](../README.en.md
 
 ### PBZ7. 进度与 BOSS 用时（副本）
 
-- [ ] 进度 Tab：改「第 N 周目」与游戏时间 → 进游戏看摘要是否变化
+- [ ] 进度 Tab：周目只读；总游戏时间与本周目游戏时间可分开改 → 进游戏看摘要是否变化
 - [ ] 战绩 Tab：改一已有 BestTime 的 BOSS 用时 → 进游戏或战绩展示对照
 - [ ] 战绩 Tab：在副本上将某 BOSS 难度改到另一白名单键 → 进游戏或小黑盒确认记录挂在新难度下
 - [ ] 未遭遇 / 无 BestTimeMs 的行不可伪造用时
@@ -413,7 +415,8 @@ WebView2 说明写在 [README.md](../README.md) / [README.en.md](../README.en.md
 - [ ] 换成另一种形状。主词条会换成该形状允许的一条。保存
 - [ ] 游戏里石头的形状和词条都在，没有被清掉
 - [ ] 原来镶着的孔是空的，武器孔自己的形状没变
-- [ ] 不能把一条词条放到它不属于的形状上
+- [ ] 不能把一条主词条放到它不属于的形状上
+- [ ] 圆形石头可以选三角或方形的副词条，保存后进游戏还在
 - [ ] 六边不出现副词条；存档里若写了，进游戏前应先清掉
 - [ ] 词条下面的说明能对上游戏里的效果（数字位置是 …）
 - [ ] 已经镶上的石头标成已装备，没镶的标成未装备

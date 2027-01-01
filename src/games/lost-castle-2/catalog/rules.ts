@@ -27,3 +27,12 @@ export function catalogBySlot(): Record<number, string[]> {
   }
   return map
 }
+
+/** Sub affixes ignore stone shape. Hex ids stay off this list. */
+export function catalogSubs(): string[] {
+  const ids: string[] = []
+  for (const id of Object.keys(rules)) {
+    if (rules[id]!.slot !== 4) ids.push(id)
+  }
+  return ids
+}

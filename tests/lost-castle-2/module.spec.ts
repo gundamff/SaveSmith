@@ -135,6 +135,9 @@ describe('lost castle 2 parse / serialize', () => {
     expect(state.legalMain[1]).toContain('Gem#S_001')
     expect(state.legalMain[4]).toContain('Gem#X_005')
     expect(state.legalSub[3]).toContain('Gem#A_006')
+    expect(state.legalSub[3]).toContain('Gem#S_001')
+    expect(state.legalSub[1]).toContain('Gem#A_006')
+    expect(state.legalSub[3]).not.toContain('Gem#X_005')
 
     updateGem(state, 0, { mainId: 'Gem#S_001' })
     expect(validate(state).some((issue) => issue.code === 'LC2_AFFIX')).toBe(true)
@@ -191,6 +194,18 @@ describe('lost castle 2 parse / serialize', () => {
     }
     expect(gemBlurb('Gem#A_006', 'zh')).toContain('失衡')
     expect(gemBlurb('Gem#A_001', 'zh')).toContain('闪避')
+  })
+
+  it('accepts a sub affix from another shape, and keeps it after a shape change', () => {
+    const { state } = load()
+    updateGem(state, 0, { subId: 'Gem#S_001', subLevel: 1 })
+    expect(validate(state)).toEqual([])
+    expect(state.gems[0]!.subId).toBe('Gem#S_001')
+
+    updateGem(state, 0, { slotType: 1, mainId: 'Gem#S_001' })
+    expect(validate(state)).toEqual([])
+    expect(state.gems[0]!.subId).toBe('Gem#S_001')
+    expect(state.gems[0]!.slotType).toBe(1)
   })
 
   it('rejects a shape the affix does not belong to, and unequips after a legal swap', () => {
@@ -302,5 +317,8 @@ describe('lost castle 2 parse / serialize', () => {
     expect(state.gems.length).toBeGreaterThan(0)
     expect(rebuildPlaintext(state)).toBe(state.plaintext)
     expect(serialize(state)[0]!.bytes).toEqual(bytes)
+    expect(validate(state)).toEqual([])
+    expect(state.legalSub[3]).toContain('Gem#S_001')
+    expect(state.legalMain[3]).not.toContain('Gem#S_001')
   })
 })

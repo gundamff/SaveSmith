@@ -30,7 +30,7 @@ Steam Cloud syncs `*.sav` in this folder (~40 MiB quota). **Quit the game comp
 
 | Tab | Mode | Content |
 |-----|------|---------|
-| Overview | Read-only summary | `version`, `saveDate`, `playTimeInSeconds`, etc. |
+| Overview | Summary; play time is writable | `version` and `saveDate` are read-only; `playTimeInSeconds` can be edited |
 | Character | **Writable** | Whitelist below |
 | Inventory | **Writable** (catalog ready) | Add/remove weapons / charms / spells / skins (deduped; skips abstract / Doppelganger / deprecated; **no** clue/key in add list); edit equip slots (must own; charms may be empty) |
 | Tarot | **Writable** (`arcana.json` + `mercy.json` ready) | Unlock all 15 Arcana (`characterProgressionSteps` + spells / vania); complete all Works of Mercy (`arcanaCompletedTasks` / `arcanaSeenTasks` / `arcanaUnlockedTalents`) |

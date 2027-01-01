@@ -16,7 +16,7 @@ The only physical main save is `PBZSaveGame.sav`. SaveSmith exposes its internal
 - `__Achievements__` is preserved read-only; `__Advanced__` is mostly passthrough, except Codex writes and rewriting `LastContinueSlot` when deleting 66-days slots.
 - Settings saves are unsupported.
 - **`NightmareRun*` has not been verified against a real NG+ player save** (opened under the same JSON shape assumption as Auto/Manual). Fully quit the game and back up the whole SteamID64 save folder before editing.
-- **Delete 66-days / NightmareRun:** Top-level **66-Day** tab. When `NightmareRun` / `NightmareRunN` exist, confirm to remove those directory slots, paired snapshots, and fix the continue pointer. Auto/Manual are kept. Saving still uses the host auto-backup.
+- **Delete 66-days / NightmareRun:** Top-level **66-Day** tab. When `NightmareRun` / `NightmareRunN` exist, you can delete one slot or all of them. Deletion removes the matching directory slots, paired snapshots, and fixes the continue pointer. Auto/Manual are kept. Saving still uses the host auto-backup.
 
 The format is PBZS v3: AES-256-GCM authenticated encryption; raw / zlib / Oodle slots are readable; dirty slots are rewritten as Oodle stored (`compression=2`, `0xCC06` chunks, no real compression). Authentication or parsing failure blocks saving.
 
@@ -28,7 +28,7 @@ The resources page keeps internal slot selection and tabs for **Weapon Upgrade M
 
 - **Codex:** three tabs — **Enemies** (account `__Advanced__.Codex`, 177), **Books** (run-slot `Book_*` / `Page_*`), **Memories** (run-slot flowers / `FA_*` / `F_*` remnants). Search, filters, per-row toggles, unlock-all. Does not edit `EnemyKillMapIDs`, bonus art/music, or achievements. Auto-backup before save; unlocking does not guarantee reward side effects.
 - `Player.Dust` is shown as 意识尘埃 in Chinese; the storage field remains `Dust`. English UI keeps `Dust` because this build's `en` resources have no translation
-- Progress: cycle week is read-only (`max(CycleCount, CycleRecords count)+1`); in-game week is not driven by editing `CycleCount`, so SaveSmith does not offer that edit. `HasGameTime` / `CurrentCycleGameTime` remain editable (HMS, dual-written); editing game time also writes the same seconds to every internal slot whose document was identical before the edit. `CycleRecords` are never edited
+- Progress: cycle week is read-only (`max(CycleCount, CycleRecords count)+1`); in-game week is not driven by editing `CycleCount`, so SaveSmith does not offer that edit. `HasGameTime` (total game time) and `CurrentCycleGameTime` (current-cycle game time) are edited separately in HMS; changing one does not change the other. The edit also writes the same field to every internal slot whose document was identical before the edit. `CycleRecords` are never edited
 - Records: `PBZDeathMeta.DiedTimes`; per-boss deaths via `BossRecord.*.Records.*.AttemptCount` (HeyBox skull semantics `AttemptCount − KillCount`; does not edit `KillCount` / clear flags); rows with a valid existing `BestTimeMs` can be edited in whole seconds (stored as ms; sub-second precision is lost); existing rows can be re-hung onto another whitelisted difficulty key via dropdown (refuses if the target slot already has a record; does not fabricate clears)
 - Rows for bosses you have not encountered, or without a valid `BestTimeMs`, cannot be given a fake best time
 - 27 weapon-upgrade materials: edit existing amounts, search by official Simplified Chinese name / raw ID to add missing ones, or delete inventory records

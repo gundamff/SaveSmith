@@ -120,6 +120,7 @@ describe('eslabong view sources', () => {
     expect(text).toMatch(/equipped|buildEquippedDraft/)
     expect(text).toMatch(/fighterFieldBounds|clampFighterField|itemStatBounds/)
     expect(text).toMatch(/definitionLabel/)
+    expect(text).toMatch(/locale/)
   })
 
   it('ItemsTab lists items with quality and stats editors', () => {
@@ -128,6 +129,7 @@ describe('eslabong view sources', () => {
     expect(text).toMatch(/markDirty/)
     expect(text).toMatch(/collectCatalog|catalog\.(qualities|statIds|definitions)/)
     expect(text).toMatch(/definitionLabel|formatStatsSummary/)
+    expect(text).toMatch(/locale/)
     expect(text).toMatch(/stats/)
     expect(text).toMatch(/el-input-number/)
     expect(text).toMatch(/@update:model-value/)

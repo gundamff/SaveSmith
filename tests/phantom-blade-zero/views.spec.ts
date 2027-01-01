@@ -696,6 +696,8 @@ describe('PBZ views', () => {
     expect(text).toMatch(/deleteNightmareRunSlots/)
     expect(text).toMatch(/deleteNightmareConfirm/)
     expect(text).toMatch(/deleteNightmareEmpty/)
+    expect(text).toMatch(/deleteNightmareOne/)
+    expect(text).toMatch(/names:\s*\[/)
     expect(text).toMatch(/markDirty/)
   })
 
@@ -826,9 +828,11 @@ describe('PBZ views', () => {
   it('keeps the cycle week control read-only', () => {
     const text = source('games/phantom-blade-zero/views/ProgressTab.vue')
     const start = text.indexOf('pbz.progress.cycleDisplay')
-    const end = text.indexOf('pbz.progress.timesMismatch')
+    const end = text.indexOf('pbz.progress.hasGameTime')
     const cycle = text.slice(start, end)
     expect(cycle).toMatch(/disabled/)
     expect(cycle).not.toMatch(/setCycleDisplay/)
+    expect(text).toMatch(/pbz.progress.currentCycleGameTime/)
+    expect(text).not.toMatch(/timesMismatch/)
   })
 })

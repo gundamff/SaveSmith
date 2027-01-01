@@ -30,6 +30,7 @@ export {
   projectProgress,
   setCycleDisplay,
   setGameTimeSeconds,
+  type GameTimeField,
   type ProgressView
 } from './progress'
 

@@ -692,14 +692,15 @@ export const zh: MessageTree = {
       cycleDisplay: '周目（第 N 周目）',
       cycleHint:
         '只读。界面按 max(CycleCount, 历史履历条数)+1 估算（通关后 CycleCount 常仍为 0）。游戏内「第 N 周目」不靠改 CycleCount 生效；强行写入对周目无益。不改 CycleRecords。',
-      gameTime: '游戏时间',
+      hasGameTime: '总游戏时间',
+      currentCycleGameTime: '本周目游戏时间',
+      gameTimeHint: '总游戏时间和本周目游戏时间分开保存。二周目后两者可以不同。',
       hours: '时',
       minutes: '分',
       seconds: '秒',
       cycleRecordsReadonly: '历史周目记录 {0} 条（只读）',
-      timesMismatch: 'HasGameTime 与 CurrentCycleGameTime 不一致；保存游戏时间时将写成同一值。',
       empty: '当前槽没有 PBZGameSystem 进度块',
-      gameTimeDisabled: '缺少成对的游戏时间字段，无法编辑'
+      gameTimeDisabled: '缺少游戏时间字段，无法编辑'
     },
     records: {
       diedTimes: '累计身陨',
@@ -726,8 +727,11 @@ export const zh: MessageTree = {
       deleteNightmareHint:
         '可从 PBZSaveGame.sav 容器中删除游戏内无法删除的 66 天（NightmareRun）槽位。AutoSave / ManualSave 会保留。保存时宿主仍会按现有流程自动备份。',
       deleteNightmareSlots: '将删除：{0}',
+      deleteNightmareOne: '删除这一槽',
       deleteNightmareButton: '删除全部 66 天槽位',
       deleteNightmareConfirmButton: '确认删除',
+      deleteNightmareOneConfirm:
+        '将从存档容器中删除 {0}，并移除这一槽对应的 NightmareCycleStart_* / NightmareLineStart_* 快照；若「继续游戏」仍指向这一槽，会改写为剩余槽。其它 66 天槽、AutoSave 与 ManualSave 会保留。此操作不可撤销，只能从备份恢复。确定继续？',
       deleteNightmareConfirm:
         '将从存档容器中删除全部 66 天 / NightmareRun 槽位，并移除对应的 NightmareCycleStart_* / NightmareLineStart_* 快照；若「继续游戏」仍指向已删槽位，会改写为剩余的 Auto/Manual 槽。AutoSave 与 ManualSave 不会删除。此操作不可撤销，只能从备份恢复。确定继续？',
       deleteNightmareDone: '已删除 {0} 个 66 天槽位（请再点保存写入磁盘）',
@@ -851,7 +855,7 @@ export const zh: MessageTree = {
       gems: '灵魂石'
     },
     gems: {
-      hint: '只改灵魂石。词条下拉来自游戏词条表：每条词条只属于一种形状，主词条和副词条用同一张表。六边没有副词条，写上去进游戏会被清掉。描述里的…是游戏按等级填的数值。换形状时，如果当前词条不属于新形状，会换成该形状的一条。游戏实际保留的等级是六边 1、其余 5；词条表里的 10、15、20 进游戏后会被改回去。已经超出上限的原值会留着，直到你去改它。一键拉满会把每颗石头写成这个上限。改形状或删除会卸下这颗石头，不改武器孔本身的形状。六边和古代石可能被任务重新发回。请先退出游戏；Steam Cloud 可能回滚。',
+      hint: '只改灵魂石。主词条下拉来自游戏词条表：每条主词条只属于一种形状。副词条不限形状，三角、方形、圆形都可以选。六边没有副词条，写上去进游戏会被清掉。描述里的…是游戏按等级填的数值。换形状时，如果当前主词条不属于新形状，会换成该形状的一条；副词条会留着。游戏实际保留的等级是六边 1、其余 5；词条表里的 10、15、20 进游戏后会被改回去。已经超出上限的原值会留着，直到你去改它。一键拉满会把每颗石头写成这个上限。改形状或删除会卸下这颗石头，不改武器孔本身的形状。六边和古代石可能被任务重新发回。请先退出游戏；Steam Cloud 可能回滚。',
       search: '搜索词条',
       allShapes: '全部形状',
       shape: '形状',

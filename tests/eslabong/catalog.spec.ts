@@ -222,6 +222,28 @@ describe('eslabong labels', () => {
     expect(skillLabel('res://Data/Abilities/Heal/holy_light.tres')).toBe('圣光')
   })
 
+  it('uses English labels when the UI language is English', () => {
+    expect(fieldLabel('birth_max_hp', 'en')).toBe('Birth Max Hp')
+    expect(fieldLabel('mistake_chance', 'en')).toBe('Mistake Chance')
+    expect(growthStyleLabel('move_speed', 'en')).toBe('Move Speed')
+    expect(classLabel('res://Data/Mercenaries/Merc_Monk.tres', undefined, 'en')).toBe('Merc Monk')
+    expect(skillLabel('res://Data/Abilities/Basic/slash_monk.tres', undefined, 'en')).toBe(
+      'Slash Monk'
+    )
+    expect(
+      definitionLabel(
+        'REL_R_023',
+        {
+          definitions: { REL_R_023: 'Ironhide Cuirass' },
+          skills: {},
+          classes: {}
+        },
+        'en'
+      )
+    ).toBe('Ironhide Cuirass')
+    expect(formatStatsSummary([{ statId: 'hp_flat', amount: 47 }], 'en')).toBe('Hp Flat+47')
+  })
+
   it('uses save-extracted definition labels when present', () => {
     expect(
       definitionLabel('REL_R_023', {

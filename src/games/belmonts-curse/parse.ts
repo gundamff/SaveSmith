@@ -48,7 +48,8 @@ export function validate(state: BelmontsCurseState): ValidationIssue[] {
   }
   for (const [name, v] of [
     ['currentHealth', p.currentHealth],
-    ['currentMana', p.currentMana]
+    ['currentMana', p.currentMana],
+    ['playTimeInSeconds', p.playTimeInSeconds]
   ] as const) {
     if (!Number.isFinite(v) || v < 0) issues.push({ code: 'BC_SCALAR', args: [name, v] })
   }

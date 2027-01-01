@@ -30,7 +30,7 @@ Steam Cloud 会同步该目录下的 `*.sav`（配额约 40 MiB）。改档前
 
 | 标签 | 模式 | 内容 |
 |------|------|------|
-| 概览 | 只读摘要 | `version`、`saveDate`、`playTimeInSeconds` 等 |
+| 概览 | 摘要；可改游戏时长 | `version`、`saveDate` 只读；`playTimeInSeconds` 可写 |
 | 角色 | **可写** | 见下表白名单 |
 | 背包 | **可写**（名称表就绪） | 增删武器 / 护符 / 魔导器 / 外观（去重；跳过 abstract / Doppelganger / 废弃项；**不提供**线索/钥匙添加）；改装备槽（须已在背包；护符可空） |
 | 塔罗 | **可写**（`arcana.json` + `mercy.json` 就绪） | 一键解锁 15 张奥秘（`characterProgressionSteps` + 魔导器 / Vania）；一键完成救赎之道（`arcanaCompletedTasks` / `arcanaSeenTasks` / `arcanaUnlockedTalents`） |

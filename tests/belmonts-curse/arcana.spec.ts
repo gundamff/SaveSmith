@@ -29,6 +29,14 @@ describe('belmonts-curse views', () => {
     const ids = belmontsCurseViews.map((v) => v.id)
     expect(ids).toEqual(['overview', 'character', 'inventory', 'tarot'])
   })
+
+  it('OverviewTab edits play time in seconds', () => {
+    const text = readFileSync(join(root, '../../src/games/belmonts-curse/views/OverviewTab.vue'), 'utf8')
+    expect(text).toMatch(/setPlayTimeInSeconds/)
+    expect(text).toMatch(/el-input-number/)
+    expect(text).toMatch(/@update:model-value/)
+    expect(text).toMatch(/markDirty/)
+  })
 })
 
 describe('belmonts-curse arcana catalog', () => {

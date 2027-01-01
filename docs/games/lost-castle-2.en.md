@@ -27,7 +27,7 @@ Slot files are Base64-wrapped 3DES-CBC (key `HUNTER!!` zero-padded to 24 bytes, 
 
 **Rules:**
 
-- Affix dropdowns come from the game's `GemSkillSheetAsset` (V 1.1.0.1). Each affix belongs to one shape: 50 triangles, 26 squares, 44 circles, 33 hexagons. Main and sub share that table. Ids missing from the sheet (such as the disabled placeholder `Gem#X_024`) are not offered. An unknown affix already on a stone stays until you change it.
+- Main affix dropdowns come from the game's `GemSkillSheetAsset` (V 1.1.0.1). Each main affix belongs to one shape: 50 triangles, 26 squares, 44 circles, 33 hexagons. Sub affixes ignore shape: triangle, square, and circle stones can take any of those 120 non-hex affixes. Ids missing from the sheet (such as the disabled placeholder `Gem#X_024`) are not offered. An unknown affix already on a stone stays until you change it.
 - Hexagons have no sub affix. `GemSubSkillDropSheetAsset` only lists triangles, squares, and circles. A sub written onto a hexagon is removed by the game.
 - The list and the editor show the effect text from `PowerLoc`. `…` is the number the game fills in from the stone's level. Icons are replaced with short words.
 - The list marks equipped and unequipped stones from `mGemHashID` and `mAllEquipGemHashID`. Changing shape or deleting marks that stone unequipped.

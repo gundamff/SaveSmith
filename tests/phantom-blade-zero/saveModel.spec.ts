@@ -1177,7 +1177,7 @@ describe('phantom-blade-zero save model', () => {
     expect((afterClear.document.PBZGameSystem as Record<string, unknown>).CycleCount).toBe(1)
   })
 
-  it('unifies HasGameTime and CurrentCycleGameTime on game time edit', () => {
+  it('edits HasGameTime and CurrentCycleGameTime independently', () => {
     const editable = slot('ManualSave1', {
       PBZGameSystem: {
         CycleCount: 1,
@@ -1186,12 +1186,18 @@ describe('phantom-blade-zero save model', () => {
       }
     })
     expect(projectProgress(editable).timesMismatch).toBe(true)
-    expect(projectProgress(editable).gameTimeSeconds).toBe(60)
+    expect(projectProgress(editable).hasGameTime).toBe(50)
+    expect(projectProgress(editable).currentCycleGameTime).toBe(60)
     const model = createSaveModel([editable])
-    setGameTimeSeconds(model, editable.name, 3661)
+    setGameTimeSeconds(model, editable.name, 'HasGameTime', 3661)
     expect(editable.document.PBZGameSystem).toMatchObject({
       HasGameTime: 3661,
-      CurrentCycleGameTime: 3661
+      CurrentCycleGameTime: 60
+    })
+    setGameTimeSeconds(model, editable.name, 'CurrentCycleGameTime', 120)
+    expect(editable.document.PBZGameSystem).toMatchObject({
+      HasGameTime: 3661,
+      CurrentCycleGameTime: 120
     })
   })
 
@@ -1205,13 +1211,13 @@ describe('phantom-blade-zero save model', () => {
       PBZGameSystem: { CycleCount: 1, HasGameTime: 10, CurrentCycleGameTime: 10 }
     })
     const model = createSaveModel([source, mirror, other])
-    setGameTimeSeconds(model, 'AutoSave0', 3661)
+    setGameTimeSeconds(model, 'AutoSave0', 'CurrentCycleGameTime', 3661)
     expect(source.document.PBZGameSystem).toMatchObject({
-      HasGameTime: 3661,
+      HasGameTime: 50,
       CurrentCycleGameTime: 3661
     })
     expect(mirror.document.PBZGameSystem).toMatchObject({
-      HasGameTime: 3661,
+      HasGameTime: 50,
       CurrentCycleGameTime: 3661
     })
     expect(mirror.dirty).toBe(true)
@@ -1224,9 +1230,16 @@ describe('phantom-blade-zero save model', () => {
 
   it('rejects out-of-range cycle/time and disables when fields missing', () => {
     const missingTime = slot('AutoSave0', { PBZGameSystem: { CycleCount: 0, HasGameTime: 1 } })
-    expect(projectProgress(missingTime).gameTimeEditable).toBe(false)
+    expect(projectProgress(missingTime).hasGameTimeEditable).toBe(true)
+    expect(projectProgress(missingTime).currentCycleGameTimeEditable).toBe(false)
+    expect(projectProgress(missingTime).gameTimeEditable).toBe(true)
     const model = createSaveModel([missingTime])
-    expectModuleError(() => setGameTimeSeconds(model, missingTime.name, 1), 'PBZ_INVALID_EDIT')
+    setGameTimeSeconds(model, missingTime.name, 'HasGameTime', 2)
+    expect((missingTime.document.PBZGameSystem as Record<string, unknown>).HasGameTime).toBe(2)
+    expectModuleError(
+      () => setGameTimeSeconds(model, missingTime.name, 'CurrentCycleGameTime', 1),
+      'PBZ_INVALID_EDIT'
+    )
     expectModuleError(() => setCycleDisplay(model, missingTime.name, 0), 'PBZ_INVALID_EDIT')
     expectModuleError(() => setCycleDisplay(model, missingTime.name, 101), 'PBZ_INVALID_EDIT')
   })
