@@ -67,8 +67,8 @@ Checksum = FCrc::MemCrc32(PackedDataBytes, FCrc::StrCrc32(TEXT("XnMVqmFJnH!2")))
 |------|------|
 | 资源 | 当前 MRP、累计 TotalMRP；可将累计同步为当前值 |
 | 进度 / 周目 | 通关次数、最近完成 / 游玩任务 ID、功能旗标 / Free Mission / 机库情境 / 科技树节点摘要；一键开启通关权限或伪二周目 |
-| 机体 | `OwnedAircrafts` + 科技树节点 + `AircraftTypeRecords`/SP1–SP3（对齐参考编辑器；任务租借机标记）。勾选拥有会写入该机体的 ReferenceId（PlaneID），并解锁前置零件节点与 `OwnedParts`。「解锁当前列表」解锁全部 90 个树节点，并跳过尚未拥有的权益机体（F-14A / Su-30SM / ADFX-02），避免游戏报无法读取下载内容 |
-| 涂装 | `UnlockedSkinIdList`；列表「解锁」一次整树批量写入 |
+| 机体 | `OwnedAircrafts` + 科技树节点 + `AircraftTypeRecords`/SP1–SP3（对齐参考编辑器；任务租借机标记）。勾选拥有会写入该机体的 ReferenceId（PlaneID），并解锁前置零件节点与 `OwnedParts`。「解锁当前列表」解锁全部 90 个树节点，并跳过尚未拥有的权益机体（F-14A / Su-30SM / ADFX-02） |
+| 涂装 | `UnlockedSkinIdList`；列表「解锁」一次整树批量写入。页上提示：全解锁会写入 DLC / 通行证涂装，账号没有对应下载内容时游戏会拒绝读档 |
 | 徽章 | `UnlockedEmblemIdList`；同上 |
 | 突击记录 | `OwnedAssaultRecords` / `NewAssaultRecords`；可强制解锁战役王牌（Acrobates 为 ID 49） |
 | 任务评级 | 31 关英文标题；仅改存档里已有记录的 HighestRank；可一键 S |

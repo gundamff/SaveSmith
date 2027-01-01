@@ -13,7 +13,8 @@
 
 ### Fixed
 
-- **ACE COMBAT 8**: “Unlock visible” no longer grants entitlement aircraft the save does not already own (F-14A / Su-30SM / ADFX-02). Writing those IDs makes the game report that it cannot read downloadable content used in the save.
+- **ACE COMBAT 8**: The Skins tab now warns that Unlock visible writes DLC / ACE PASS skins. If the account does not own that downloadable content, the game reports that it cannot read downloadable content used in the save.
+- **ACE COMBAT 8**: “Unlock visible” no longer grants entitlement aircraft the save does not already own (F-14A / Su-30SM / ADFX-02).
 - **ACE COMBAT 8**: Owning an aircraft now unlocks that hangar-tree node and its prerequisite nodes, and grants the matching parts. The save stores PlaneID / PartsID, not the table NodeID. “Unlock visible” unlocks all 90 tree nodes, including parts.
 - **Lost Castle 2**: Soul-stone sub affixes are no longer limited by the stone's shape. A circle stone can take a triangle or square sub affix. Main affixes still follow shape. Hexagons still have no sub affix.
 - **Eslabong**: English UI no longer shows Chinese skill, class, stat, or relic names.
