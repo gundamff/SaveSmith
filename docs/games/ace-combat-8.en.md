@@ -67,8 +67,8 @@ Flipping Feature bit 1 alone is often not enough. Reference editors also:
 |-----|----------|
 | Resources | Current MRP and cumulative TotalMRP; sync total to current |
 | Progress / Playthrough | Completion count, last completed / played mission IDs, FeatureFlag / Free Mission / hangar / tree summaries; post-clear unlocks or pseudo NG+ |
-| Aircraft | Toggle `OwnedAircrafts`; names from the reference editor DataTable (no icons). Owning writes the plane ReferenceId (PlaneID) and unlocks prerequisite part nodes plus `OwnedParts`. “Unlock visible” unlocks all 90 tree nodes and skips entitlement aircraft the save does not already own (F-14A / Su-30SM / ADFX-02), so the game does not reject the save for missing downloadable content |
-| Skins | `UnlockedSkinIdList` with English names |
+| Aircraft | Toggle `OwnedAircrafts`; names from the reference editor DataTable (no icons). Owning writes the plane ReferenceId (PlaneID) and unlocks prerequisite part nodes plus `OwnedParts`. “Unlock visible” unlocks all 90 tree nodes and skips entitlement aircraft the save does not already own (F-14A / Su-30SM / ADFX-02) |
+| Skins | `UnlockedSkinIdList` with English names. The tab warns that unlock-all writes DLC / ACE PASS skins, and the game rejects the save if the account does not own that downloadable content |
 | Emblems | `UnlockedEmblemIdList` with English names |
 | Assault records | `OwnedAssaultRecords` / `NewAssaultRecords`; force-unlock campaign aces (Acrobates is ID 49) |
 | Mission ranks | 31 English titles; edit HighestRank on existing records only; set-all-S |

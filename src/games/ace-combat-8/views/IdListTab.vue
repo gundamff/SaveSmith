@@ -81,6 +81,14 @@ function setVisible(on: boolean): void {
 
 <template>
   <div :data-ss-rev="editor.rev">
+    <el-alert
+      v-if="kind === 'skins'"
+      type="warning"
+      show-icon
+      :closable="false"
+      :title="t('ac8.lists.skinsDlcWarn')"
+      class="warn"
+    />
     <p class="hint">{{ t(kind === 'skins' ? 'ac8.lists.skinsHint' : kind === 'emblems' ? 'ac8.lists.emblemsHint' : 'ac8.lists.assaultHint') }}</p>
     <div class="toolbar">
       <el-input v-model="search" :placeholder="t('ac8.lists.searchName')" clearable style="max-width: 260px" />
@@ -102,6 +110,9 @@ function setVisible(on: boolean): void {
 </template>
 
 <style scoped>
+.warn {
+  margin-bottom: 12px;
+}
 .hint {
   color: var(--el-text-color-secondary);
   margin: 0 0 12px;

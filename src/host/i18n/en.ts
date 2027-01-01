@@ -329,6 +329,8 @@ export const en: MessageTree = {
       owned: 'Owned',
       skinsHint:
         'Search by name and toggle unlock. “Unlock visible” rewrites the save tree once (ac8-save-editor Check All).',
+      skinsDlcWarn:
+        'Unlock visible writes every skin, including F-14A & Skin Set, Customizable Cosmetic Set, and Su-30SM / ADFX-02 ACE PASS skins. If the account does not own that downloadable content, the game reports that it cannot read downloadable content used in the save. Do not confirm a reset; quit the game and restore a backup.',
       emblemsHint:
         'Search by name and toggle unlock. “Unlock visible” rewrites the save tree once (ac8-save-editor Check All).',
       aircraftHint:
