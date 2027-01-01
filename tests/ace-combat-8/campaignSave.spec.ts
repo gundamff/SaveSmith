@@ -20,7 +20,7 @@ import {
   REF_SKIN_IDS
 } from '../../src/games/ace-combat-8/model/features'
 import { isAceUnlockEntryActive } from '../../src/games/ace-combat-8/model/unlockFlags'
-import { aircraftInfo } from '../../src/games/ace-combat-8/model/catalog'
+import { aircraftInfo, CATALOG_AIRCRAFT, skipAircraftBulkUnlock } from '../../src/games/ace-combat-8/model/catalog'
 import {
   setContainsManyU32,
   setContainsU32,
@@ -202,6 +202,28 @@ describe('ace-combat-8 campaign save', () => {
       expect(tree).toContain(node.referenceId)
       if (node.kind === 'parts') expect(parts).toContain(node.referenceId)
     }
+    assertChecksumValid(patch.bytes)
+  })
+
+  it('bulk-unlocks hangar aircraft without granting unowned entitlement planes', () => {
+    const patch = loadCampaignPatch(load('campaign-midgame.sav'))
+    const before = new Set(readOwnedAircraftIds(patch.bytes))
+    for (const plane of CATALOG_AIRCRAFT) {
+      if (skipAircraftBulkUnlock(plane.id, before.has(plane.id))) continue
+      setOwnedAircraft(patch, plane.id, true, true)
+    }
+    unlockAircraftTree(patch)
+    const after = new Set(readOwnedAircraftIds(patch.bytes))
+    const tree = new Set(
+      readUInt32Array(patch.bytes, findUInt32ArrayProperty(patch.bytes, 'UnlockedAircraftTreeNodeIDs')!)
+    )
+    for (const id of [10034010, 37010, 38010]) {
+      if (before.has(id)) continue
+      expect(after.has(id)).toBe(false)
+      expect(tree.has(id)).toBe(false)
+    }
+    expect(after.has(1010)).toBe(true)
+    expect(tree.has(1010)).toBe(true)
     assertChecksumValid(patch.bytes)
   })
 

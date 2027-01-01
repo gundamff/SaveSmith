@@ -9,6 +9,8 @@ export interface AircraftCatalogEntry extends NamedId {
   code?: string
   category?: string
   missionOnly?: boolean
+  /** DLC / season-pass aircraft. Bulk unlock must not grant these unless already owned. */
+  entitlement?: boolean
   spWeapons?: readonly string[]
 }
 
@@ -46,6 +48,14 @@ export function aircraftInfo(id: number): AircraftCatalogEntry | undefined {
 
 export function aircraftLabel(id: number): string {
   return aircraftById.get(id)?.name ?? String(id)
+}
+
+/** Bulk unlock skips mission loaners, and skips entitlement aircraft the save does not already own. */
+export function skipAircraftBulkUnlock(id: number, alreadyOwned: boolean): boolean {
+  const info = aircraftInfo(id)
+  if (info?.missionOnly) return true
+  if (info?.entitlement && !alreadyOwned) return true
+  return false
 }
 
 export function skinLabel(id: number): string {

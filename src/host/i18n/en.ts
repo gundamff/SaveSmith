@@ -332,11 +332,12 @@ export const en: MessageTree = {
       emblemsHint:
         'Search by name and toggle unlock. “Unlock visible” rewrites the save tree once (ac8-save-editor Check All).',
       aircraftHint:
-        'Owning syncs that aircraft tree node and its prerequisite parts, and unlocks SP1 (hangar purchase). Toggle SP2/SP3 per plane; Unlock visible skips mission loaners, opens every SP weapon, and unlocks the whole hangar tree, including part nodes.',
+        'Owning syncs that aircraft tree node and its prerequisite parts, and unlocks SP1 (hangar purchase). Toggle SP2/SP3 per plane; Unlock visible skips mission loaners and entitlement aircraft the save does not already own (F-14A / Su-30SM / ADFX-02), opens every other SP weapon, and unlocks the whole hangar tree, including part nodes. Already-owned entitlement aircraft can still be toggled.',
       assaultHint:
         'Assault records are the campaign named aces. The switch writes OwnedAssaultRecords; Unlock visible rewrites the save tree once. Acrobates is ID 49.',
       spWeapons: 'Special weapons',
-      missionOnly: 'Mission loaner (not sold in the tree)'
+      missionOnly: 'Mission loaner (not sold in the tree)',
+      entitlement: 'Entitlement aircraft (needs the matching DLC / pass; bulk unlock will not grant it)'
     },
     missions: {
       hint: 'You can only change ranks on missions you have already flown. Uncleared missions have no record to edit.',
