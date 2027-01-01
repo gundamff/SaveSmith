@@ -17,6 +17,7 @@ type CatalogJson = {
   aircraft: AircraftCatalogEntry[]
   skins: NamedId[]
   emblems: NamedId[]
+  assault?: NamedId[]
   missions: { id: number; number: string; name: string }[]
 }
 
@@ -26,6 +27,7 @@ export const WEAPON_ORDER: readonly string[] = data.weaponOrder ?? []
 export const CATALOG_AIRCRAFT: readonly AircraftCatalogEntry[] = data.aircraft
 export const CATALOG_SKINS: readonly NamedId[] = data.skins
 export const CATALOG_EMBLEMS: readonly NamedId[] = data.emblems
+export const CATALOG_ASSAULT: readonly NamedId[] = data.assault ?? []
 export const CATALOG_MISSIONS: readonly { id: number; number: string; name: string }[] = data.missions
 
 function indexById<T extends NamedId>(items: readonly T[]): Map<number, T> {
@@ -35,6 +37,7 @@ function indexById<T extends NamedId>(items: readonly T[]): Map<number, T> {
 const aircraftById = indexById(CATALOG_AIRCRAFT)
 const skinById = indexById(CATALOG_SKINS)
 const emblemById = indexById(CATALOG_EMBLEMS)
+const assaultById = indexById(CATALOG_ASSAULT)
 const missionById = new Map(CATALOG_MISSIONS.map((x) => [x.id, x]))
 
 export function aircraftInfo(id: number): AircraftCatalogEntry | undefined {
@@ -51,6 +54,10 @@ export function skinLabel(id: number): string {
 
 export function emblemLabel(id: number): string {
   return emblemById.get(id)?.name ?? String(id)
+}
+
+export function assaultLabel(id: number): string {
+  return assaultById.get(id)?.name ?? String(id)
 }
 
 export function missionLabel(id: number): string {

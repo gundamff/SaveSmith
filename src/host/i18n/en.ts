@@ -285,6 +285,7 @@ export const en: MessageTree = {
       aircraft: 'Aircraft',
       skins: 'Skins',
       emblems: 'Emblems',
+      assault: 'Assault records',
       missions: 'Mission ranks'
     },
     hint: {
@@ -331,7 +332,9 @@ export const en: MessageTree = {
       emblemsHint:
         'Search by name and toggle unlock. “Unlock visible” rewrites the save tree once (ac8-save-editor Check All).',
       aircraftHint:
-        'Owning syncs the hangar tree node and unlocks SP1 (hangar purchase). Toggle SP2/SP3 per plane; Unlock visible skips mission loaners and opens every SP weapon.',
+        'Owning syncs that aircraft tree node and its prerequisite parts, and unlocks SP1 (hangar purchase). Toggle SP2/SP3 per plane; Unlock visible skips mission loaners, opens every SP weapon, and unlocks the whole hangar tree, including part nodes.',
+      assaultHint:
+        'Assault records are the campaign named aces. The switch writes OwnedAssaultRecords; Unlock visible rewrites the save tree once. Acrobates is ID 49.',
       spWeapons: 'Special weapons',
       missionOnly: 'Mission loaner (not sold in the tree)'
     },

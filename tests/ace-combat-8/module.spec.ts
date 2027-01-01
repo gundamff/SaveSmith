@@ -18,6 +18,7 @@ describe('aceCombat8Module catalog / locate / registry', () => {
       'aircraft',
       'skins',
       'emblems',
+      'assault',
       'missions'
     ])
     expect(aceCombat8Module.catalog.steamAppId).toBe(2288340)

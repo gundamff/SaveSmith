@@ -8142,5 +8142,339 @@
       "number": "MISSION 30",
       "name": "Song of Wings"
     }
+  ],
+  "assault": [
+    {
+      "id": 1,
+      "name": "Gladiator"
+    },
+    {
+      "id": 2,
+      "name": "Captor"
+    },
+    {
+      "id": 3,
+      "name": "Domitor"
+    },
+    {
+      "id": 4,
+      "name": "Praedo"
+    },
+    {
+      "id": 5,
+      "name": "Aranea"
+    },
+    {
+      "id": 6,
+      "name": "Luscinia"
+    },
+    {
+      "id": 7,
+      "name": "Vespa"
+    },
+    {
+      "id": 8,
+      "name": "Cerambyx"
+    },
+    {
+      "id": 9,
+      "name": "Lucanus"
+    },
+    {
+      "id": 10,
+      "name": "Locusta"
+    },
+    {
+      "id": 11,
+      "name": "Libellula"
+    },
+    {
+      "id": 12,
+      "name": "Gallus"
+    },
+    {
+      "id": 13,
+      "name": "Novacula"
+    },
+    {
+      "id": 14,
+      "name": "Talus"
+    },
+    {
+      "id": 15,
+      "name": "Patriota"
+    },
+    {
+      "id": 16,
+      "name": "Tormentum"
+    },
+    {
+      "id": 17,
+      "name": "Lacerta"
+    },
+    {
+      "id": 18,
+      "name": "Aspis"
+    },
+    {
+      "id": 19,
+      "name": "Vipera"
+    },
+    {
+      "id": 20,
+      "name": "Salamandra"
+    },
+    {
+      "id": 21,
+      "name": "Sagitta"
+    },
+    {
+      "id": 22,
+      "name": "Arcus"
+    },
+    {
+      "id": 23,
+      "name": "Corvus"
+    },
+    {
+      "id": 24,
+      "name": "Ulula"
+    },
+    {
+      "id": 25,
+      "name": "Picus"
+    },
+    {
+      "id": 26,
+      "name": "Cygnus"
+    },
+    {
+      "id": 27,
+      "name": "Hirundo"
+    },
+    {
+      "id": 28,
+      "name": "Grus"
+    },
+    {
+      "id": 29,
+      "name": "Tigris"
+    },
+    {
+      "id": 30,
+      "name": "Lynx"
+    },
+    {
+      "id": 31,
+      "name": "Panthera"
+    },
+    {
+      "id": 32,
+      "name": "Vulpes"
+    },
+    {
+      "id": 33,
+      "name": "Niveus"
+    },
+    {
+      "id": 34,
+      "name": "Pruina"
+    },
+    {
+      "id": 35,
+      "name": "Monoceros"
+    },
+    {
+      "id": 36,
+      "name": "Siren"
+    },
+    {
+      "id": 37,
+      "name": "Larva"
+    },
+    {
+      "id": 38,
+      "name": "Mors"
+    },
+    {
+      "id": 39,
+      "name": "Poeta"
+    },
+    {
+      "id": 40,
+      "name": "Tempestas"
+    },
+    {
+      "id": 41,
+      "name": "Vorticosus"
+    },
+    {
+      "id": 42,
+      "name": "Malacia"
+    },
+    {
+      "id": 43,
+      "name": "Athleta"
+    },
+    {
+      "id": 44,
+      "name": "Gladius"
+    },
+    {
+      "id": 45,
+      "name": "Flagrum"
+    },
+    {
+      "id": 46,
+      "name": "Lancea"
+    },
+    {
+      "id": 47,
+      "name": "Doctus"
+    },
+    {
+      "id": 48,
+      "name": "Saltatrix"
+    },
+    {
+      "id": 49,
+      "name": "Acrobates"
+    },
+    {
+      "id": 50,
+      "name": "Anteros"
+    },
+    {
+      "id": 51,
+      "name": "Ares"
+    },
+    {
+      "id": 52,
+      "name": "Selene"
+    },
+    {
+      "id": 53,
+      "name": "Gigas"
+    },
+    {
+      "id": 54,
+      "name": "Crematio"
+    },
+    {
+      "id": 55,
+      "name": "Raia"
+    },
+    {
+      "id": 56,
+      "name": "Auster"
+    },
+    {
+      "id": 57,
+      "name": "Custos"
+    },
+    {
+      "id": 58,
+      "name": "Flamma"
+    },
+    {
+      "id": 59,
+      "name": "Orcus"
+    },
+    {
+      "id": 60,
+      "name": "Tessera"
+    },
+    {
+      "id": 61,
+      "name": "Judex"
+    },
+    {
+      "id": 62,
+      "name": "Vorago"
+    },
+    {
+      "id": 63,
+      "name": "Larus"
+    },
+    {
+      "id": 64,
+      "name": "Imber"
+    },
+    {
+      "id": 65,
+      "name": "Sicarius"
+    },
+    {
+      "id": 66,
+      "name": "Lupus"
+    },
+    {
+      "id": 67,
+      "name": "Currus"
+    },
+    {
+      "id": 68,
+      "name": "Avus"
+    },
+    {
+      "id": 69,
+      "name": "Curis"
+    },
+    {
+      "id": 70,
+      "name": "Aleator"
+    },
+    {
+      "id": 71,
+      "name": "Periodus"
+    },
+    {
+      "id": 72,
+      "name": "Alienus"
+    },
+    {
+      "id": 73,
+      "name": "Caligo"
+    },
+    {
+      "id": 74,
+      "name": "Milvus"
+    },
+    {
+      "id": 75,
+      "name": "Cantrix"
+    },
+    {
+      "id": 76,
+      "name": "Sabulum"
+    },
+    {
+      "id": 77,
+      "name": "Cinis"
+    },
+    {
+      "id": 78,
+      "name": "Silacrum"
+    },
+    {
+      "id": 79,
+      "name": "Lucidus"
+    },
+    {
+      "id": 80,
+      "name": "Stiria"
+    },
+    {
+      "id": 81,
+      "name": "Harmonius"
+    },
+    {
+      "id": 82,
+      "name": "Prudens"
+    },
+    {
+      "id": 83,
+      "name": "Tegimen"
+    }
   ]
 }

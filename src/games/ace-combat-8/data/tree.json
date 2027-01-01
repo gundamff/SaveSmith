@@ -1,0 +1,771 @@
+{
+  "note": "Compact hangar tree from DT_LiveMenuAircraftTreeNodeDataTable. Save lists store referenceId (PlaneID/PartsID), not nodeId. Steam build 27524536 database still lists 90 nodes.",
+  "nodes": [
+    {
+      "nodeId": 0,
+      "kind": "aircraft",
+      "referenceId": 7010,
+      "src": []
+    },
+    {
+      "nodeId": 2,
+      "kind": "aircraft",
+      "referenceId": 27010,
+      "src": [
+        0
+      ]
+    },
+    {
+      "nodeId": 3,
+      "kind": "aircraft",
+      "referenceId": 23010,
+      "src": [
+        72
+      ]
+    },
+    {
+      "nodeId": 4,
+      "kind": "aircraft",
+      "referenceId": 31010,
+      "src": [
+        0
+      ]
+    },
+    {
+      "nodeId": 5,
+      "kind": "parts",
+      "referenceId": 2015802,
+      "src": [
+        0
+      ]
+    },
+    {
+      "nodeId": 6,
+      "kind": "aircraft",
+      "referenceId": 15010,
+      "src": [
+        96
+      ]
+    },
+    {
+      "nodeId": 7,
+      "kind": "parts",
+      "referenceId": 2060802,
+      "src": [
+        58
+      ]
+    },
+    {
+      "nodeId": 9,
+      "kind": "aircraft",
+      "referenceId": 2010,
+      "src": [
+        19
+      ]
+    },
+    {
+      "nodeId": 10,
+      "kind": "aircraft",
+      "referenceId": 17010,
+      "src": [
+        82
+      ]
+    },
+    {
+      "nodeId": 11,
+      "kind": "aircraft",
+      "referenceId": 20010,
+      "src": [
+        93
+      ]
+    },
+    {
+      "nodeId": 12,
+      "kind": "aircraft",
+      "referenceId": 29010,
+      "src": [
+        93
+      ]
+    },
+    {
+      "nodeId": 13,
+      "kind": "parts",
+      "referenceId": 2001802,
+      "src": [
+        62
+      ]
+    },
+    {
+      "nodeId": 14,
+      "kind": "parts",
+      "referenceId": 2036802,
+      "src": [
+        3
+      ]
+    },
+    {
+      "nodeId": 15,
+      "kind": "parts",
+      "referenceId": 2055802,
+      "src": [
+        33,
+        89
+      ]
+    },
+    {
+      "nodeId": 19,
+      "kind": "parts",
+      "referenceId": 2002802,
+      "src": [
+        28
+      ]
+    },
+    {
+      "nodeId": 20,
+      "kind": "parts",
+      "referenceId": 2039802,
+      "src": [
+        64
+      ]
+    },
+    {
+      "nodeId": 21,
+      "kind": "parts",
+      "referenceId": 2049802,
+      "src": [
+        32,
+        41
+      ]
+    },
+    {
+      "nodeId": 24,
+      "kind": "aircraft",
+      "referenceId": 22010,
+      "src": [
+        66
+      ]
+    },
+    {
+      "nodeId": 25,
+      "kind": "aircraft",
+      "referenceId": 1010,
+      "src": [
+        20,
+        43
+      ]
+    },
+    {
+      "nodeId": 26,
+      "kind": "aircraft",
+      "referenceId": 30010,
+      "src": [
+        91,
+        92
+      ]
+    },
+    {
+      "nodeId": 27,
+      "kind": "aircraft",
+      "referenceId": 26010,
+      "src": [
+        91,
+        92
+      ]
+    },
+    {
+      "nodeId": 28,
+      "kind": "parts",
+      "referenceId": 2005802,
+      "src": [
+        13
+      ]
+    },
+    {
+      "nodeId": 32,
+      "kind": "parts",
+      "referenceId": 2030802,
+      "src": [
+        14
+      ]
+    },
+    {
+      "nodeId": 33,
+      "kind": "parts",
+      "referenceId": 2003802,
+      "src": [
+        10,
+        73,
+        90
+      ]
+    },
+    {
+      "nodeId": 35,
+      "kind": "aircraft",
+      "referenceId": 12010,
+      "src": [
+        65,
+        67
+      ]
+    },
+    {
+      "nodeId": 36,
+      "kind": "aircraft",
+      "referenceId": 4010,
+      "src": [
+        68
+      ]
+    },
+    {
+      "nodeId": 37,
+      "kind": "aircraft",
+      "referenceId": 24010,
+      "src": [
+        76
+      ]
+    },
+    {
+      "nodeId": 38,
+      "kind": "aircraft",
+      "referenceId": 32010,
+      "src": [
+        76
+      ]
+    },
+    {
+      "nodeId": 39,
+      "kind": "aircraft",
+      "referenceId": 8010,
+      "src": [
+        86
+      ]
+    },
+    {
+      "nodeId": 40,
+      "kind": "aircraft",
+      "referenceId": 9010,
+      "src": [
+        101
+      ]
+    },
+    {
+      "nodeId": 41,
+      "kind": "parts",
+      "referenceId": 2020802,
+      "src": [
+        28
+      ]
+    },
+    {
+      "nodeId": 42,
+      "kind": "aircraft",
+      "referenceId": 10010,
+      "src": [
+        78
+      ]
+    },
+    {
+      "nodeId": 43,
+      "kind": "parts",
+      "referenceId": 2038802,
+      "src": [
+        10,
+        73,
+        90
+      ]
+    },
+    {
+      "nodeId": 46,
+      "kind": "aircraft",
+      "referenceId": 25010,
+      "src": [
+        35,
+        36,
+        37,
+        38
+      ]
+    },
+    {
+      "nodeId": 47,
+      "kind": "aircraft",
+      "referenceId": 11010,
+      "src": [
+        87
+      ]
+    },
+    {
+      "nodeId": 48,
+      "kind": "aircraft",
+      "referenceId": 14010,
+      "src": [
+        87
+      ]
+    },
+    {
+      "nodeId": 49,
+      "kind": "aircraft",
+      "referenceId": 28010,
+      "src": [
+        102
+      ]
+    },
+    {
+      "nodeId": 50,
+      "kind": "aircraft",
+      "referenceId": 5010,
+      "src": [
+        71
+      ]
+    },
+    {
+      "nodeId": 51,
+      "kind": "aircraft",
+      "referenceId": 6010,
+      "src": [
+        80
+      ]
+    },
+    {
+      "nodeId": 53,
+      "kind": "aircraft",
+      "referenceId": 21010,
+      "src": [
+        104
+      ]
+    },
+    {
+      "nodeId": 55,
+      "kind": "aircraft",
+      "referenceId": 19010,
+      "src": [
+        56
+      ]
+    },
+    {
+      "nodeId": 56,
+      "kind": "aircraft",
+      "referenceId": 18010,
+      "src": [
+        105
+      ]
+    },
+    {
+      "nodeId": 58,
+      "kind": "aircraft",
+      "referenceId": 16010,
+      "src": [
+        107
+      ]
+    },
+    {
+      "nodeId": 60,
+      "kind": "aircraft",
+      "referenceId": 13010,
+      "src": [
+        0
+      ]
+    },
+    {
+      "nodeId": 61,
+      "kind": "aircraft",
+      "referenceId": 3010,
+      "src": [
+        0
+      ]
+    },
+    {
+      "nodeId": 62,
+      "kind": "parts",
+      "referenceId": 2006802,
+      "src": [
+        0
+      ]
+    },
+    {
+      "nodeId": 63,
+      "kind": "parts",
+      "referenceId": 2050802,
+      "src": [
+        9
+      ]
+    },
+    {
+      "nodeId": 64,
+      "kind": "parts",
+      "referenceId": 2032802,
+      "src": [
+        21
+      ]
+    },
+    {
+      "nodeId": 65,
+      "kind": "parts",
+      "referenceId": 2018802,
+      "src": [
+        63
+      ]
+    },
+    {
+      "nodeId": 66,
+      "kind": "parts",
+      "referenceId": 2023802,
+      "src": [
+        64
+      ]
+    },
+    {
+      "nodeId": 67,
+      "kind": "parts",
+      "referenceId": 2034802,
+      "src": [
+        24,
+        25,
+        74
+      ]
+    },
+    {
+      "nodeId": 68,
+      "kind": "parts",
+      "referenceId": 2016802,
+      "src": [
+        24,
+        25,
+        74
+      ]
+    },
+    {
+      "nodeId": 69,
+      "kind": "parts",
+      "referenceId": 2019802,
+      "src": [
+        35,
+        36,
+        37,
+        38
+      ]
+    },
+    {
+      "nodeId": 70,
+      "kind": "parts",
+      "referenceId": 2052802,
+      "src": [
+        69
+      ]
+    },
+    {
+      "nodeId": 71,
+      "kind": "parts",
+      "referenceId": 2010802,
+      "src": [
+        70
+      ]
+    },
+    {
+      "nodeId": 72,
+      "kind": "parts",
+      "referenceId": 2058802,
+      "src": [
+        5
+      ]
+    },
+    {
+      "nodeId": 73,
+      "kind": "parts",
+      "referenceId": 2031802,
+      "src": [
+        32,
+        41
+      ]
+    },
+    {
+      "nodeId": 74,
+      "kind": "parts",
+      "referenceId": 2028802,
+      "src": [
+        10,
+        73,
+        90
+      ]
+    },
+    {
+      "nodeId": 75,
+      "kind": "parts",
+      "referenceId": 2037802,
+      "src": [
+        24,
+        25,
+        74
+      ]
+    },
+    {
+      "nodeId": 76,
+      "kind": "parts",
+      "referenceId": 2008802,
+      "src": [
+        85,
+        75
+      ]
+    },
+    {
+      "nodeId": 77,
+      "kind": "parts",
+      "referenceId": 2014802,
+      "src": [
+        35,
+        36,
+        37,
+        38
+      ]
+    },
+    {
+      "nodeId": 78,
+      "kind": "parts",
+      "referenceId": 2047802,
+      "src": [
+        77
+      ]
+    },
+    {
+      "nodeId": 79,
+      "kind": "parts",
+      "referenceId": 2024802,
+      "src": [
+        42,
+        47,
+        48
+      ]
+    },
+    {
+      "nodeId": 80,
+      "kind": "parts",
+      "referenceId": 2054802,
+      "src": [
+        79
+      ]
+    },
+    {
+      "nodeId": 81,
+      "kind": "parts",
+      "referenceId": 2059802,
+      "src": [
+        5
+      ]
+    },
+    {
+      "nodeId": 82,
+      "kind": "parts",
+      "referenceId": 2004802,
+      "src": [
+        81
+      ]
+    },
+    {
+      "nodeId": 84,
+      "kind": "parts",
+      "referenceId": 2044802,
+      "src": [
+        15
+      ]
+    },
+    {
+      "nodeId": 85,
+      "kind": "parts",
+      "referenceId": 2013802,
+      "src": [
+        84,
+        26,
+        27,
+        98
+      ]
+    },
+    {
+      "nodeId": 86,
+      "kind": "parts",
+      "referenceId": 2051802,
+      "src": [
+        85,
+        75
+      ]
+    },
+    {
+      "nodeId": 87,
+      "kind": "parts",
+      "referenceId": 2025802,
+      "src": [
+        88,
+        39,
+        100
+      ]
+    },
+    {
+      "nodeId": 88,
+      "kind": "parts",
+      "referenceId": 2056802,
+      "src": [
+        86
+      ]
+    },
+    {
+      "nodeId": 89,
+      "kind": "parts",
+      "referenceId": 2017802,
+      "src": [
+        10,
+        73,
+        90
+      ]
+    },
+    {
+      "nodeId": 90,
+      "kind": "parts",
+      "referenceId": 2011802,
+      "src": [
+        11
+      ]
+    },
+    {
+      "nodeId": 91,
+      "kind": "parts",
+      "referenceId": 2029802,
+      "src": [
+        11
+      ]
+    },
+    {
+      "nodeId": 92,
+      "kind": "parts",
+      "referenceId": 2026802,
+      "src": [
+        12
+      ]
+    },
+    {
+      "nodeId": 93,
+      "kind": "parts",
+      "referenceId": 2012802,
+      "src": [
+        94
+      ]
+    },
+    {
+      "nodeId": 94,
+      "kind": "parts",
+      "referenceId": 2035802,
+      "src": [
+        95
+      ]
+    },
+    {
+      "nodeId": 95,
+      "kind": "parts",
+      "referenceId": 2007802,
+      "src": [
+        2
+      ]
+    },
+    {
+      "nodeId": 96,
+      "kind": "parts",
+      "referenceId": 2048802,
+      "src": [
+        0
+      ]
+    },
+    {
+      "nodeId": 97,
+      "kind": "parts",
+      "referenceId": 2033802,
+      "src": [
+        91,
+        92
+      ]
+    },
+    {
+      "nodeId": 98,
+      "kind": "parts",
+      "referenceId": 2045802,
+      "src": [
+        97
+      ]
+    },
+    {
+      "nodeId": 99,
+      "kind": "parts",
+      "referenceId": 2027802,
+      "src": [
+        84,
+        26,
+        27,
+        98
+      ]
+    },
+    {
+      "nodeId": 100,
+      "kind": "parts",
+      "referenceId": 2046802,
+      "src": [
+        99
+      ]
+    },
+    {
+      "nodeId": 101,
+      "kind": "parts",
+      "referenceId": 2053802,
+      "src": [
+        99
+      ]
+    },
+    {
+      "nodeId": 102,
+      "kind": "parts",
+      "referenceId": 2022802,
+      "src": [
+        88,
+        39,
+        100
+      ]
+    },
+    {
+      "nodeId": 103,
+      "kind": "parts",
+      "referenceId": 2009802,
+      "src": [
+        102
+      ]
+    },
+    {
+      "nodeId": 104,
+      "kind": "parts",
+      "referenceId": 2021802,
+      "src": [
+        103,
+        49
+      ]
+    },
+    {
+      "nodeId": 105,
+      "kind": "parts",
+      "referenceId": 2057802,
+      "src": [
+        50,
+        51,
+        53
+      ]
+    },
+    {
+      "nodeId": 106,
+      "kind": "parts",
+      "referenceId": 2042802,
+      "src": [
+        105
+      ]
+    },
+    {
+      "nodeId": 107,
+      "kind": "parts",
+      "referenceId": 2043802,
+      "src": [
+        106
+      ]
+    }
+  ]
+}

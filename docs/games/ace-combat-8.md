@@ -67,9 +67,10 @@ Checksum = FCrc::MemCrc32(PackedDataBytes, FCrc::StrCrc32(TEXT("XnMVqmFJnH!2")))
 |------|------|
 | 资源 | 当前 MRP、累计 TotalMRP；可将累计同步为当前值 |
 | 进度 / 周目 | 通关次数、最近完成 / 游玩任务 ID、功能旗标 / Free Mission / 机库情境 / 科技树节点摘要；一键开启通关权限或伪二周目 |
-| 机体 | `OwnedAircrafts` + 科技树节点 + `AircraftTypeRecords`/SP1–SP3（对齐参考编辑器；任务租借机标记） |
+| 机体 | `OwnedAircrafts` + 科技树节点 + `AircraftTypeRecords`/SP1–SP3（对齐参考编辑器；任务租借机标记）。勾选拥有会写入该机体的 ReferenceId（PlaneID），并解锁前置零件节点与 `OwnedParts`。「解锁当前列表」解锁全部 90 个树节点 |
 | 涂装 | `UnlockedSkinIdList`；列表「解锁」一次整树批量写入 |
 | 徽章 | `UnlockedEmblemIdList`；同上 |
+| 突击记录 | `OwnedAssaultRecords` / `NewAssaultRecords`；可强制解锁战役王牌（Acrobates 为 ID 49） |
 | 任务评级 | 31 关英文标题；仅改存档里已有记录的 HighestRank；可一键 S |
 
 请勿手动把「最近完成 / 游玩任务 ID」改到 30/31，否则容易卡在末盘；卡住时用「伪二周目」把光标置 0。「开启通关权限」写入通关旗标 / Ace / Free Mission·机库 1–31，并为任务记录补齐条目。**不会再灌入 100% 涂装/徽章/勋章表**（中盘存档灌表会导致游戏报存档损坏）；涂装等请用对应分页。
@@ -109,7 +110,8 @@ Checksum = FCrc::MemCrc32(PackedDataBytes, FCrc::StrCrc32(TEXT("XnMVqmFJnH!2")))
 | FeatureFlag / FreeMission / Hangar / Tree merge | 部分（通关掩码 + 列表） | 有 | **A** 已对齐 100% 列表 |
 | Ace 难度（Feature + UnlockData） | 有（A） | 有（另可写 MenuMiscFlag） | 100% 参考档无 NewAceDifficulty 旗，SaveSmith 与之对齐 |
 | OwnedAircrafts / Skins / Emblems | 有（按 ID；无图标名） | 有（含 assets 名/图） | **B** 已接入独立页 |
-| Medals / Parts | 无独立页 | 有 | 勋章随通关 merge；零件仍不做 |
+| Medals / Parts | 无独立页 | 有 | 勋章随通关 merge；零件随机体科技树同步写入，无独立页 |
+| Assault records | 有 | 有 | 本版接入 |
 | CompletedMissionList 评级 | 有（仅已有记录；可一键 S） | 有 | **B** |
 | System.sav | 无 | 有 | B 可选 |
 | UnlockData 全表 | 无 | 有 | A 最小（Ace）+ B 扩展 |

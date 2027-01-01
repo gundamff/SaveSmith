@@ -9,9 +9,11 @@
 - **Phantom Blade Zero**: The Progress tab edits total game time (`HasGameTime`) and current-cycle game time (`CurrentCycleGameTime`) separately. After NG+, the two values can differ.
 - **Phantom Blade Zero**: The 66-Day tab can delete one NightmareRun slot, or all of them at once.
 - **Castlevania: Belmont's Curse**: The Overview tab can edit play time in seconds.
+- **ACE COMBAT 8**: New Assault records tab can force-unlock campaign ace records, including Acrobates (ID 49).
 
 ### Fixed
 
+- **ACE COMBAT 8**: Owning an aircraft now unlocks that hangar-tree node and its prerequisite nodes, and grants the matching parts. The save stores PlaneID / PartsID, not the table NodeID. “Unlock visible” unlocks all 90 tree nodes, including parts.
 - **Lost Castle 2**: Soul-stone sub affixes are no longer limited by the stone's shape. A circle stone can take a triangle or square sub affix. Main affixes still follow shape. Hexagons still have no sub affix.
 - **Eslabong**: English UI no longer shows Chinese skill, class, stat, or relic names.
 
