@@ -6,6 +6,7 @@ import {
   aircraftLabel,
   CATALOG_AIRCRAFT,
   matchesQuery,
+  skipAircraftBulkUnlock,
   weaponShortLabel
 } from '../model/catalog'
 import {
@@ -48,6 +49,7 @@ const rows = computed(() => {
         name: aircraftLabel(id),
         on: set.has(id),
         missionOnly: Boolean(info?.missionOnly),
+        entitlement: Boolean(info?.entitlement),
         weapons: weapons.map((wid, i) => ({
           wid,
           slot: i + 1,
@@ -73,11 +75,11 @@ function toggleWeapon(planeId: number, weaponId: string, on: boolean): void {
   })
 }
 
-/** Align with ac8-save-editor v1.0.2: check-all unlocks all SP; skip mission loaners. */
+/** Check-all unlocks SP weapons and the hangar tree; skip loaners and unowned entitlement aircraft. */
 function setVisible(on: boolean): void {
   editor.markDirty(() => {
     for (const r of rows.value) {
-      if (on && r.missionOnly) continue
+      if (on && skipAircraftBulkUnlock(r.id, r.on)) continue
       setOwnedAircraft(editor.save.patch, r.id, on, on)
     }
     if (on) unlockAircraftTree(editor.save.patch)
@@ -107,6 +109,7 @@ function setVisible(on: boolean): void {
       <el-table-column :label="t('ac8.lists.spWeapons')" min-width="280">
         <template #default="{ row }">
           <div v-if="row.missionOnly" class="loaner">{{ t('ac8.lists.missionOnly') }}</div>
+          <div v-else-if="row.entitlement && !row.on" class="loaner">{{ t('ac8.lists.entitlement') }}</div>
           <div v-else class="sp-row">
             <el-checkbox
               v-for="w in row.weapons"

@@ -31,6 +31,9 @@ const spTable = JSON.parse(fs.readFileSync(path.join(dataDir, 'spweapon.json'), 
 const weaponOrder = Array.isArray(spTable.WeaponOrder) ? spTable.WeaponOrder : []
 const spByPlane = spTable.Planes && typeof spTable.Planes === 'object' ? spTable.Planes : {}
 
+/** DLC / season-pass planes. Bulk unlock must not grant these unless the save already owns them. */
+const ENTITLEMENT_AIRCRAFT_IDS = new Set([10034010, 37010, 38010])
+
 const aircraftRows = Object.values(loadTable('aircraft.json'))
 const aircraftByCode = new Map()
 const aircraft = []
@@ -44,7 +47,7 @@ for (const row of aircraftRows) {
   const missionOnly = Boolean(row.bNonCustomizable)
   const rawSp = Array.isArray(spByPlane[String(id)]) ? spByPlane[String(id)] : []
   const spWeapons = rawSp.filter((w) => w && w !== 'ELiveWeaponID::WID_NONE')
-  aircraft.push({
+  const entry = {
     id,
     code,
     name,
@@ -52,7 +55,9 @@ for (const row of aircraftRows) {
     category,
     missionOnly,
     spWeapons
-  })
+  }
+  if (ENTITLEMENT_AIRCRAFT_IDS.has(id)) entry.entitlement = true
+  aircraft.push(entry)
   aircraftByCode.set(code, name)
   if (stringId) aircraftByCode.set(stringId, name)
 }

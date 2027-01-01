@@ -195,6 +195,7 @@
       "sort": 1620,
       "category": "EPlaneCategory::Fighter",
       "missionOnly": false,
+      "entitlement": true,
       "spWeapons": [
         "ELiveWeaponID::WID_hvaa",
         "ELiveWeaponID::WID_saam",
@@ -442,6 +443,7 @@
       "sort": 3110,
       "category": "EPlaneCategory::Fighter",
       "missionOnly": false,
+      "entitlement": true,
       "spWeapons": [
         "ELiveWeaponID::WID_8aam",
         "ELiveWeaponID::WID_hpaa",
@@ -520,6 +522,7 @@
       "sort": 4020,
       "category": "EPlaneCategory::Multirole",
       "missionOnly": false,
+      "entitlement": true,
       "spWeapons": [
         "ELiveWeaponID::WID_mpbm",
         "ELiveWeaponID::WID_tls",

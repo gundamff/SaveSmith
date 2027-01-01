@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   aircraftInfo,
   aircraftLabel,
+  skipAircraftBulkUnlock,
   CATALOG_AIRCRAFT,
   CATALOG_ASSAULT,
   CATALOG_EMBLEMS,
@@ -38,5 +39,18 @@ describe('ace-combat-8 catalog names', () => {
     expect(adfx?.spWeapons?.[0]).toBe('ELiveWeaponID::WID_mpbm')
     expect(adfx?.missionOnly).toBe(false)
     expect(aircraftInfo(10024010)?.missionOnly).toBe(true)
+  })
+
+  it('keeps entitlement aircraft out of bulk unlock unless already owned', () => {
+    expect(aircraftInfo(10034010)?.entitlement).toBe(true)
+    expect(aircraftInfo(37010)?.entitlement).toBe(true)
+    expect(aircraftInfo(38010)?.entitlement).toBe(true)
+    expect(aircraftInfo(1010)?.entitlement).toBeFalsy()
+    expect(skipAircraftBulkUnlock(37010, false)).toBe(true)
+    expect(skipAircraftBulkUnlock(38010, false)).toBe(true)
+    expect(skipAircraftBulkUnlock(10034010, false)).toBe(true)
+    expect(skipAircraftBulkUnlock(37010, true)).toBe(false)
+    expect(skipAircraftBulkUnlock(10024010, false)).toBe(true)
+    expect(skipAircraftBulkUnlock(1010, false)).toBe(false)
   })
 })
